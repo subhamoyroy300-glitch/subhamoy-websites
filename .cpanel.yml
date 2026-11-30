@@ -4,3 +4,6 @@ deployment:
     - export DEPLOYPATH=$HOME/public_html/
     - /bin/cp seo/robots.txt $DEPLOYPATH
     - /bin/cp seo/sitemap.xml $DEPLOYPATH
+    - /bin/chmod 644 $DEPLOYPATH/robots.txt $DEPLOYPATH/sitemap.xml
+    - /bin/test -f $DEPLOYPATH/.htaccess.bak-seo || /bin/cp $DEPLOYPATH/.htaccess $DEPLOYPATH/.htaccess.bak-seo
+    - /bin/grep -q SEO-ROBOTS-ALLOW $DEPLOYPATH/.htaccess || /bin/cat seo/htaccess-robots.snippet >> $DEPLOYPATH/.htaccess
