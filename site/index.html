@@ -416,27 +416,34 @@ body { top: 0 !important; }
 .hand-m { stroke: #111; stroke-width: 4; }
 .hand-s { stroke: #e01b1b; stroke-width: 1.6; }
 
-.today-side { display: flex; flex-direction: column; gap: 12px; width: 150px; }
-.today-side .date-card { width: 100%; }
+.today-side { display: flex; align-items: stretch; gap: 14px; }
+.today-side .date-card,
+.weather { width: 150px; height: 170px; }
 .weather {
-  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
   border: 1px solid rgba(255, 255, 255, .2);
   border-radius: 12px;
   background: rgba(255, 255, 255, .1);
   color: #fff;
 }
 .wx-main { display: flex; align-items: center; gap: 8px; }
+.wx-body { margin-top: auto; }
 .wx-icon { font-size: 26px; line-height: 1; }
 .wx-temp { font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 600; line-height: 1; }
 .wx-desc { margin-top: 4px; font-size: 14px; font-weight: 600; }
 .wx-more { font-size: 12px; color: rgba(255, 255, 255, .75); }
-.wx-place { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; font-size: 12px; color: rgba(255, 255, 255, .85); }
+.wx-place { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; font-size: 12px; color: rgba(255, 255, 255, .85); }
 .wx-place span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .wx-place button { flex: 0 0 26px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .15); color: #fff; cursor: pointer; }
 .wx-place button:hover { background: rgba(255, 255, 255, .28); }
 .wx-place svg { width: 15px; height: 15px; }
 .date-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 128px;
   padding: 0 0 12px;
   border-radius: 12px;
@@ -449,12 +456,42 @@ body { top: 0 !important; }
 .dc-rings { position: absolute; top: 6px; left: 0; right: 0; display: flex; justify-content: center; gap: 46px; }
 .dc-rings i { width: 8px; height: 8px; border-radius: 50%; background: rgba(0, 0, 0, .25); }
 .dc-month { padding: 18px 6px 6px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .5px; }
-.dc-day { margin-top: 6px; color: var(--primary); font-family: 'Poppins', 'Hind Siliguri', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1; }
-.dc-week { color: var(--muted); font-size: 14px; font-weight: 600; }
+.dc-day { margin-top: auto; color: var(--primary); font-family: 'Poppins', 'Hind Siliguri', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1; }
+.dc-week { margin-bottom: auto; color: var(--muted); font-size: 14px; font-weight: 600; }
+
+/* gentle motion for the clock area */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes flip { from { opacity: 0; transform: perspective(500px) rotateX(-80deg); } to { opacity: 1; transform: none; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.dial { animation: rise .6s ease-out both; }
+.date-card { transform-origin: top center; animation: flip .7s .15s ease-out both; }
+.weather { animation: rise .6s .3s ease-out both; }
+.wx-icon { display: inline-block; animation: bob 3s ease-in-out infinite; }
+.wx-icon.sun { animation: spin 18s linear infinite; }
+.dc-rings i { animation: pulse 2.4s ease-in-out infinite; }
+.wx-place button:hover svg { animation: spin 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .dial, .date-card, .weather, .wx-icon, .dc-rings i { animation: none; }
+}
 
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; gap: 24px; }
-  .dial { width: 150px; height: 150px; flex-basis: 150px; }
+  .today { gap: 10px; }
+  .dial { width: 112px; height: 112px; flex-basis: 112px; }
+  .today-side { gap: 8px; }
+  .today-side .date-card, .weather { width: 104px; height: 120px; }
+  .dc-month { padding-top: 14px; font-size: 11px; }
+  .dc-day { font-size: 34px; }
+  .dc-week { font-size: 12px; }
+  .dc-rings { gap: 34px; }
+  .weather { padding: 8px 9px; }
+  .wx-icon, .wx-temp { font-size: 19px; }
+  .wx-desc { font-size: 12px; }
+  .wx-more { font-size: 10px; }
+  .wx-place { margin-top: 4px; font-size: 10px; }
+  .wx-place button { width: 20px; height: 20px; flex-basis: 20px; }
 }
 
 /* project viewer */
@@ -621,8 +658,10 @@ body { top: 0 !important; }
               <span class="wx-icon" id="wxIcon">·</span>
               <span class="wx-temp" id="wxTemp">--°</span>
             </div>
-            <div class="wx-desc" id="wxDesc"></div>
-            <div class="wx-more" id="wxMore"></div>
+            <div class="wx-body">
+              <div class="wx-desc" id="wxDesc"></div>
+              <div class="wx-more" id="wxMore"></div>
+            </div>
             <div class="wx-place">
               <span id="wxPlace"></span>
               <button type="button" id="wxLocate" title="My location" aria-label="My location">
@@ -1136,6 +1175,7 @@ function renderWeather() {
   const fmt = new Intl.NumberFormat(LOCALES[l] || 'en-IN', { maximumFractionDigits: 0 });
   const c = wxData.current;
   $('#wxIcon').textContent = wxIcon(c.weather_code, c.is_day);
+  $('#wxIcon').classList.toggle('sun', wxGroup(c.weather_code) === 0 && !!c.is_day);
   $('#wxTemp').textContent = fmt.format(c.temperature_2m) + '°';
   $('#wxDesc').textContent = WX_TEXT[l][wxGroup(c.weather_code)];
   $('#wxMore').textContent = fmt.format(wxData.daily.temperature_2m_max[0]) + '° / ' + fmt.format(wxData.daily.temperature_2m_min[0]) + '° · '
