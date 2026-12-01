@@ -601,6 +601,119 @@ html[data-mode="dark"] .mode-btn .sun { display: none; }
 html[data-mode="dark"] .mode-btn .moon { display: block; color: #ffd36b; transform: rotate(-20deg); }
 body, .card, .stat, .service, .login-card, .topbar, footer { transition: background-color .4s, color .4s, border-color .4s; }
 
+/* packages */
+.packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; align-items: stretch; }
+.pack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.pack.popular { border: 2px solid var(--accent); box-shadow: 0 12px 30px rgba(0, 0, 0, .08); }
+.pack .badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pack h4 { font-size: 18px; }
+.pack .price { margin-top: 6px; font-family: 'Poppins', 'Hind Siliguri', sans-serif; font-size: 32px; font-weight: 700; color: var(--primary); }
+.pack .period { color: var(--muted); font-size: 13px; }
+.pack ul { flex: 1; list-style: none; margin: 16px 0 20px; display: grid; gap: 8px; }
+.pack li { display: flex; gap: 8px; font-size: 14px; }
+.pack li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+html[data-mode="dark"] .pack .price { color: var(--accent-light); }
+
+/* quote calculator */
+.quote { margin-top: 26px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.quote-head h4 { font-size: 18px; }
+.quote-head p { color: var(--muted); font-size: 14px; }
+.quote-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin: 16px 0; }
+.q-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.q-item:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+html[data-mode="dark"] .q-item:has(input:checked) { background: rgba(255, 255, 255, .05); }
+.q-item input { width: 18px; height: 18px; accent-color: var(--accent); }
+.q-item span { flex: 1; }
+.q-item b { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.quote-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.q-label { display: block; color: var(--muted); font-size: 13px; }
+.q-total { font-family: 'Poppins', 'Hind Siliguri', sans-serif; font-size: 30px; color: var(--primary); }
+html[data-mode="dark"] .q-total { color: var(--accent-light); }
+.quote-foot small { display: block; color: var(--muted); font-size: 12px; }
+.q-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* reviews */
+.rv-avg { color: var(--muted); font-size: 14px; }
+.rv-avg b { color: #f5a623; font-size: 18px; }
+.reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.review { padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.review .stars { color: #f5a623; letter-spacing: 2px; }
+.review p { margin: 8px 0 12px; font-size: 15px; }
+.review .who { color: var(--muted); font-size: 13px; }
+.btn-outline-dark { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+.btn-outline-dark:hover { background: var(--primary); color: #fff; }
+html[data-mode="dark"] .btn-outline-dark { color: #fff; border-color: var(--line); }
+.rv-form { max-width: 520px; margin-top: 14px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.stars-input { display: flex; gap: 4px; margin-bottom: 10px; }
+.stars-input button { border: 0; background: none; font-size: 28px; line-height: 1; color: var(--line); cursor: pointer; padding: 0 2px; }
+.stars-input button.on { color: #f5a623; }
+.rv-form textarea, .booking textarea, .booking select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--input);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+.form-ok { margin-top: 14px; padding: 12px 16px; border-radius: 10px; background: #e7f6ec; color: #1e7b3c; font-weight: 600; }
+html[data-mode="dark"] .form-ok { background: rgba(46, 204, 113, .12); color: #7be3a1; }
+
+/* blog */
+.posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.post { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; }
+.post:hover { border-color: var(--primary); }
+.post .pimg { aspect-ratio: 16 / 8; background: var(--primary-soft) center / cover no-repeat; display: grid; place-items: center; color: var(--primary); font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 700; }
+.post .pbody { flex: 1; display: flex; flex-direction: column; padding: 16px; }
+.post h4 { font-size: 17px; }
+.post p { flex: 1; margin: 6px 0 10px; color: var(--muted); font-size: 14px; }
+.post .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+.post .meta b { color: var(--accent); }
+.reader { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(0, 0, 0, .55); }
+.reader article { position: relative; width: 100%; max-width: 720px; max-height: 88vh; overflow: auto; padding: 28px clamp(18px, 4vw, 36px); background: var(--surface); color: var(--text); border-radius: 14px; }
+.reader .r-img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; margin-bottom: 16px; }
+.reader h3 { font-size: clamp(22px, 4vw, 30px); line-height: 1.25; }
+.reader .r-meta { margin: 6px 0 16px; color: var(--muted); font-size: 13px; }
+.reader .r-body p { margin-bottom: 12px; font-size: 16px; line-height: 1.7; }
+.reader .r-close { position: sticky; top: 0; float: right; width: 36px; height: 36px; margin: -10px -10px 0 0; border: 0; border-radius: 50%; background: var(--bg); color: var(--text); font-size: 20px; cursor: pointer; }
+
+/* booking */
+.booking { padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.bk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 14px; }
+.bk-quote { margin-bottom: 14px; padding: 12px 14px; border-left: 4px solid var(--accent); border-radius: 8px; background: var(--accent-soft); font-size: 14px; }
+html[data-mode="dark"] .bk-quote { background: rgba(255, 255, 255, .05); }
+.bk-quote button { margin-left: 8px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+
 /* project viewer */
 .viewer {
   position: fixed;
@@ -831,13 +944,107 @@ body, .card, .stat, .service, .login-card, .topbar, footer { transition: backgro
     </div>
   </div>
 
+  <!-- packages & quote -->
+  <div class="section" id="packages">
+    <div class="section-title">
+      <h3><span data-t="pkTitle">প্যাকেজ ও দাম</span></h3>
+      <span><span data-t="pkSub">আপনার কাজের মাপে বেছে নিন</span></span>
+    </div>
+    <div class="packages" id="pkList"></div>
+
+    <div class="quote" id="quote">
+      <div class="quote-head">
+        <h4><span data-t="qTitle">নিজের কোটেশন বানান</span></h4>
+        <p><span data-t="qSub">যা যা লাগবে টিক দিন, দাম নিজে থেকেই হিসাব হবে</span></p>
+      </div>
+      <div class="quote-items" id="qItems"></div>
+      <div class="quote-foot">
+        <div>
+          <span class="q-label" data-t="qTotal">আনুমানিক মোট</span>
+          <b class="q-total" id="qTotal">₹0</b>
+          <small data-t="qNote">চূড়ান্ত দাম কাজ দেখে ঠিক হবে</small>
+        </div>
+        <div class="q-actions">
+          <a class="btn btn-wa" id="qWa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-t="qWa">WhatsApp-এ পাঠান</span></a>
+          <button type="button" class="btn" id="qBook"><span data-t="qBook">এই কোটেশন দিয়ে বুক করুন</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- reviews -->
+  <div class="section" id="reviews">
+    <div class="section-title">
+      <h3><span data-t="rvTitle">ক্লায়েন্টরা যা বলেছেন</span></h3>
+      <span class="rv-avg notranslate" id="rvAvg"></span>
+    </div>
+    <div class="reviews" id="rvList"></div>
+    <button type="button" class="btn btn-outline-dark" id="rvOpen"><span data-t="rvWrite">রিভিউ দিন</span></button>
+    <form class="rv-form hidden" id="rvForm">
+      <div class="stars-input" id="rvStars" role="radiogroup" aria-label="Rating">
+        <button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button>
+      </div>
+      <textarea id="rvBody" rows="3" maxlength="600" required data-tp="rvPh" placeholder="আমার কাজ নিয়ে আপনার মতামত লিখুন"></textarea>
+      <div class="err" id="rvErr"></div>
+      <button class="btn" type="submit"><span data-t="rvSend">পাঠান</span></button>
+    </form>
+    <p class="form-ok hidden" id="rvOk" data-t="rvThanks">ধন্যবাদ! অনুমোদনের পর রিভিউটা এখানে দেখা যাবে।</p>
+  </div>
+
+  <!-- blog -->
+  <div class="section" id="blog">
+    <div class="section-title">
+      <h3><span data-t="blTitle">ব্লগ ও কাজের গল্প</span></h3>
+    </div>
+    <div class="posts" id="blList"></div>
+  </div>
+
+  <!-- booking -->
+  <div class="section" id="booking">
+    <div class="section-title">
+      <h3><span data-t="bkTitle">কাজ বুক করুন</span></h3>
+      <span><span data-t="bkSub">ফর্মটা ভরুন, আমি নিজে ফোন বা WhatsApp করব</span></span>
+    </div>
+    <form class="booking" id="bkForm">
+      <div class="bk-grid">
+        <div class="field">
+          <label for="bkService" data-t="bkService">কী ধরনের কাজ</label>
+          <select id="bkService" required></select>
+        </div>
+        <div class="field">
+          <label for="bkPackage" data-t="bkPackage">প্যাকেজ</label>
+          <select id="bkPackage"></select>
+        </div>
+        <div class="field">
+          <label for="bkBudget" data-t="bkBudget">বাজেট (₹)</label>
+          <input id="bkBudget" inputmode="numeric" maxlength="12" placeholder="15000">
+        </div>
+        <div class="field">
+          <label for="bkDate" data-t="bkDate">কবের মধ্যে চাই</label>
+          <input id="bkDate" type="date">
+        </div>
+      </div>
+      <div class="field">
+        <label for="bkMsg" data-t="bkMsg">বিস্তারিত লিখুন</label>
+        <textarea id="bkMsg" rows="4" maxlength="1000"></textarea>
+      </div>
+      <div class="bk-quote hidden" id="bkQuote"></div>
+      <div class="err" id="bkErr"></div>
+      <button class="btn btn-accent" type="submit"><span data-t="bkSend">বুকিং পাঠান</span></button>
+    </form>
+    <p class="form-ok hidden" id="bkOk" data-t="bkThanks">বুকিং পেয়েছি! খুব শিগগিরই যোগাযোগ করব।</p>
+  </div>
+
   <div class="cta">
     <div class="cta-box">
       <div>
         <h3><span data-t="ctaT">আপনার ব্যবসার জন্য ওয়েবসাইট চান?</span></h3>
         <p><span data-t="ctaD">একটা কল বা WhatsApp করুন, খরচ আর সময় জানিয়ে দেব।</span></p>
       </div>
-      <a class="btn btn-light" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20need%20a%20website" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-t="ctaBtn">এখনই কথা বলুন</span></a>
+      <div class="q-actions">
+        <a class="btn btn-light" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20need%20a%20website" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-t="ctaBtn">এখনই কথা বলুন</span></a>
+        <a class="btn btn-light" href="#booking"><span data-t="bkTitle">কাজ বুক করুন</span></a>
+      </div>
     </div>
   </div>
 
@@ -899,6 +1106,39 @@ const TEXT = {
     "ctaBtn": "এখনই কথা বলুন",
     "langT": "ভাষা",
     "cv": "আমার CV",
+    "pkTitle": "প্যাকেজ ও দাম",
+    "pkSub": "আপনার কাজের মাপে বেছে নিন",
+    "popular": "সবচেয়ে জনপ্রিয়",
+    "bookThis": "এটা বুক করুন",
+    "qTitle": "নিজের কোটেশন বানান",
+    "qSub": "যা যা লাগবে টিক দিন, দাম নিজে থেকেই হিসাব হবে",
+    "qTotal": "আনুমানিক মোট",
+    "qNote": "চূড়ান্ত দাম কাজ দেখে ঠিক হবে",
+    "qWa": "WhatsApp-এ পাঠান",
+    "qBook": "এই কোটেশন দিয়ে বুক করুন",
+    "rvTitle": "ক্লায়েন্টরা যা বলেছেন",
+    "rvCount": "টি রিভিউ",
+    "rvNone": "এখনো কোনো রিভিউ নেই — প্রথম রিভিউটা আপনিই দিন",
+    "rvWrite": "রিভিউ দিন",
+    "rvPh": "আমার কাজ নিয়ে আপনার মতামত লিখুন",
+    "rvSend": "পাঠান",
+    "rvThanks": "ধন্যবাদ! অনুমোদনের পর রিভিউটা এখানে দেখা যাবে।",
+    "blTitle": "ব্লগ ও কাজের গল্প",
+    "blNone": "শিগগিরই নতুন লেখা আসছে",
+    "readMore": "পড়ুন →",
+    "bkTitle": "কাজ বুক করুন",
+    "bkSub": "ফর্মটা ভরুন, আমি নিজে ফোন বা WhatsApp করব",
+    "bkService": "কী ধরনের কাজ",
+    "bkPackage": "প্যাকেজ",
+    "bkNone": "এখনো ঠিক করিনি",
+    "bkBudget": "বাজেট (₹)",
+    "bkDate": "কবের মধ্যে চাই",
+    "bkMsg": "বিস্তারিত লিখুন",
+    "bkSend": "বুকিং পাঠান",
+    "bkThanks": "বুকিং পেয়েছি! খুব শিগগিরই যোগাযোগ করব।",
+    "bkQuote": "সাথে কোটেশন:",
+    "other": "অন্য কিছু",
+    "errLimit": "একটু পরে আবার চেষ্টা করুন",
     "day": "দিন",
     "night": "রাত",
     "wxHum": "আর্দ্রতা",
@@ -947,6 +1187,39 @@ const TEXT = {
     "ctaBtn": "Talk now",
     "langT": "Language",
     "cv": "My CV",
+    "pkTitle": "Packages & pricing",
+    "pkSub": "Pick what fits your work",
+    "popular": "Most popular",
+    "bookThis": "Book this",
+    "qTitle": "Build your own quote",
+    "qSub": "Tick what you need — the price adds up by itself",
+    "qTotal": "Estimated total",
+    "qNote": "Final price is confirmed after we discuss the work",
+    "qWa": "Send on WhatsApp",
+    "qBook": "Book with this quote",
+    "rvTitle": "What clients say",
+    "rvCount": "reviews",
+    "rvNone": "No reviews yet — be the first to write one",
+    "rvWrite": "Write a review",
+    "rvPh": "Tell me what you thought of the work",
+    "rvSend": "Send",
+    "rvThanks": "Thank you! Your review will show here once approved.",
+    "blTitle": "Blog & project stories",
+    "blNone": "New posts coming soon",
+    "readMore": "Read →",
+    "bkTitle": "Book your project",
+    "bkSub": "Fill this in and I will call or WhatsApp you myself",
+    "bkService": "What kind of work",
+    "bkPackage": "Package",
+    "bkNone": "Not decided yet",
+    "bkBudget": "Budget (₹)",
+    "bkDate": "Needed by",
+    "bkMsg": "Tell me more",
+    "bkSend": "Send booking",
+    "bkThanks": "Got your booking! I will be in touch very soon.",
+    "bkQuote": "Quote attached:",
+    "other": "Something else",
+    "errLimit": "Please try again a little later",
     "day": "Day",
     "night": "Night",
     "wxHum": "Humidity",
@@ -995,6 +1268,39 @@ const TEXT = {
     "ctaBtn": "अभी बात करें",
     "langT": "भाषा",
     "cv": "मेरा CV",
+    "pkTitle": "पैकेज और दाम",
+    "pkSub": "अपने काम के हिसाब से चुनें",
+    "popular": "सबसे लोकप्रिय",
+    "bookThis": "यह बुक करें",
+    "qTitle": "अपना कोटेशन बनाएं",
+    "qSub": "जो चाहिए टिक करें, दाम अपने-आप जुड़ जाएगा",
+    "qTotal": "अनुमानित कुल",
+    "qNote": "अंतिम दाम काम देखकर तय होगा",
+    "qWa": "WhatsApp पर भेजें",
+    "qBook": "इस कोटेशन से बुक करें",
+    "rvTitle": "क्लाइंट क्या कहते हैं",
+    "rvCount": "रिव्यू",
+    "rvNone": "अभी कोई रिव्यू नहीं — पहला रिव्यू आप लिखें",
+    "rvWrite": "रिव्यू लिखें",
+    "rvPh": "मेरे काम के बारे में अपनी राय लिखें",
+    "rvSend": "भेजें",
+    "rvThanks": "धन्यवाद! मंज़ूरी के बाद रिव्यू यहाँ दिखेगा।",
+    "blTitle": "ब्लॉग और काम की कहानियाँ",
+    "blNone": "जल्द ही नए लेख आएँगे",
+    "readMore": "पढ़ें →",
+    "bkTitle": "अपना काम बुक करें",
+    "bkSub": "फ़ॉर्म भरें, मैं खुद फ़ोन या WhatsApp करूँगा",
+    "bkService": "किस तरह का काम",
+    "bkPackage": "पैकेज",
+    "bkNone": "अभी तय नहीं",
+    "bkBudget": "बजट (₹)",
+    "bkDate": "कब तक चाहिए",
+    "bkMsg": "विस्तार से लिखें",
+    "bkSend": "बुकिंग भेजें",
+    "bkThanks": "बुकिंग मिल गई! बहुत जल्द संपर्क करूँगा।",
+    "bkQuote": "साथ में कोटेशन:",
+    "other": "कुछ और",
+    "errLimit": "थोड़ी देर बाद फिर कोशिश करें",
     "day": "दिन",
     "night": "रात",
     "wxHum": "नमी",
@@ -1060,7 +1366,7 @@ function applyLang() {
   document.querySelectorAll('[data-tp]').forEach((el) => { el.placeholder = t(el.dataset.tp); });
   document.querySelectorAll('.lang-switch button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
   document.querySelectorAll('.lang-now').forEach((el) => { el.textContent = LANGS[lang] || langName(lang); });
-  if (window.todayReady) { calDay = ''; renderToday(); renderWeather(); paintModeLabel(); }
+  if (window.todayReady) { calDay = ''; renderToday(); renderWeather(); paintModeLabel(); renderExtras(); }
   document.querySelectorAll('.lang-more option[value=""]').forEach((o) => { o.textContent = '🌐 ' + t('more'); });
   document.querySelectorAll('.lang-more').forEach((s) => s.classList.toggle('on', isWorld(lang)));
   document.querySelectorAll('.lang-select').forEach((s) => {
@@ -1201,6 +1507,7 @@ async function loadGallery() {
 
   reveal(grid.querySelectorAll('.card'));
   if (liveWatcher) grid.querySelectorAll('.card').forEach((c) => liveWatcher.observe(c));
+  loadExtras();
   grid.querySelectorAll('.card').forEach((card) => {
     card.addEventListener('click', () => openProject(card));
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter') openProject(card); });
@@ -1310,6 +1617,192 @@ $('#modeBtn').addEventListener('click', () => {
   paintModeLabel();
 });
 paintModeLabel();
+
+
+/* ---------- packages, quote, reviews, blog, booking ---------- */
+let EXTRA = null;
+let attachedQuote = null;
+const money = (n) => '₹' + new Intl.NumberFormat(LOCALES[pageLang()] || 'en-IN').format(n);
+const SERVICE_KEYS = ['s1t', 's2t', 's3t', 's4t', 'other'];
+
+async function loadExtras() {
+  const res = await api('extras');
+  if (!res.ok) return;
+  EXTRA = res;
+  renderExtras();
+}
+
+function renderExtras() {
+  if (!EXTRA) return;
+
+  $('#pkList').innerHTML = EXTRA.packages.map((p) => `
+    <div class="pack${p.popular ? ' popular' : ''}">
+      ${p.popular ? `<span class="badge">${esc(t('popular'))}</span>` : ''}
+      <h4>${esc(p.name)}</h4>
+      <div class="price">${money(p.price)}</div>
+      <div class="period">${esc(p.period || '')}</div>
+      <ul>${p.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+      <button type="button" class="btn${p.popular ? ' btn-accent' : ''}" data-pack="${esc(p.name)}">${esc(t('bookThis'))}</button>
+    </div>`).join('');
+
+  const checked = new Set([...document.querySelectorAll('#qItems input:checked')].map((i) => i.value));
+  $('#qItems').innerHTML = EXTRA.quoteItems.map((it, i) => `
+    <label class="q-item">
+      <input type="checkbox" value="${i}" ${checked.has(String(i)) ? 'checked' : ''}>
+      <span>${esc(it.name)}</span>
+      <b>${money(it.price)}</b>
+    </label>`).join('');
+  updateQuote();
+
+  const r = EXTRA.rating;
+  $('#rvAvg').innerHTML = r.count ? `<b>★ ${r.avg}</b> · ${r.count} ${esc(t('rvCount'))}` : '';
+  $('#rvList').innerHTML = EXTRA.reviews.map((v) => `
+    <div class="review">
+      <div class="stars">${'★'.repeat(v.rating)}${'☆'.repeat(5 - v.rating)}</div>
+      <p>${esc(v.body)}</p>
+      <div class="who">— ${esc(v.name)} · ${esc(v.created)}</div>
+    </div>`).join('') || `<p class="empty">${esc(t('rvNone'))}</p>`;
+
+  $('#blList').innerHTML = EXTRA.posts.map((p) => `
+    <article class="post" data-post="${p.id}" tabindex="0">
+      <div class="pimg"${p.image ? ` style="background-image:url('${esc(p.image)}')"` : ''}>${p.image ? '' : 'SR'}</div>
+      <div class="pbody">
+        <h4>${esc(p.title)}</h4>
+        <p>${esc(p.excerpt)}</p>
+        <div class="meta"><span>${esc(p.created)}</span><b>${esc(t('readMore'))}</b></div>
+      </div>
+    </article>`).join('') || `<p class="empty">${esc(t('blNone'))}</p>`;
+
+  const svc = $('#bkService').value;
+  $('#bkService').innerHTML = SERVICE_KEYS.map((k) => `<option value="${esc(t(k))}">${esc(t(k))}</option>`).join('');
+  if (svc) $('#bkService').value = svc;
+  const pk = $('#bkPackage').value;
+  $('#bkPackage').innerHTML = `<option value="">${esc(t('bkNone'))}</option>` + EXTRA.packages.map((p) => `<option value="${esc(p.name)}">${esc(p.name)} — ${money(p.price)}</option>`).join('');
+  if (pk) $('#bkPackage').value = pk;
+  paintAttachedQuote();
+
+  reveal(document.querySelectorAll('.pack, .review, .post'));
+}
+
+function currentQuote() {
+  const items = [...document.querySelectorAll('#qItems input:checked')].map((i) => EXTRA.quoteItems[+i.value]);
+  return { items, total: items.reduce((s, it) => s + it.price, 0) };
+}
+
+function updateQuote() {
+  const q = currentQuote();
+  $('#qTotal').textContent = money(q.total);
+  const lines = q.items.map((it) => '• ' + it.name + ' — ₹' + it.price).join('\n');
+  const msg = 'Hi Subhamoy, quote from your website:\n' + lines + '\nTotal: ₹' + q.total;
+  $('#qWa').href = 'https://wa.me/919474368613?text=' + encodeURIComponent(msg);
+}
+
+function paintAttachedQuote() {
+  const box = $('#bkQuote');
+  if (!attachedQuote || !attachedQuote.items.length) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  box.innerHTML = '<b>' + esc(t('bkQuote')) + '</b> ' + attachedQuote.items.map((i) => esc(i.name)).join(', ')
+    + ' = <b>' + money(attachedQuote.total) + '</b><button type="button" id="bkQuoteX" aria-label="Remove">✕</button>';
+}
+
+function goBooking() {
+  $('#bkOk').classList.add('hidden');
+  $('#bkForm').classList.remove('hidden');
+  $('#booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('#qItems').addEventListener('change', updateQuote);
+$('#qBook').addEventListener('click', () => {
+  attachedQuote = currentQuote();
+  if (!$('#bkBudget').value && attachedQuote.total) $('#bkBudget').value = attachedQuote.total;
+  paintAttachedQuote();
+  goBooking();
+});
+$('#pkList').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-pack]');
+  if (!b) return;
+  $('#bkPackage').value = b.dataset.pack;
+  goBooking();
+});
+$('#bkQuote').addEventListener('click', (e) => {
+  if (e.target.id === 'bkQuoteX') { attachedQuote = null; paintAttachedQuote(); }
+});
+
+/* reviews */
+let rvRating = 5;
+function paintStars() {
+  document.querySelectorAll('#rvStars button').forEach((b) => b.classList.toggle('on', +b.dataset.v <= rvRating));
+}
+$('#rvStars').addEventListener('click', (e) => {
+  if (e.target.dataset.v) { rvRating = +e.target.dataset.v; paintStars(); }
+});
+$('#rvOpen').addEventListener('click', () => {
+  $('#rvForm').classList.toggle('hidden');
+  $('#rvOk').classList.add('hidden');
+  paintStars();
+});
+$('#rvForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('#rvErr').textContent = '';
+  const res = await api('review_add', { rating: rvRating, body: $('#rvBody').value });
+  if (!res.ok) { $('#rvErr').textContent = res.error === 'limit' ? t('errLimit') : t('error'); return; }
+  $('#rvBody').value = '';
+  $('#rvForm').classList.add('hidden');
+  $('#rvOk').classList.remove('hidden');
+});
+
+/* blog reader */
+async function openPost(id) {
+  const res = await api('post&id=' + encodeURIComponent(id));
+  if (!res.ok) return;
+  const p = res.post;
+  const paras = p.body.split(/\n\s*\n/).map((x) => '<p>' + esc(x).replace(/\n/g, '<br>') + '</p>').join('');
+  const wrap = document.createElement('div');
+  wrap.className = 'reader';
+  wrap.innerHTML = `<article>
+      <button type="button" class="r-close" aria-label="Close">✕</button>
+      ${p.image ? `<img class="r-img" src="${esc(p.image)}" alt="">` : ''}
+      <h3>${esc(p.title)}</h3>
+      <div class="r-meta">${esc(p.created)}</div>
+      <div class="r-body">${paras}</div>
+    </article>`;
+  const close = () => { wrap.remove(); document.body.style.overflow = ''; };
+  wrap.addEventListener('click', (e) => { if (e.target === wrap || e.target.closest('.r-close')) close(); });
+  document.addEventListener('keydown', function esc1(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc1); } });
+  document.body.appendChild(wrap);
+  document.body.style.overflow = 'hidden';
+}
+$('#blList').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-post]');
+  if (c) openPost(c.dataset.post);
+});
+$('#blList').addEventListener('keydown', (e) => {
+  const c = e.target.closest('[data-post]');
+  if (c && e.key === 'Enter') openPost(c.dataset.post);
+});
+
+/* booking */
+$('#bkForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('#bkErr').textContent = '';
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true;
+  const res = await api('booking_add', {
+    service: $('#bkService').value,
+    package: $('#bkPackage').value,
+    budget: $('#bkBudget').value,
+    date: $('#bkDate').value,
+    message: $('#bkMsg').value,
+    quote: attachedQuote && attachedQuote.items.length ? attachedQuote : null
+  });
+  btn.disabled = false;
+  if (!res.ok) { $('#bkErr').textContent = res.error === 'limit' ? t('errLimit') : t('error'); return; }
+  e.target.reset();
+  attachedQuote = null;
+  paintAttachedQuote();
+  $('#bkForm').classList.add('hidden');
+  $('#bkOk').classList.remove('hidden');
+});
 
 $('#yr').textContent = new Date().getFullYear();
 
