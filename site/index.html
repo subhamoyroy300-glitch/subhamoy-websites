@@ -581,46 +581,25 @@ html[data-mode="dark"] .service .ic { background: rgba(255, 255, 255, .06); }
 html[data-mode="dark"] .login-card { box-shadow: none; }
 html[data-mode="dark"] footer { background: #0a0c10; }
 
-/* day / night switch in the hero */
-.hero-inner { position: relative; }
+/* day / night icon in the top bar */
 .mode-btn {
-  position: absolute;
-  top: -24px;
-  right: 0;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 6px 6px;
-  border: 1px solid rgba(255, 255, 255, .3);
-  border-radius: 30px;
-  background: rgba(0, 0, 0, .18);
-  color: #fff;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.mode-btn:hover { background: rgba(0, 0, 0, .3); }
-.mode-btn .knob {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .5);
   border-radius: 50%;
-  background: #fff;
-  color: var(--accent);
-  transition: transform .5s;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
 }
-.mode-btn svg { width: 17px; height: 17px; }
+.mode-btn:hover { background: rgba(255, 255, 255, .15); }
+.mode-btn svg { width: 19px; height: 19px; transition: transform .5s; }
 .mode-btn .moon { display: none; }
 html[data-mode="dark"] .mode-btn .sun { display: none; }
-html[data-mode="dark"] .mode-btn .moon { display: block; }
-html[data-mode="dark"] .mode-btn .knob { background: #1c2030; color: #ffd36b; transform: rotate(360deg); }
+html[data-mode="dark"] .mode-btn .moon { display: block; color: #ffd36b; transform: rotate(-20deg); }
 body, .card, .stat, .service, .login-card, .topbar, footer { transition: background-color .4s, color .4s, border-color .4s; }
-@media (max-width: 860px) {
-  .mode-btn { position: static; margin-bottom: 14px; }
-}
 
 /* project viewer */
 .viewer {
@@ -667,6 +646,8 @@ body, .card, .stat, .service, .login-card, .topbar, footer { transition: backgro
   .top-actions { gap: 6px; }
   .topbar .lang-select { max-width: 92px; padding: 6px 4px; font-size: 13px; }
   .topbar .btn-ghost { padding: 6px 10px; font-size: 13px; }
+  .mode-btn { width: 32px; height: 32px; }
+  .mode-btn svg { width: 16px; height: 16px; }
   .lang-switch button { padding: 3px 7px; font-size: 12px; }
   .brand small { display: none; }
   .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
@@ -737,6 +718,10 @@ body, .card, .stat, .service, .login-card, .topbar, footer { transition: backgro
       <div class="brand-name notranslate">Subhamoy Roy<small>AI Web Designer</small></div>
     </div>
     <div class="top-actions">
+      <button type="button" class="mode-btn notranslate" id="modeBtn" aria-label="Day / night mode" title="Day / night">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+      </button>
       <select class="lang-select notranslate" aria-label="Language"></select>
       <button class="btn btn-ghost" id="logoutBtn">Logout</button>
     </div>
@@ -744,13 +729,6 @@ body, .card, .stat, .service, .login-card, .topbar, footer { transition: backgro
 
   <div class="hero">
     <div class="hero-inner">
-      <button type="button" class="mode-btn notranslate" id="modeBtn" aria-label="Day / night mode">
-        <span class="knob">
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-          <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
-        </span>
-        <span id="modeLabel">Day</span>
-      </button>
       <div class="hero-text">
       <div class="hi"><span data-t="hello">নমস্কার,</span> <span id="vName" class="notranslate"></span></div>
       <h2><span class="shine-text" data-t="heroTitle">আমার বানানো লাইভ ওয়েবসাইট</span></h2>
@@ -1323,7 +1301,7 @@ reveal(document.querySelectorAll('.hero-text > *, .stat, .section-title, .servic
 /* day / night mode */
 function paintModeLabel() {
   const dark = document.documentElement.getAttribute('data-mode') === 'dark';
-  $('#modeLabel').textContent = t(dark ? 'night' : 'day');
+  $('#modeBtn').title = t(dark ? 'night' : 'day');
 }
 $('#modeBtn').addEventListener('click', () => {
   const next = document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
