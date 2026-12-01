@@ -357,6 +357,8 @@ footer a { color: #fff; font-weight: 600; }
 .goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
 body { top: 0 !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
+.lang-now { color: var(--accent); }
+.lang-switch .lang-more.on { background: var(--primary); border-color: var(--primary); color: #fff; }
 .lang-switch .lang-more {
   padding: 4px 6px;
   border: 1px solid var(--line);
@@ -460,7 +462,7 @@ body { top: 0 !important; }
   <div class="stats">
     <div class="stat"><b id="pCount">–</b><span><span data-t="liveProj">লাইভ প্রজেক্ট</span></span></div>
     <div class="stat"><b><span data-t="mobileT">মোবাইল</span></b><span><span data-t="mobileS">ফোনে সহজে চলে</span></span></div>
-    <div class="stat"><b data-t="langT">ভাষা</b><div class="lang-switch notranslate"></div></div>
+    <div class="stat"><b><span data-t="langT">ভাষা</span>: <span class="lang-now notranslate"></span></b><div class="lang-switch notranslate"></div></div>
   </div>
 
   <div class="section">
@@ -551,6 +553,7 @@ const TEXT = {
     "ctaD": "একটা কল বা WhatsApp করুন, খরচ আর সময় জানিয়ে দেব।",
     "ctaBtn": "এখনই কথা বলুন",
     "langT": "ভাষা",
+    "more": "আরও ভাষা",
     "namePh": "যেমন: Rahul Das",
     "phonePh": "১০ সংখ্যার নম্বর",
     "open": "Website দেখুন →",
@@ -591,6 +594,7 @@ const TEXT = {
     "ctaD": "Call or WhatsApp me and I will tell you the cost and time.",
     "ctaBtn": "Talk now",
     "langT": "Language",
+    "more": "More languages",
     "namePh": "e.g. Rahul Das",
     "phonePh": "10 digit number",
     "open": "View website →",
@@ -631,6 +635,7 @@ const TEXT = {
     "ctaD": "एक कॉल या WhatsApp करें, खर्च और समय बता दूँगा।",
     "ctaBtn": "अभी बात करें",
     "langT": "भाषा",
+    "more": "और भाषाएँ",
     "namePh": "जैसे: Rahul Das",
     "phonePh": "10 अंकों का नंबर",
     "open": "वेबसाइट देखें →",
@@ -688,6 +693,9 @@ function applyLang() {
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-tp]').forEach((el) => { el.placeholder = t(el.dataset.tp); });
   document.querySelectorAll('.lang-switch button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+  document.querySelectorAll('.lang-now').forEach((el) => { el.textContent = LANGS[lang] || langName(lang); });
+  document.querySelectorAll('.lang-more option[value=""]').forEach((o) => { o.textContent = '🌐 ' + t('more'); });
+  document.querySelectorAll('.lang-more').forEach((s) => s.classList.toggle('on', isWorld(lang)));
   document.querySelectorAll('.lang-select').forEach((s) => {
     s.value = s.classList.contains('lang-more') && !isWorld(lang) ? '' : lang;
   });
@@ -724,7 +732,7 @@ document.querySelectorAll('.lang-switch').forEach((box) => {
 });
 document.querySelectorAll('.lang-select').forEach((sel) => {
   const more = sel.classList.contains('lang-more');
-  sel.innerHTML = (more ? '<option value="" disabled>🌐 ' + 'More' + '</option>' : '')
+  sel.innerHTML = (more ? '<option value="" disabled>🌐 ' + t('more') + '</option>' : '')
     + `<optgroup label="★">${mainOptions}</optgroup><optgroup label="🌐">${worldOptions}</optgroup>`;
   sel.addEventListener('change', () => { if (sel.value) setLang(sel.value); });
 });
