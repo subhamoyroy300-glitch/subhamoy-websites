@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f3ec">
 <title>Subhamoy Roy – AI Web Designer | Website Design in Purba Bardhaman</title>
 <meta name="description" content="Subhamoy Roy – AI Web Designer, Purba Bardhaman। দোকান, ডাক্তার, জিম, জুয়েলারি, রিচার্জ শপের জন্য প্রফেশনাল ওয়েবসাইট ও বিলিং সফটওয়্যার। কল/WhatsApp: 9474368613">
 <meta name="robots" content="index, follow">
@@ -30,48 +31,351 @@
   "areaServed": "West Bengal"
 }
 </script>
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f3ec;
+  --white: #fff;
+  --line: #e6dfd3;
+  --text: #2a241d;
+  --muted: #6f665a;
+  --green: #1d6b4f;
+  --green-dark: #155540;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a { color: var(--green); text-decoration: none; }
+.hidden { display: none !important; }
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.btn {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+.btn:hover { background: var(--green-dark); }
+.btn:disabled { opacity: .6; cursor: wait; }
+.btn-outline {
+  width: auto;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+.btn-outline:hover { background: var(--green); color: #fff; }
+
+/* login */
+.login-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px 26px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--green);
+  border-radius: 6px;
+}
+.login-card h1 { text-align: center; font-size: 22px; }
+.login-card .sub { text-align: center; color: var(--muted); font-size: 14px; margin: 4px 0 22px; }
+
+.field { margin-bottom: 14px; }
+.field label { display: block; margin-bottom: 5px; font-size: 14px; color: var(--muted); }
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d8cfc0;
+  border-radius: 4px;
+  background: #fffdf9;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+.field input:focus { outline: 2px solid rgba(29, 107, 79, .2); border-color: var(--green); }
+
+.err { min-height: 18px; margin: 4px 0 10px; color: #c0392b; font-size: 13px; text-align: center; }
+.hint { margin-top: 14px; color: var(--muted); font-size: 13px; text-align: center; }
+.tel { font-weight: 600; white-space: nowrap; }
+
+/* gallery */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px clamp(16px, 4vw, 48px);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.brand .logo { width: 40px; height: 40px; margin: 0; font-size: 14px; }
+.brand small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+
+.intro {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 36px clamp(16px, 4vw, 48px) 8px;
+}
+.intro .hi { color: var(--muted); }
+.intro h2 {
+  display: inline-block;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--green);
+  font-size: clamp(26px, 4.5vw, 38px);
+}
+.intro p { margin-top: 12px; color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 20px clamp(16px, 4vw, 48px) 60px;
+}
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.card:hover { border-color: var(--green); }
+.card .thumb { position: relative; aspect-ratio: 16 / 10; border-bottom: 1px solid var(--line); }
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+}
+.card .body { padding: 16px 18px 18px; }
+.card h3 { font-size: 18px; margin-bottom: 4px; }
+.card p { color: var(--muted); font-size: 14px; }
+.card .open {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); }
+
+footer {
+  padding: 26px 20px 90px;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.wa {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+.wa svg { width: 28px; height: 28px; fill: #fff; }
+
+.loading { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
+
+@media (max-width: 600px) {
+  .brand small { display: none; }
+}
+</style>
 </head>
 <body>
-<canvas id="stars"></canvas>
-<div class="glow g1"></div><div class="glow g2"></div>
 
-<!-- ============ LOGIN (নাম + মোবাইল) ============ -->
 <section id="loginView" class="login-wrap hidden">
   <form class="login-card" id="enterForm" autocomplete="on">
     <div class="logo">SR</div>
-    <h1>Welcome to my <span class="grad-text">Work</span></h1>
+    <h1>Welcome to my Work</h1>
     <p class="sub">আমার কাজগুলো দেখতে আপনার নাম ও মোবাইল নম্বর দিন</p>
-    <div class="field"><label for="eName">আপনার নাম</label>
-      <input id="eName" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="e.g. Rahul Das"></div>
-    <div class="field"><label for="ePhone">মোবাইল নম্বর</label>
-      <input id="ePhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10 digit number" maxlength="16"></div>
+    <div class="field">
+      <label for="eName">আপনার নাম</label>
+      <input id="eName" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="e.g. Rahul Das">
+    </div>
+    <div class="field">
+      <label for="ePhone">মোবাইল নম্বর</label>
+      <input id="ePhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10 digit number" maxlength="16">
+    </div>
     <div class="err" id="enterErr"></div>
     <button class="btn" type="submit">ভেতরে ঢুকুন →</button>
     <p class="hint">একই নম্বর দিয়ে যেকোনো ফোন বা কম্পিউটার থেকে ঢুকলে আপনার একই অ্যাকাউন্ট খুলবে।</p>
-    <p class="hint"><b>Subhamoy Roy – AI Web Designer</b>, Bonpas, Purba Bardhaman। দোকান, ডাক্তার, জিম, জুয়েলারি ও রিচার্জ শপের জন্য ওয়েবসাইট ও বিলিং সফটওয়্যার বানাই। 📞 9474368613</p>
+    <p class="hint"><b>Subhamoy Roy – AI Web Designer</b>, Bonpas, Purba Bardhaman। দোকান, ডাক্তার, জিম, জুয়েলারি ও রিচার্জ শপের জন্য ওয়েবসাইট ও বিলিং সফটওয়্যার বানাই। <a class="tel" href="tel:+919474368613">📞 9474368613</a></p>
   </form>
 </section>
 
-<!-- ============ GALLERY ============ -->
 <section id="galleryView" class="hidden">
-  <header class="top">
-    <div class="brand"><div class="logo">SR</div><div>Subhamoy Roy<small>AI Web Designer</small></div></div>
-    <button class="btn ghost" id="logoutBtn">Logout</button>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">SR</div>
+      <div>Subhamoy Roy<small>AI Web Designer</small></div>
+    </div>
+    <button class="btn btn-outline" id="logoutBtn">Logout</button>
   </header>
-  <div class="hero">
-    <div class="hi">নমস্কার, <b id="vName"></b> 👋</div>
-    <h2>My <span class="grad-text">Live Projects</span></h2>
+
+  <div class="intro">
+    <div class="hi">নমস্কার, <b id="vName"></b></div>
+    <h2>My Live Projects</h2>
     <p>যেকোনো কাজের ছবিতে ট্যাপ করুন — পুরো ওয়েবসাইটটা খুলে যাবে।</p>
   </div>
-  <div class="grid" id="grid"><div class="loader"></div></div>
-  <footer>© <span id="yr"></span> Subhamoy Roy · Bonpas, Purba Bardhaman · 📞 9474368613</footer>
+
+  <div class="grid" id="grid"><p class="loading">লোড হচ্ছে...</p></div>
+
+  <footer>© <span id="yr"></span> Subhamoy Roy · Bonpas, Purba Bardhaman · <a class="tel" href="tel:+919474368613">📞 9474368613</a></footer>
+
   <a class="wa" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
   </a>
 </section>
 
-<script src="assets/stars.js?v=6"></script>
-<script src="assets/app.js?v=6"></script>
+<script>
+const API = 'api.php';
+const $ = (sel) => document.querySelector(sel);
+
+async function api(action, data) {
+  const opt = data
+    ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }
+    : {};
+  const res = await fetch(API + '?action=' + action, { credentials: 'same-origin', ...opt });
+  return res.json().catch(() => ({ ok: false, error: 'Server error' }));
+}
+
+function esc(str) {
+  const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(str ?? '').replace(/[&<>"']/g, (c) => map[c]);
+}
+
+function showView(name) {
+  $('#loginView').classList.toggle('hidden', name !== 'login');
+  $('#galleryView').classList.toggle('hidden', name !== 'gallery');
+}
+
+function projectCard(p) {
+  return `
+    <article class="card" data-id="${esc(p.id)}" data-url="${esc(p.url)}" tabindex="0" role="link" aria-label="${esc(p.title)}">
+      <div class="thumb">
+        ${p.category ? `<span class="chip">${esc(p.category)}</span>` : ''}
+        <img src="${esc(p.image || 'images/portfolio.svg')}" alt="${esc(p.title)}" loading="lazy">
+      </div>
+      <div class="body">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.desc)}</p>
+        <span class="open">Website দেখুন →</span>
+      </div>
+    </article>`;
+}
+
+async function loadGallery() {
+  showView('gallery');
+  const res = await api('projects');
+  if (!res.ok) return showView('login');
+
+  $('#vName').textContent = res.user.name;
+  const grid = $('#grid');
+  grid.innerHTML = res.projects.map(projectCard).join('')
+    || '<p class="empty">এখনো কোনো প্রজেক্ট নেই</p>';
+
+  grid.querySelectorAll('.card').forEach((card) => {
+    card.addEventListener('click', () => openProject(card));
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter') openProject(card); });
+  });
+}
+
+function openProject(card) {
+  // count the click, keepalive so it is not lost when the page changes
+  fetch(API + '?action=click', {
+    method: 'POST',
+    credentials: 'same-origin',
+    keepalive: true,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: card.dataset.id })
+  });
+  const win = window.open(card.dataset.url, '_blank');
+  if (win) win.opener = null;
+  else location.href = card.dataset.url;
+}
+
+$('#enterForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn');
+  btn.disabled = true;
+  $('#enterErr').textContent = '';
+
+  const res = await api('enter', { name: $('#eName').value, phone: $('#ePhone').value });
+  btn.disabled = false;
+  if (!res.ok) {
+    $('#enterErr').textContent = res.error || 'কিছু একটা ভুল হয়েছে';
+    return;
+  }
+  loadGallery();
+});
+
+$('#logoutBtn').addEventListener('click', async () => {
+  await api('logout');
+  location.reload();
+});
+
+$('#yr').textContent = new Date().getFullYear();
+
+(async () => {
+  const s = await api('session');
+  if (s.loggedIn) loadGallery();
+  else showView('login');
+})();
+</script>
 </body>
 </html>
