@@ -370,6 +370,40 @@ body { top: 0 !important; }
   max-width: 120px;
 }
 
+/* project viewer */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 8px;
+  background: var(--primary);
+  color: #fff;
+}
+.viewer-title { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; }
+.viewer-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.viewer-btn:hover { background: rgba(255, 255, 255, .12); }
+.viewer-btn svg { width: 22px; height: 22px; }
+.viewer iframe { flex: 1; width: 100%; border: 0; }
+
 @media (max-width: 860px) {
   .login-wrap { grid-template-columns: 1fr; }
   .about-side { padding: 36px 22px 30px; }
@@ -519,6 +553,19 @@ body { top: 0 !important; }
 
   <a class="wa-float" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
 </section>
+
+<div id="viewer" class="viewer hidden" role="dialog" aria-modal="true">
+  <div class="viewer-bar">
+    <button class="viewer-btn" id="viewerClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="viewer-title" id="viewerTitle"></div>
+    <a class="viewer-btn" id="viewerNewTab" href="#" target="_blank" rel="noopener" aria-label="Open in new tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+    </a>
+  </div>
+  <iframe id="viewerFrame" title="Project preview" src="about:blank"></iframe>
+</div>
 
 <script>
 const API = 'api.php';
@@ -805,7 +852,7 @@ async function loadGallery() {
 }
 
 function openProject(card) {
-  // count the click, keepalive so it is not lost when the page changes
+  // count the click, keepalive so it is not lost if the page changes
   fetch(API + '?action=click', {
     method: 'POST',
     credentials: 'same-origin',
@@ -813,10 +860,30 @@ function openProject(card) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ id: card.dataset.id })
   });
-  const win = window.open(card.dataset.url, '_blank');
-  if (win) win.opener = null;
-  else location.href = card.dataset.url;
+  showViewer(card.dataset.url, card.querySelector('h3').textContent);
 }
+
+/* project viewer: opens the site on top of this page instead of a new tab */
+function showViewer(url, title) {
+  $('#viewerTitle').textContent = title;
+  $('#viewerNewTab').href = url;
+  $('#viewerFrame').src = url;
+  $('#viewer').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  history.pushState({ viewer: true }, '');
+}
+
+function hideViewer(fromHistory) {
+  if ($('#viewer').classList.contains('hidden')) return;
+  $('#viewer').classList.add('hidden');
+  $('#viewerFrame').src = 'about:blank';
+  document.body.style.overflow = '';
+  if (!fromHistory && history.state && history.state.viewer) history.back();
+}
+
+$('#viewerClose').addEventListener('click', () => hideViewer(false));
+window.addEventListener('popstate', () => hideViewer(true));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideViewer(false); });
 
 $('#enterForm').addEventListener('submit', async (e) => {
   e.preventDefault();
