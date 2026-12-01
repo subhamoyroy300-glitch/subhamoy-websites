@@ -394,36 +394,41 @@ body { top: 0 !important; }
   max-width: 120px;
 }
 
-/* clock & calendar */
-.hero-inner { display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: center; }
-.today {
-  padding: 18px 18px 14px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, .08);
-  color: #fff;
-}
-.today-top { display: flex; align-items: center; gap: 14px; }
-.dial { flex: 0 0 92px; width: 92px; height: 92px; }
-.dial-face { fill: rgba(255, 255, 255, .1); stroke: rgba(255, 255, 255, .6); stroke-width: 2; }
-.dial-ticks line { stroke: #fff; stroke-linecap: round; }
-.hand-h, .hand-m, .hand-s { stroke-linecap: round; }
-.hand-h { stroke: #fff; stroke-width: 4.5; }
-.hand-m { stroke: #fff; stroke-width: 3; }
-.hand-s { stroke: var(--accent); stroke-width: 1.5; }
+/* clock & date */
+.hero-inner { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+.today { display: flex; align-items: center; gap: 22px; }
+.dial { width: 170px; height: 170px; flex: 0 0 170px; }
+.ring-track { fill: none; stroke: rgba(255, 255, 255, .12); stroke-width: 3; }
+.ring { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 351.86; }
+.dial-face { fill: rgba(255, 255, 255, .07); stroke: rgba(255, 255, 255, .25); stroke-width: 1; }
+.dial-marks circle { fill: rgba(255, 255, 255, .45); }
+.dial-marks .mk5 { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.dial-num { fill: #fff; font-family: 'Poppins', 'Hind Siliguri', sans-serif; font-size: 11px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.dial-brand { fill: rgba(255, 255, 255, .35); font-family: 'Poppins', sans-serif; font-size: 7px; font-weight: 700; letter-spacing: 1.5px; text-anchor: middle; }
+.hand { fill: #fff; }
+.sec-dot { fill: #fff; stroke: var(--accent); stroke-width: 1.5; }
 .dial-pin { fill: var(--accent); }
-.clock { font-family: 'Poppins', sans-serif; font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: 1px; }
-.clock small { font-size: 16px; opacity: .75; margin-left: 4px; }
-.today-date { margin-top: 6px; color: rgba(255, 255, 255, .8); font-size: 14px; }
-.cal { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .15); }
-.cal-head { margin-bottom: 8px; font-weight: 600; font-size: 14px; }
-.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 12px; }
-.cal-grid .wd { color: rgba(255, 255, 255, .55); padding-bottom: 4px; }
-.cal-grid span { padding: 4px 0; border-radius: 6px; }
-.cal-grid .now { background: var(--accent); font-weight: 700; }
+
+.date-card {
+  position: relative;
+  width: 128px;
+  padding: 0 0 12px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+  overflow: hidden;
+}
+.dc-rings { position: absolute; top: 6px; left: 0; right: 0; display: flex; justify-content: center; gap: 46px; }
+.dc-rings i { width: 8px; height: 8px; border-radius: 50%; background: rgba(0, 0, 0, .25); }
+.dc-month { padding: 18px 6px 6px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .5px; }
+.dc-day { margin-top: 6px; color: var(--primary); font-family: 'Poppins', 'Hind Siliguri', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1; }
+.dc-week { color: var(--muted); font-size: 14px; font-weight: 600; }
+
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; gap: 24px; }
-  .today { max-width: 360px; }
+  .dial { width: 140px; height: 140px; flex-basis: 140px; }
 }
 
 /* project viewer */
@@ -555,24 +560,25 @@ body { top: 0 !important; }
       </div>
       </div>
 
-      <aside class="today notranslate" aria-label="Clock and calendar">
-        <div class="today-top">
-          <svg class="dial" viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="47" class="dial-face"/>
-            <g class="dial-ticks"><line x1="50" y1="6" x2="50" y2="14" transform="rotate(0 50 50)" stroke-width="3"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(30 50 50)" stroke-width="1.5"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(60 50 50)" stroke-width="1.5"/><line x1="50" y1="6" x2="50" y2="14" transform="rotate(90 50 50)" stroke-width="3"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(120 50 50)" stroke-width="1.5"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(150 50 50)" stroke-width="1.5"/><line x1="50" y1="6" x2="50" y2="14" transform="rotate(180 50 50)" stroke-width="3"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(210 50 50)" stroke-width="1.5"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(240 50 50)" stroke-width="1.5"/><line x1="50" y1="6" x2="50" y2="14" transform="rotate(270 50 50)" stroke-width="3"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(300 50 50)" stroke-width="1.5"/><line x1="50" y1="8" x2="50" y2="12" transform="rotate(330 50 50)" stroke-width="1.5"/></g>
-            <line id="handH" class="hand-h" x1="50" y1="50" x2="50" y2="27"/>
-            <line id="handM" class="hand-m" x1="50" y1="50" x2="50" y2="17"/>
-            <line id="handS" class="hand-s" x1="50" y1="58" x2="50" y2="13"/>
-            <circle cx="50" cy="50" r="3.5" class="dial-pin"/>
-          </svg>
-          <div>
-            <div class="clock" id="clock">--:--</div>
-            <div class="today-date" id="todayDate"></div>
-          </div>
-        </div>
-        <div class="cal">
-          <div class="cal-head" id="calHead"></div>
-          <div class="cal-grid" id="calGrid"></div>
+      <aside class="today notranslate" aria-label="Clock and date">
+        <svg class="dial" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" class="ring-track"/>
+          <circle cx="60" cy="60" r="56" class="ring" id="secRing" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="49" class="dial-face"/>
+          <g class="dial-marks"><circle cx="60" cy="16.5" r=".9" transform="rotate(6 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(12 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(18 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(24 60 60)"/><line x1="60" y1="15" x2="60" y2="20" transform="rotate(30 60 60)" class="mk5"/><circle cx="60" cy="16.5" r=".9" transform="rotate(36 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(42 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(48 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(54 60 60)"/><line x1="60" y1="15" x2="60" y2="20" transform="rotate(60 60 60)" class="mk5"/><circle cx="60" cy="16.5" r=".9" transform="rotate(66 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(72 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(78 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(84 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(96 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(102 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(108 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(114 60 60)"/><line x1="60" y1="15" x2="60" y2="20" transform="rotate(120 60 60)" class="mk5"/><circle cx="60" cy="16.5" r=".9" transform="rotate(126 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(132 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(138 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(144 60 60)"/><line x1="60" y1="15" x2="60" y2="20" transform="rotate(150 60 60)" class="mk5"/><circle cx="60" cy="16.5" r=".9" transform="rotate(156 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(162 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(168 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(174 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(186 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(192 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(198 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(204 60 60)"/><line x1="60" y1="15" x2="60" y2="20" transform="rotate(210 60 60)" class="mk5"/><circle cx="60" cy="16.5" r=".9" transform="rotate(216 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(222 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(228 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(234 60 60)"/><line x1="60" y1="15" x2="60" y2="20" transform="rotate(240 60 60)" class="mk5"/><circle cx="60" cy="16.5" r=".9" transform="rotate(246 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(252 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(258 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(264 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(276 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(282 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(288 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(294 60 60)"/><line x1="60" y1="15" x2="60" y2="20" transform="rotate(300 60 60)" class="mk5"/><circle cx="60" cy="16.5" r=".9" transform="rotate(306 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(312 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(318 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(324 60 60)"/><line x1="60" y1="15" x2="60" y2="20" transform="rotate(330 60 60)" class="mk5"/><circle cx="60" cy="16.5" r=".9" transform="rotate(336 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(342 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(348 60 60)"/><circle cx="60" cy="16.5" r=".9" transform="rotate(354 60 60)"/></g>
+          <g class="dial-nums"><text x="60" y="24" id="num0" class="dial-num">12</text><text x="97" y="60" id="num1" class="dial-num">3</text><text x="60" y="97" id="num2" class="dial-num">6</text><text x="23" y="60" id="num3" class="dial-num">9</text></g>
+          <text x="60" y="80" class="dial-brand">SR</text>
+          <path id="handH" class="hand" d="M57.6 63 L59 34 Q60 31 61 34 L62.4 63 Z"/>
+          <path id="handM" class="hand" d="M58.4 64 L59.4 22 Q60 19.5 60.6 22 L61.6 64 Z"/>
+          <g id="handS"><circle cx="60" cy="4" r="3" class="sec-dot"/></g>
+          <circle cx="60" cy="60" r="4" class="dial-pin"/>
+          <circle cx="60" cy="60" r="1.6" fill="#fff"/>
+        </svg>
+        <div class="date-card">
+          <div class="dc-rings"><i></i><i></i></div>
+          <div class="dc-month" id="dcMonth"></div>
+          <div class="dc-day" id="dcDay"></div>
+          <div class="dc-week" id="dcWeek"></div>
         </div>
       </aside>
     </div>
@@ -996,44 +1002,32 @@ $('#logoutBtn').addEventListener('click', async () => {
 
 $('#yr').textContent = new Date().getFullYear();
 
-/* clock & calendar in the header area */
+/* clock & date in the header area */
 const LOCALES = { bn: 'bn-IN', en: 'en-IN', hi: 'hi-IN' };
+const RING = 2 * Math.PI * 56;
 let calDay = '';
 
 function renderToday() {
   const now = new Date();
   const loc = LOCALES[pageLang()] || 'en-IN';
-  const time = now.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit', second: '2-digit' });
-  const [main, ampm] = time.split(/\s(?=[^\s]+$)/);
-  $('#clock').innerHTML = esc(main) + (ampm ? '<small>' + esc(ampm) + '</small>' : '');
 
   const sec = now.getSeconds();
   const min = now.getMinutes() + sec / 60;
   const hr = (now.getHours() % 12) + min / 60;
-  $('#handS').setAttribute('transform', 'rotate(' + sec * 6 + ' 50 50)');
-  $('#handM').setAttribute('transform', 'rotate(' + min * 6 + ' 50 50)');
-  $('#handH').setAttribute('transform', 'rotate(' + hr * 30 + ' 50 50)');
+  $('#handH').setAttribute('transform', 'rotate(' + hr * 30 + ' 60 60)');
+  $('#handM').setAttribute('transform', 'rotate(' + min * 6 + ' 60 60)');
+  $('#handS').setAttribute('transform', 'rotate(' + sec * 6 + ' 60 60)');
+  $('#secRing').style.strokeDashoffset = RING * (1 - sec / 60);
 
   const key = loc + now.toDateString();
   if (key === calDay) return;
   calDay = key;
 
-  $('#todayDate').textContent = now.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  $('#calHead').textContent = now.toLocaleDateString(loc, { month: 'long', year: 'numeric' });
-
   const fmt = new Intl.NumberFormat(loc);
-  const first = new Date(now.getFullYear(), now.getMonth(), 1);
-  const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-  let html = '';
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(2024, 0, 7 + i); // a Sunday, then Monday...
-    html += '<span class="wd">' + esc(d.toLocaleDateString(loc, { weekday: 'narrow' })) + '</span>';
-  }
-  for (let i = 0; i < first.getDay(); i++) html += '<span></span>';
-  for (let d = 1; d <= days; d++) {
-    html += '<span' + (d === now.getDate() ? ' class="now"' : '') + '>' + fmt.format(d) + '</span>';
-  }
-  $('#calGrid').innerHTML = html;
+  [12, 3, 6, 9].forEach((n, i) => { $('#num' + i).textContent = fmt.format(n); });
+  $('#dcMonth').textContent = now.toLocaleDateString(loc, { month: 'long', year: 'numeric' });
+  $('#dcDay').textContent = fmt.format(now.getDate());
+  $('#dcWeek').textContent = now.toLocaleDateString(loc, { weekday: 'long' });
 }
 
 renderToday();
