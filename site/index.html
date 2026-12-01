@@ -34,13 +34,13 @@
 <script>
 (function () {
   var themes = [
-    { p: '#1e3a5f', pd: '#152a45', ps: '#e8eef6', a: '#e8792b', as: '#fdf0e6' }, // Sun - navy & orange
-    { p: '#0f5c5c', pd: '#0a4545', ps: '#e3f1f1', a: '#d9962a', as: '#fcf3e1' }, // Mon - teal & amber
-    { p: '#6b1f2a', pd: '#521720', ps: '#f5e6e8', a: '#c9962c', as: '#faf1df' }, // Tue - maroon & gold
-    { p: '#1f5a3d', pd: '#16432d', ps: '#e5f0ea', a: '#e0684b', as: '#fcebe6' }, // Wed - green & coral
-    { p: '#3b2a6b', pd: '#2c1f52', ps: '#ece8f5', a: '#e39b2d', as: '#fcf2e1' }, // Thu - purple & saffron
-    { p: '#2b2f36', pd: '#1d2025', ps: '#eceef1', a: '#f07a2b', as: '#fdefe5' }, // Fri - charcoal & orange
-    { p: '#1f4e8c', pd: '#173b6a', ps: '#e6eef8', a: '#e5a41f', as: '#fdf4de' }  // Sat - blue & yellow
+    { p: '#1e3a5f', pd: '#152a45', ps: '#e8eef6', a: '#e0702a', as: '#fdf0e6' }, // navy & orange
+    { p: '#0f5c5c', pd: '#0a4545', ps: '#e3f1f1', a: '#c47f17', as: '#fcf3e1' }, // teal & amber
+    { p: '#6b1f2a', pd: '#521720', ps: '#f5e6e8', a: '#b8862a', as: '#faf1df' }, // maroon & gold
+    { p: '#1f5a3d', pd: '#16432d', ps: '#e5f0ea', a: '#d9583a', as: '#fcebe6' }, // green & coral
+    { p: '#3b2a6b', pd: '#2c1f52', ps: '#ece8f5', a: '#cf821c', as: '#fcf2e1' }, // purple & saffron
+    { p: '#2b2f36', pd: '#1d2025', ps: '#eceef1', a: '#e06a1e', as: '#fdefe5' }, // charcoal & orange
+    { p: '#1f4e8c', pd: '#173b6a', ps: '#e6eef8', a: '#c98a10', as: '#fdf4de' }  // blue & yellow
   ];
   // a new colour set every time the page is opened or refreshed (never the same one twice in a row)
   var m = location.search.match(/[?&]theme=(\d)/);
@@ -78,6 +78,7 @@
   --primary-soft: #e8eef6;
   --accent: #e8792b;
   --accent-soft: #fdf0e6;
+  --accent-light: color-mix(in srgb, var(--accent) 45%, #fff);
   --wa: #25d366;
 }
 
@@ -155,7 +156,7 @@ a { color: var(--primary); text-decoration: none; }
 }
 .about-side .logo { margin-bottom: 22px; }
 .about-side h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; }
-.about-side .role { margin-top: 6px; color: #ffd2b0; font-weight: 600; }
+.about-side .role { margin-top: 6px; color: var(--accent-light); font-weight: 600; }
 .about-side .lead { margin-top: 16px; max-width: 460px; color: rgba(255, 255, 255, .8); }
 
 .service-list { list-style: none; margin: 24px 0 28px; display: grid; gap: 10px; }
@@ -225,7 +226,7 @@ a { color: var(--primary); text-decoration: none; }
   color: #fff;
 }
 .hero-inner { max-width: 1200px; margin: 0 auto; }
-.hero .hi { color: #ffd2b0; font-weight: 600; }
+.hero .hi { color: var(--accent-light); font-weight: 600; }
 .hero h2 { margin-top: 6px; font-size: clamp(28px, 5vw, 44px); line-height: 1.2; }
 .hero p { margin-top: 10px; max-width: 560px; color: rgba(255, 255, 255, .8); }
 .hero .contact-row { margin-top: 22px; }
@@ -459,6 +460,25 @@ body { top: 0 !important; }
 .dc-day { margin-top: auto; color: var(--primary); font-family: 'Poppins', 'Hind Siliguri', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1; }
 .dc-week { margin-bottom: auto; color: var(--muted); font-size: 14px; font-weight: 600; }
 
+/* headline colour sweep: white text with a slow band of the accent colour passing through */
+.shine-text {
+  background: linear-gradient(100deg, #fff 0%, #fff 40%, var(--accent-light) 50%, #fff 60%, #fff 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sweep 7s ease-in-out infinite;
+}
+@keyframes sweep { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0 0; } }
+.section-title h3::after { animation: grow 1s ease-out both; }
+@keyframes grow { from { width: 0; } to { width: 44px; } }
+.card h3 { transition: color .25s; }
+.card:hover h3 { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .shine-text { animation: none; background: none; color: #fff; }
+  .section-title h3::after { animation: none; }
+}
+
 /* gentle motion for the clock area */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes flip { from { opacity: 0; transform: perspective(500px) rotateX(-80deg); } to { opacity: 1; transform: none; } }
@@ -566,7 +586,7 @@ body { top: 0 !important; }
 <section id="loginView" class="login-wrap hidden">
   <div class="about-side">
     <div class="logo notranslate">SR</div>
-    <h1 class="notranslate">Subhamoy Roy</h1>
+    <h1 class="notranslate shine-text">Subhamoy Roy</h1>
     <div class="role">AI Web Designer · Purba Bardhaman</div>
     <p class="lead"><span data-t="lead">দোকান, ক্লিনিক, জিম আর ছোট ব্যবসার জন্য ওয়েবসাইট আর হিসাবের সফটওয়্যার বানাই — দেখতে সুন্দর, ফোনে সহজে চলে।</span></p>
     <ul class="service-list">
@@ -618,7 +638,7 @@ body { top: 0 !important; }
     <div class="hero-inner">
       <div class="hero-text">
       <div class="hi"><span data-t="hello">নমস্কার,</span> <span id="vName" class="notranslate"></span></div>
-      <h2><span data-t="heroTitle">আমার বানানো লাইভ ওয়েবসাইট</span></h2>
+      <h2><span class="shine-text" data-t="heroTitle">আমার বানানো লাইভ ওয়েবসাইট</span></h2>
       <p><span data-t="heroText">নিচের যেকোনো কাজে ট্যাপ করুন — পুরো ওয়েবসাইটটা খুলে যাবে। পছন্দ হলে এরকম একটা আপনার জন্যও বানিয়ে দেব।</span></p>
       <div class="contact-row">
         <a class="btn btn-accent" href="tel:+919474368613"><svg><use href="#i-call"/></svg><span data-t="call">কল করুন</span></a>
