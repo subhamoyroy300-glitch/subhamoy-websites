@@ -140,8 +140,8 @@ a { color: var(--primary); text-decoration: none; }
   justify-content: center;
   padding: 48px clamp(24px, 6vw, 80px);
   background:
-    linear-gradient(rgba(30, 58, 95, .94), rgba(21, 42, 69, .97)),
-    repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 22px);
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 22px),
+    linear-gradient(var(--primary), var(--primary-dark));
   color: #fff;
 }
 .about-side .logo { margin-bottom: 22px; }
@@ -211,8 +211,8 @@ a { color: var(--primary); text-decoration: none; }
 .hero {
   padding: 44px clamp(16px, 4vw, 48px) 70px;
   background:
-    linear-gradient(rgba(30, 58, 95, .96), rgba(30, 58, 95, .96)),
-    repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 22px);
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .04) 0 1px, transparent 1px 22px),
+    var(--primary);
   color: #fff;
 }
 .hero-inner { max-width: 1200px; margin: 0 auto; }
