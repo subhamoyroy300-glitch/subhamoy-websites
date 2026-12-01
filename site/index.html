@@ -416,6 +416,25 @@ body { top: 0 !important; }
 .hand-m { stroke: #111; stroke-width: 4; }
 .hand-s { stroke: #e01b1b; stroke-width: 1.6; }
 
+.today-side { display: flex; flex-direction: column; gap: 12px; width: 150px; }
+.today-side .date-card { width: 100%; }
+.weather {
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+}
+.wx-main { display: flex; align-items: center; gap: 8px; }
+.wx-icon { font-size: 26px; line-height: 1; }
+.wx-temp { font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 600; line-height: 1; }
+.wx-desc { margin-top: 4px; font-size: 14px; font-weight: 600; }
+.wx-more { font-size: 12px; color: rgba(255, 255, 255, .75); }
+.wx-place { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; font-size: 12px; color: rgba(255, 255, 255, .85); }
+.wx-place span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.wx-place button { flex: 0 0 26px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .15); color: #fff; cursor: pointer; }
+.wx-place button:hover { background: rgba(255, 255, 255, .28); }
+.wx-place svg { width: 15px; height: 15px; }
 .date-card {
   position: relative;
   width: 128px;
@@ -590,11 +609,27 @@ body { top: 0 !important; }
           <line id="handS" class="hand-s" x1="100" y1="124" x2="100" y2="26"/>
           <circle cx="100" cy="100" r="7.5" fill="url(#pearl)" stroke="#b9b29a" stroke-width=".8"/>
         </svg>
-        <div class="date-card">
-          <div class="dc-rings"><i></i><i></i></div>
-          <div class="dc-month" id="dcMonth"></div>
-          <div class="dc-day" id="dcDay"></div>
-          <div class="dc-week" id="dcWeek"></div>
+        <div class="today-side">
+          <div class="date-card">
+            <div class="dc-rings"><i></i><i></i></div>
+            <div class="dc-month" id="dcMonth"></div>
+            <div class="dc-day" id="dcDay"></div>
+            <div class="dc-week" id="dcWeek"></div>
+          </div>
+          <div class="weather" id="weather">
+            <div class="wx-main">
+              <span class="wx-icon" id="wxIcon">·</span>
+              <span class="wx-temp" id="wxTemp">--°</span>
+            </div>
+            <div class="wx-desc" id="wxDesc"></div>
+            <div class="wx-more" id="wxMore"></div>
+            <div class="wx-place">
+              <span id="wxPlace"></span>
+              <button type="button" id="wxLocate" title="My location" aria-label="My location">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
       </aside>
     </div>
@@ -708,6 +743,10 @@ const TEXT = {
     "ctaBtn": "এখনই কথা বলুন",
     "langT": "ভাষা",
     "cv": "আমার CV",
+    "wxHum": "আর্দ্রতা",
+    "wxWind": "হাওয়া",
+    "wxErr": "আবহাওয়া পাওয়া যায়নি",
+    "wxDenied": "লোকেশন চালু করুন",
     "more": "আরও ভাষা",
     "namePh": "যেমন: Rahul Das",
     "phonePh": "১০ সংখ্যার নম্বর",
@@ -750,6 +789,10 @@ const TEXT = {
     "ctaBtn": "Talk now",
     "langT": "Language",
     "cv": "My CV",
+    "wxHum": "Humidity",
+    "wxWind": "Wind",
+    "wxErr": "Weather unavailable",
+    "wxDenied": "Turn on location",
     "more": "More languages",
     "namePh": "e.g. Rahul Das",
     "phonePh": "10 digit number",
@@ -792,6 +835,10 @@ const TEXT = {
     "ctaBtn": "अभी बात करें",
     "langT": "भाषा",
     "cv": "मेरा CV",
+    "wxHum": "नमी",
+    "wxWind": "हवा",
+    "wxErr": "मौसम नहीं मिला",
+    "wxDenied": "लोकेशन चालू करें",
     "more": "और भाषाएँ",
     "namePh": "जैसे: Rahul Das",
     "phonePh": "10 अंकों का नंबर",
@@ -851,7 +898,7 @@ function applyLang() {
   document.querySelectorAll('[data-tp]').forEach((el) => { el.placeholder = t(el.dataset.tp); });
   document.querySelectorAll('.lang-switch button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
   document.querySelectorAll('.lang-now').forEach((el) => { el.textContent = LANGS[lang] || langName(lang); });
-  if (window.todayReady) { calDay = ''; renderToday(); }
+  if (window.todayReady) { calDay = ''; renderToday(); renderWeather(); }
   document.querySelectorAll('.lang-more option[value=""]').forEach((o) => { o.textContent = '🌐 ' + t('more'); });
   document.querySelectorAll('.lang-more').forEach((s) => s.classList.toggle('on', isWorld(lang)));
   document.querySelectorAll('.lang-select').forEach((s) => {
@@ -1051,6 +1098,84 @@ function renderToday() {
 renderToday();
 setInterval(renderToday, 1000);
 window.todayReady = true;
+
+/* weather (Open-Meteo, no key needed). Default place: Purba Bardhaman */
+const WX_HOME = { lat: 23.2324, lon: 87.8615, name: { bn: 'পূর্ব বর্ধমান', en: 'Purba Bardhaman', hi: 'पूर्व बर्धमान' } };
+const WX_TEXT = {
+  bn: { 0: 'পরিষ্কার আকাশ', 1: 'প্রায় পরিষ্কার', 2: 'আংশিক মেঘলা', 3: 'মেঘলা', 45: 'কুয়াশা', 51: 'গুঁড়ি গুঁড়ি বৃষ্টি', 61: 'বৃষ্টি', 65: 'ভারী বৃষ্টি', 71: 'তুষারপাত', 80: 'হালকা বর্ষণ', 95: 'বজ্রবৃষ্টি' },
+  en: { 0: 'Clear sky', 1: 'Mostly clear', 2: 'Partly cloudy', 3: 'Cloudy', 45: 'Fog', 51: 'Drizzle', 61: 'Rain', 65: 'Heavy rain', 71: 'Snow', 80: 'Showers', 95: 'Thunderstorm' },
+  hi: { 0: 'साफ़ आसमान', 1: 'लगभग साफ़', 2: 'आंशिक बादल', 3: 'बादल', 45: 'कोहरा', 51: 'बूंदाबांदी', 61: 'बारिश', 65: 'तेज़ बारिश', 71: 'बर्फ़बारी', 80: 'बौछारें', 95: 'आंधी-तूफ़ान' }
+};
+let wxData = null;
+
+function wxGroup(code) {
+  if (code <= 3) return code;
+  if (code <= 48) return 45;
+  if (code <= 57) return 51;
+  if (code === 65 || code === 67) return 65;
+  if (code <= 67) return 61;
+  if (code <= 77) return 71;
+  if (code <= 82) return 80;
+  return 95;
+}
+
+function wxIcon(code, isDay) {
+  const g = wxGroup(code);
+  if (g === 0) return isDay ? '☀️' : '🌙';
+  if (g === 1 || g === 2) return isDay ? '⛅' : '☁️';
+  return { 3: '☁️', 45: '🌫️', 51: '🌦️', 61: '🌧️', 65: '🌧️', 71: '❄️', 80: '🌦️', 95: '⛈️' }[g];
+}
+
+function wxPlace() {
+  try { return JSON.parse(localStorage.getItem('wxPlace')) || null; } catch (e) { return null; }
+}
+
+function renderWeather() {
+  if (!wxData) return;
+  const l = pageLang();
+  const fmt = new Intl.NumberFormat(LOCALES[l] || 'en-IN', { maximumFractionDigits: 0 });
+  const c = wxData.current;
+  $('#wxIcon').textContent = wxIcon(c.weather_code, c.is_day);
+  $('#wxTemp').textContent = fmt.format(c.temperature_2m) + '°';
+  $('#wxDesc').textContent = WX_TEXT[l][wxGroup(c.weather_code)];
+  $('#wxMore').textContent = fmt.format(wxData.daily.temperature_2m_max[0]) + '° / ' + fmt.format(wxData.daily.temperature_2m_min[0]) + '° · '
+    + t('wxHum') + ' ' + fmt.format(c.relative_humidity_2m) + '%';
+  const p = wxPlace();
+  $('#wxPlace').textContent = p ? p.name : WX_HOME.name[l];
+}
+
+async function loadWeather() {
+  const p = wxPlace() || WX_HOME;
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + p.lat + '&longitude=' + p.lon
+    + '&current=temperature_2m,relative_humidity_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1';
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.status);
+    wxData = await res.json();
+    renderWeather();
+  } catch (e) {
+    $('#wxDesc').textContent = t('wxErr');
+  }
+}
+
+$('#wxLocate').addEventListener('click', () => {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    const lat = +pos.coords.latitude.toFixed(3);
+    const lon = +pos.coords.longitude.toFixed(3);
+    let name = lat + ', ' + lon;
+    try {
+      const g = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=' + pageLang()).then((r) => r.json());
+      name = g.city || g.locality || g.principalSubdivision || name;
+    } catch (e) {}
+    try { localStorage.setItem('wxPlace', JSON.stringify({ lat, lon, name })); } catch (e) {}
+    loadWeather();
+  }, () => { $('#wxPlace').textContent = t('wxDenied'); }, { timeout: 10000 });
+});
+
+loadWeather();
+setInterval(loadWeather, 15 * 60 * 1000);
+
 
 
 (async () => {
