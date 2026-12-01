@@ -479,6 +479,14 @@ body { top: 0 !important; }
   .section-title h3::after { animation: none; }
 }
 
+/* scroll reveal: things slide in when they come into view, from below or above */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.from-top { transform: translateY(-30px); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
 /* gentle motion for the clock area */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes flip { from { opacity: 0; transform: perspective(500px) rotateX(-80deg); } to { opacity: 1; transform: none; } }
@@ -1057,6 +1065,7 @@ async function loadGallery() {
   grid.innerHTML = res.projects.map(projectCard).join('')
     || '<p class="empty" data-t="empty">' + t('empty') + '</p>';
 
+  reveal(grid.querySelectorAll('.card'));
   grid.querySelectorAll('.card').forEach((card) => {
     card.addEventListener('click', () => openProject(card));
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter') openProject(card); });
@@ -1125,6 +1134,33 @@ $('#logoutBtn').addEventListener('click', async () => {
   await api('logout');
   location.reload();
 });
+
+
+/* scroll reveal, works both scrolling down and back up */
+const revealer = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.remove('from-top');
+          e.target.classList.add('in');
+        } else {
+          e.target.classList.remove('in');
+          e.target.classList.toggle('from-top', e.boundingClientRect.top < 0);
+        }
+      });
+    }, { threshold: 0.12 })
+  : null;
+
+function reveal(elements) {
+  if (!revealer) return;
+  elements.forEach((el, i) => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = (i % 3) * 90 + 'ms';
+    revealer.observe(el);
+  });
+}
+
+reveal(document.querySelectorAll('.hero-text > *, .stat, .section-title, .service, .cta-box, footer, .about-side > *, .login-card'));
 
 $('#yr').textContent = new Date().getFullYear();
 
