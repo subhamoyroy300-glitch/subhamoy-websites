@@ -32,18 +32,20 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f4f6f9;
   --surface: #ffffff;
-  --input: #ffffff;
   --line: #dfe3ea;
   --text: #1f2937;
   --muted: #6b7280;
   --primary: #1e3a5f;
   --primary-dark: #152a45;
+  --primary-soft: #e8eef6;
   --accent: #e8792b;
+  --accent-soft: #fdf0e6;
+  --wa: #25d366;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,31 +55,35 @@ body {
   font-family: 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
+h1, h2, h3, .brand-name { font-family: 'Poppins', 'Hind Siliguri', sans-serif; }
 a { color: var(--primary); text-decoration: none; }
 .hidden { display: none !important; }
 
 .logo {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 16px;
-  border: 2px solid var(--primary);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--primary);
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
   font-weight: 700;
-  font-size: 22px;
+  font-size: 20px;
 }
 
+/* buttons */
 .btn {
-  width: 100%;
-  padding: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--primary);
   color: #fff;
   font: inherit;
@@ -87,54 +93,80 @@ a { color: var(--primary); text-decoration: none; }
 }
 .btn:hover { background: var(--primary-dark); }
 .btn:disabled { opacity: .6; cursor: wait; }
-.btn-outline {
-  width: auto;
-  padding: 8px 16px;
-  background: transparent;
-  color: var(--primary);
-  border: 1px solid var(--primary);
-}
-.btn-outline:hover { background: var(--primary); color: #fff; }
+.btn svg { width: 18px; height: 18px; fill: currentColor; }
+.btn-block { width: 100%; }
+.btn-accent { background: var(--accent); }
+.btn-accent:hover { background: #d4681d; }
+.btn-wa { background: var(--wa); }
+.btn-wa:hover { background: #1eb457; }
+.btn-light { background: #fff; color: var(--primary); }
+.btn-light:hover { background: var(--primary-soft); }
+.btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .5); padding: 8px 16px; }
+.btn-ghost:hover { background: #fff; color: var(--primary); }
 
-/* login */
+/* ---------- login page ---------- */
 .login-wrap {
   min-height: 100vh;
   display: grid;
-  place-items: center;
-  padding: 24px 16px;
+  grid-template-columns: 1fr 1fr;
 }
+.about-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px clamp(24px, 6vw, 80px);
+  background:
+    linear-gradient(rgba(30, 58, 95, .94), rgba(21, 42, 69, .97)),
+    repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 22px);
+  color: #fff;
+}
+.about-side .logo { margin-bottom: 22px; }
+.about-side h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; }
+.about-side .role { margin-top: 6px; color: #ffd2b0; font-weight: 600; }
+.about-side .lead { margin-top: 16px; max-width: 460px; color: rgba(255, 255, 255, .8); }
+
+.service-list { list-style: none; margin: 24px 0 28px; display: grid; gap: 10px; }
+.service-list li { display: flex; align-items: center; gap: 10px; }
+.service-list li::before {
+  content: '';
+  flex: 0 0 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.contact-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.form-side { display: grid; place-items: center; padding: 40px 20px; }
 .login-card {
   width: 100%;
   max-width: 400px;
-  padding: 32px 26px;
+  padding: 34px 28px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-top: 5px solid var(--accent);
-  border-radius: 6px;
-  box-shadow: 0 2px 10px rgba(30, 58, 95, .06);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(30, 58, 95, .08);
 }
-.login-card h1 { text-align: center; font-size: 22px; }
-.login-card .sub { text-align: center; color: var(--muted); font-size: 14px; margin: 4px 0 22px; }
+.login-card h2 { font-size: 24px; }
+.login-card .sub { color: var(--muted); font-size: 15px; margin: 4px 0 24px; }
 
-.field { margin-bottom: 14px; }
-.field label { display: block; margin-bottom: 5px; font-size: 14px; color: var(--muted); }
+.field { margin-bottom: 16px; }
+.field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
 .field input {
   width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--input);
+  border-radius: 8px;
+  background: #fff;
   color: var(--text);
   font: inherit;
   font-size: 15px;
 }
-.field input:focus { outline: 2px solid rgba(30, 58, 95, .18); border-color: var(--primary); }
+.field input:focus { outline: 3px solid rgba(30, 58, 95, .15); border-color: var(--primary); }
 
-.err { min-height: 18px; margin: 4px 0 10px; color: #c0392b; font-size: 13px; text-align: center; }
+.err { min-height: 18px; margin: 2px 0 10px; color: #c0392b; font-size: 13px; }
 .hint { margin-top: 14px; color: var(--muted); font-size: 13px; text-align: center; }
-.tel { font-weight: 600; white-space: nowrap; }
 
-/* gallery */
+/* ---------- gallery page ---------- */
 .topbar {
   position: sticky;
   top: 0;
@@ -147,81 +179,140 @@ a { color: var(--primary); text-decoration: none; }
   background: var(--primary);
   color: #fff;
 }
-.topbar .logo { background: transparent; border-color: #fff; color: #fff; }
-.topbar .brand small { color: rgba(255, 255, 255, .7); }
-.topbar .btn-outline { color: #fff; border-color: rgba(255, 255, 255, .6); }
-.topbar .btn-outline:hover { background: #fff; color: var(--primary); }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-.brand .logo { width: 40px; height: 40px; margin: 0; font-size: 14px; }
-.brand small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand .logo { width: 40px; height: 40px; border-radius: 10px; font-size: 15px; }
+.brand-name { font-weight: 600; font-size: 16px; line-height: 1.2; }
+.brand small { display: block; color: rgba(255, 255, 255, .7); font-size: 12px; font-weight: 400; font-family: 'Hind Siliguri', sans-serif; }
 
-.intro {
-  max-width: 1300px;
-  margin: 0 auto;
-  padding: 36px clamp(16px, 4vw, 48px) 8px;
+.hero {
+  padding: 44px clamp(16px, 4vw, 48px) 70px;
+  background:
+    linear-gradient(rgba(30, 58, 95, .96), rgba(30, 58, 95, .96)),
+    repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 22px);
+  color: #fff;
 }
-.intro .hi { color: var(--muted); }
-.intro h2 {
-  display: inline-block;
-  padding-bottom: 10px;
-  border-bottom: 3px solid var(--accent);
-  font-size: clamp(26px, 4.5vw, 38px);
-}
-.intro p { margin-top: 12px; color: var(--muted); }
+.hero-inner { max-width: 1200px; margin: 0 auto; }
+.hero .hi { color: #ffd2b0; font-weight: 600; }
+.hero h2 { margin-top: 6px; font-size: clamp(28px, 5vw, 44px); line-height: 1.2; }
+.hero p { margin-top: 10px; max-width: 560px; color: rgba(255, 255, 255, .8); }
+.hero .contact-row { margin-top: 22px; }
 
-.grid {
+.stats {
+  position: relative;
+  max-width: 1200px;
+  margin: -36px auto 0;
+  padding: 0 clamp(16px, 4vw, 48px);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 22px;
-  max-width: 1300px;
-  margin: 0 auto;
-  padding: 20px clamp(16px, 4vw, 48px) 60px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
 }
-.card {
+.stat {
+  padding: 16px 18px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(30, 58, 95, .06);
+}
+.stat b { display: block; font-family: 'Poppins', sans-serif; font-size: 24px; color: var(--primary); }
+.stat span { color: var(--muted); font-size: 14px; }
+
+.section { max-width: 1200px; margin: 0 auto; padding: 44px clamp(16px, 4vw, 48px) 10px; }
+.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+.section-title h3 { font-size: 22px; }
+.section-title h3::after { content: ''; display: block; width: 44px; height: 3px; margin-top: 6px; border-radius: 2px; background: var(--accent); }
+.section-title span { color: var(--muted); font-size: 14px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
 }
-.card:hover { border-color: var(--primary); box-shadow: 0 4px 14px rgba(30, 58, 95, .08); }
-.card .thumb { position: relative; aspect-ratio: 16 / 10; border-bottom: 1px solid var(--line); }
+.card:hover { border-color: var(--primary); box-shadow: 0 10px 26px rgba(30, 58, 95, .12); }
+.card .thumb { position: relative; aspect-ratio: 16 / 10; background: var(--primary-soft); }
 .card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card .chip {
   position: absolute;
   top: 12px;
   left: 12px;
   padding: 3px 10px;
-  border-radius: 3px;
+  border-radius: 20px;
   background: var(--accent);
   color: #fff;
   font-size: 12px;
+  font-weight: 600;
 }
-.card .body { padding: 16px 18px 18px; }
-.card h3 { font-size: 18px; margin-bottom: 4px; }
-.card p { color: var(--muted); font-size: 14px; }
+.card .body { flex: 1; display: flex; flex-direction: column; padding: 18px; }
+.card h3 { font-size: 17px; margin-bottom: 4px; }
+.card p { flex: 1; color: var(--muted); font-size: 14px; }
 .card .open {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 6px 12px;
-  border: 1px solid var(--primary);
-  border-radius: 4px;
+  align-self: flex-start;
+  margin-top: 14px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--primary-soft);
   color: var(--primary);
   font-size: 14px;
   font-weight: 600;
 }
-.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); }
+.card:hover .open { background: var(--primary); color: #fff; }
+.empty, .loading { grid-column: 1 / -1; padding: 40px 0; text-align: center; color: var(--muted); }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.service {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.service .ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.service .ic svg { width: 22px; height: 22px; }
+.service h4 { font-size: 16px; margin-bottom: 4px; }
+.service p { color: var(--muted); font-size: 14px; }
+
+.cta {
+  max-width: 1200px;
+  margin: 44px auto 0;
+  padding: 0 clamp(16px, 4vw, 48px);
+}
+.cta-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px clamp(20px, 4vw, 36px);
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+}
+.cta-box h3 { font-size: 22px; }
+.cta-box p { opacity: .9; }
 
 footer {
+  margin-top: 50px;
   padding: 26px 20px 90px;
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+  background: var(--primary-dark);
+  color: rgba(255, 255, 255, .75);
   font-size: 14px;
   text-align: center;
 }
+footer a { color: #fff; font-weight: 600; }
 
-.wa {
+.wa-float {
   position: fixed;
   right: 18px;
   bottom: 18px;
@@ -231,62 +322,147 @@ footer {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: #25d366;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+  background: var(--wa);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
 }
-.wa svg { width: 28px; height: 28px; fill: #fff; }
+.wa-float svg { width: 28px; height: 28px; fill: #fff; }
 
-.loading { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
-
+@media (max-width: 860px) {
+  .login-wrap { grid-template-columns: 1fr; }
+  .about-side { padding: 36px 22px 30px; }
+  .service-list { margin: 18px 0 22px; }
+  .form-side { padding: 26px 16px 40px; }
+}
 @media (max-width: 600px) {
   .brand small { display: none; }
+  .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .stat { padding: 12px; }
+  .stat b { font-size: 20px; }
+  .stat span { font-size: 12px; }
+  .section-title { flex-direction: column; align-items: flex-start; }
+  .cta-box .btn { width: 100%; }
 }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
+</svg>
+
+<!-- login -->
 <section id="loginView" class="login-wrap hidden">
-  <form class="login-card" id="enterForm" autocomplete="on">
+  <div class="about-side">
     <div class="logo">SR</div>
-    <h1>Welcome to my Work</h1>
-    <p class="sub">আমার কাজগুলো দেখতে আপনার নাম ও মোবাইল নম্বর দিন</p>
-    <div class="field">
-      <label for="eName">আপনার নাম</label>
-      <input id="eName" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="e.g. Rahul Das">
+    <h1>Subhamoy Roy</h1>
+    <div class="role">AI Web Designer · Purba Bardhaman</div>
+    <p class="lead">দোকান, ক্লিনিক, জিম আর ছোট ব্যবসার জন্য ওয়েবসাইট আর হিসাবের সফটওয়্যার বানাই — দেখতে সুন্দর, ফোনে সহজে চলে।</p>
+    <ul class="service-list">
+      <li>ব্যবসার ওয়েবসাইট (ডাক্তার, জিম, জুয়েলারি, দোকান)</li>
+      <li>বিলিং, খাতা আর দৈনিক হিসাবের সফটওয়্যার</li>
+      <li>অ্যাডমিন প্যানেল, লগইন আর ডোমেন-হোস্টিং সেটআপ</li>
+    </ul>
+    <div class="contact-row">
+      <a class="btn btn-light" href="tel:+919474368613"><svg><use href="#i-call"/></svg>কল করুন</a>
+      <a class="btn btn-wa" href="https://wa.me/919474368613?text=Hi%20Subhamoy" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
     </div>
-    <div class="field">
-      <label for="ePhone">মোবাইল নম্বর</label>
-      <input id="ePhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10 digit number" maxlength="16">
-    </div>
-    <div class="err" id="enterErr"></div>
-    <button class="btn" type="submit">ভেতরে ঢুকুন →</button>
-    <p class="hint">একই নম্বর দিয়ে যেকোনো ফোন বা কম্পিউটার থেকে ঢুকলে আপনার একই অ্যাকাউন্ট খুলবে।</p>
-    <p class="hint"><b>Subhamoy Roy – AI Web Designer</b>, Bonpas, Purba Bardhaman। দোকান, ডাক্তার, জিম, জুয়েলারি ও রিচার্জ শপের জন্য ওয়েবসাইট ও বিলিং সফটওয়্যার বানাই। <a class="tel" href="tel:+919474368613">📞 9474368613</a></p>
-  </form>
+  </div>
+
+  <div class="form-side">
+    <form class="login-card" id="enterForm" autocomplete="on">
+      <h2>আমার কাজ দেখুন</h2>
+      <p class="sub">নাম আর মোবাইল নম্বর দিয়ে ভেতরে আসুন</p>
+      <div class="field">
+        <label for="eName">আপনার নাম</label>
+        <input id="eName" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="যেমন: Rahul Das">
+      </div>
+      <div class="field">
+        <label for="ePhone">মোবাইল নম্বর</label>
+        <input id="ePhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="১০ সংখ্যার নম্বর" maxlength="16">
+      </div>
+      <div class="err" id="enterErr"></div>
+      <button class="btn btn-accent btn-block" type="submit">ভেতরে ঢুকুন →</button>
+      <p class="hint">একই নম্বর দিয়ে যেকোনো ফোন বা কম্পিউটার থেকে ঢুকলে আপনার একই অ্যাকাউন্ট খুলবে।</p>
+    </form>
+  </div>
 </section>
 
+<!-- gallery -->
 <section id="galleryView" class="hidden">
   <header class="topbar">
     <div class="brand">
       <div class="logo">SR</div>
-      <div>Subhamoy Roy<small>AI Web Designer</small></div>
+      <div class="brand-name">Subhamoy Roy<small>AI Web Designer</small></div>
     </div>
-    <button class="btn btn-outline" id="logoutBtn">Logout</button>
+    <button class="btn btn-ghost" id="logoutBtn">Logout</button>
   </header>
 
-  <div class="intro">
-    <div class="hi">নমস্কার, <b id="vName"></b></div>
-    <h2>My Live Projects</h2>
-    <p>যেকোনো কাজের ছবিতে ট্যাপ করুন — পুরো ওয়েবসাইটটা খুলে যাবে।</p>
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hi">নমস্কার, <span id="vName"></span></div>
+      <h2>আমার বানানো লাইভ ওয়েবসাইট</h2>
+      <p>নিচের যেকোনো কাজে ট্যাপ করুন — পুরো ওয়েবসাইটটা খুলে যাবে। পছন্দ হলে এরকম একটা আপনার জন্যও বানিয়ে দেব।</p>
+      <div class="contact-row">
+        <a class="btn btn-accent" href="tel:+919474368613"><svg><use href="#i-call"/></svg>কল করুন</a>
+        <a class="btn btn-wa" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      </div>
+    </div>
   </div>
 
-  <div class="grid" id="grid"><p class="loading">লোড হচ্ছে...</p></div>
+  <div class="stats">
+    <div class="stat"><b id="pCount">–</b><span>লাইভ প্রজেক্ট</span></div>
+    <div class="stat"><b>মোবাইল</b><span>ফোনে সহজে চলে</span></div>
+    <div class="stat"><b>বাংলা</b><span>বাংলায় সাপোর্ট</span></div>
+  </div>
 
-  <footer>© <span id="yr"></span> Subhamoy Roy · Bonpas, Purba Bardhaman · <a class="tel" href="tel:+919474368613">📞 9474368613</a></footer>
+  <div class="section">
+    <div class="section-title">
+      <h3>আমার কাজ</h3>
+      <span>ছবিতে ট্যাপ করে পুরো সাইট দেখুন</span>
+    </div>
+    <div class="grid" id="grid"><p class="loading">লোড হচ্ছে...</p></div>
+  </div>
 
-  <a class="wa" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
-  </a>
+  <div class="section">
+    <div class="section-title"><h3>আমি যা বানাই</h3></div>
+    <div class="services">
+      <div class="service">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
+        <h4>ব্যবসার ওয়েবসাইট</h4>
+        <p>দোকান, ক্লিনিক, জিম, জুয়েলারি — আপনার ব্যবসার নিজের সাইট।</p>
+      </div>
+      <div class="service">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></div>
+        <h4>বিলিং ও খাতা</h4>
+        <p>বিল প্রিন্ট, বাকির হিসাব, দৈনিক বিক্রি আর লাভ এক জায়গায়।</p>
+      </div>
+      <div class="service">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h4>অ্যাডমিন প্যানেল</h4>
+        <p>নিজেই দাম, ছবি, লেখা বদলাতে পারবেন — কোড না জেনেও।</p>
+      </div>
+      <div class="service">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h4>ডোমেন ও হোস্টিং</h4>
+        <p>.com / .in নাম কেনা থেকে সাইট চালু করা আর Google-এ তোলা।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div class="cta-box">
+      <div>
+        <h3>আপনার ব্যবসার জন্য ওয়েবসাইট চান?</h3>
+        <p>একটা কল বা WhatsApp করুন, খরচ আর সময় জানিয়ে দেব।</p>
+      </div>
+      <a class="btn btn-light" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20need%20a%20website" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>এখনই কথা বলুন</a>
+    </div>
+  </div>
+
+  <footer>© <span id="yr"></span> Subhamoy Roy · Bonpas, Purba Bardhaman · <a href="tel:+919474368613">9474368613</a></footer>
+
+  <a class="wa-float" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
 </section>
 
 <script>
@@ -332,6 +508,7 @@ async function loadGallery() {
   if (!res.ok) return showView('login');
 
   $('#vName').textContent = res.user.name;
+  $('#pCount').textContent = res.projects.length;
   const grid = $('#grid');
   grid.innerHTML = res.projects.map(projectCard).join('')
     || '<p class="empty">এখনো কোনো প্রজেক্ট নেই</p>';
