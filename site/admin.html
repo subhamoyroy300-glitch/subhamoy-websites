@@ -254,6 +254,32 @@ th { position: sticky; top: 0; background: var(--white); color: var(--muted); fo
 .pitem div { padding: 10px 12px; font-size: 13px; word-break: break-all; }
 .pitem .act { display: flex; gap: 8px; padding-top: 0; }
 
+.sidebar .count { float: right; min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--red); color: #fff; font-size: 12px; text-align: center; }
+.sidebar button.active .count { background: #fff; color: var(--red); }
+.panel select, .panel textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d8cfc0;
+  border-radius: 4px;
+  background: #fffdf9;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+.panel td select { width: auto; padding: 4px 6px; font-size: 13px; }
+.rv-admin { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.rv-item { padding: 14px; border: 1px solid var(--line); border-radius: 6px; }
+.rv-item.pending { border-color: #e0a43a; background: #fffaf0; }
+.rv-item .stars { color: #e0a43a; letter-spacing: 2px; }
+.rv-item p { margin: 6px 0; font-size: 14px; }
+.rv-item small { color: var(--muted); }
+.rv-item .act { display: flex; gap: 8px; margin-top: 10px; }
+.qi-row { display: grid; grid-template-columns: 1fr 120px 36px; gap: 8px; margin-bottom: 8px; }
+.qi-row input { padding: 8px 10px; border: 1px solid #d8cfc0; border-radius: 4px; background: #fffdf9; font: inherit; font-size: 14px; }
+.qi-del { border: 1px solid var(--line); border-radius: 4px; background: var(--white); cursor: pointer; }
+.note-box { margin-bottom: 16px; padding: 12px 14px; border-left: 4px solid var(--green); border-radius: 4px; background: var(--green-light); font-size: 14px; line-height: 1.7; }
+#waForm .check { margin-bottom: 6px; }
+
 .toast {
   position: fixed;
   bottom: 20px;
@@ -329,7 +355,13 @@ th { position: sticky; top: 0; background: var(--white); color: var(--muted); fo
     <button data-tab="home">Overview</button>
     <button data-tab="users">Users</button>
     <button data-tab="activity">Activity</button>
+    <button data-tab="bookings">Bookings</button>
+    <button data-tab="reviews">Reviews</button>
     <button data-tab="projects">Projects</button>
+    <button data-tab="blog">Blog</button>
+    <button data-tab="packages">Packages</button>
+    <button data-tab="reports">Reports</button>
+    <button data-tab="whatsapp">WhatsApp</button>
     <button data-tab="account">Account</button>
   </nav>
   <div class="shade hidden" id="shade"></div>
@@ -392,6 +424,109 @@ th { position: sticky; top: 0; background: var(--white); color: var(--muted); fo
         </div>
       </form>
       <div class="plist" id="plist"></div>
+    </section>
+
+    <section data-sec="bookings" class="panel">
+      <h3>বুকিং <span class="note">সাইট থেকে আসা কাজের অনুরোধ</span></h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>তারিখ</th><th>নাম</th><th>মোবাইল</th><th>কাজ</th><th>প্যাকেজ</th><th>বাজেট</th><th>কবে চাই</th><th>কোটেশন</th><th>বার্তা</th><th>অবস্থা</th><th></th></tr></thead>
+          <tbody id="bkBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-sec="reviews" class="panel">
+      <h3>রিভিউ <span class="note">অনুমোদন দিলে তবেই সাইটে দেখাবে</span></h3>
+      <div class="rv-admin" id="rvAdmin"></div>
+    </section>
+
+    <section data-sec="blog" class="panel">
+      <h3><span id="postFormTitle">নতুন লেখা</span><button class="btn outline sm hidden" id="postCancel">Cancel edit</button></h3>
+      <form id="postForm">
+        <input type="hidden" id="postId">
+        <div class="field"><label>টাইটেল *</label><input id="postTitle" required maxlength="160" placeholder="ডাক্তারবাবুর ওয়েবসাইট কীভাবে বানালাম"></div>
+        <div class="form-grid">
+          <div class="field"><label>ছবির লিংক</label><input id="postImg" placeholder="uploads/... বা https://..."></div>
+          <div class="field"><label>অথবা ছবি আপলোড</label><input id="postFile" type="file" accept="image/*"></div>
+        </div>
+        <div class="field"><label>ছোট সারাংশ (না দিলে লেখার শুরু থেকে নেবে)</label><input id="postExcerpt" maxlength="300"></div>
+        <div class="field"><label>পুরো লেখা * (ফাঁকা লাইন দিলে নতুন অনুচ্ছেদ)</label><textarea id="postBody" rows="10" required></textarea></div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="postPub" checked> সাইটে দেখাবে</label>
+          <button class="btn" type="submit">Save</button>
+        </div>
+      </form>
+      <div class="tbl" style="margin-top:18px">
+        <table>
+          <thead><tr><th>তারিখ</th><th>টাইটেল</th><th>অবস্থা</th><th>পড়া হয়েছে</th><th></th></tr></thead>
+          <tbody id="postBodyList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-sec="packages">
+      <div class="panel">
+        <h3><span id="pkFormTitle">নতুন প্যাকেজ</span><button class="btn outline sm hidden" id="pkCancel">Cancel edit</button></h3>
+        <form id="pkForm">
+          <input type="hidden" id="pkId">
+          <div class="form-grid">
+            <div class="field"><label>নাম *</label><input id="pkName" required maxlength="80" placeholder="Standard"></div>
+            <div class="field"><label>দাম (₹) *</label><input id="pkPrice" type="number" min="0" required></div>
+            <div class="field"><label>সময়কাল</label><input id="pkPeriod" maxlength="40" placeholder="এককালীন / মাসিক"></div>
+            <div class="field"><label>ক্রম</label><input id="pkSort" type="number" value="1"></div>
+          </div>
+          <div class="field"><label>কী কী থাকবে (প্রতি লাইনে একটা)</label><textarea id="pkFeatures" rows="5"></textarea></div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="pkPopular"> "সবচেয়ে জনপ্রিয়" দেখাবে</label>
+            <button class="btn" type="submit">Save</button>
+          </div>
+        </form>
+        <div class="tbl" style="margin-top:18px">
+          <table>
+            <thead><tr><th>#</th><th>নাম</th><th>দাম</th><th>সময়কাল</th><th></th><th></th></tr></thead>
+            <tbody id="pkBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>কোটেশন ক্যালকুলেটরের জিনিস <span class="note">সাইটে ভিজিটর এগুলো টিক দিয়ে দাম দেখবে</span></h3>
+        <div id="qiRows"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn outline sm" type="button" id="qiAdd">+ নতুন লাইন</button>
+          <button class="btn" type="button" id="qiSave">Save</button>
+        </div>
+      </div>
+    </section>
+
+    <section data-sec="reports" class="panel">
+      <h3>মাসিক রিপোর্ট <span class="note">শেষ ৬ মাস <b class="legend-login">■</b> লগইন <b class="legend-new">■</b> বুকিং</span></h3>
+      <div class="chart" id="mChart"></div>
+      <div class="tbl" style="margin-top:16px">
+        <table>
+          <thead><tr><th>মাস</th><th>লগইন</th><th>নতুন অ্যাকাউন্ট</th><th>পেজ ভিউ</th><th>প্রজেক্ট ওপেন</th><th>বুকিং</th><th>রিভিউ</th></tr></thead>
+          <tbody id="mBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-sec="whatsapp" class="panel">
+      <h3>WhatsApp অ্যালার্ট</h3>
+      <p class="note-box">কেউ বুকিং করলে, রিভিউ দিলে বা সাইটে ঢুকলে তোমার WhatsApp-এ সাথে সাথে মেসেজ যাবে। এর জন্য একবার ফ্রি <b>CallMeBot</b> চালু করতে হয়:<br>
+        ১) ফোনে <b>+34 644 51 95 23</b> নম্বরটা সেভ করো ২) ওই নম্বরে WhatsApp-এ লেখো: <b>I allow callmebot to send me messages</b> ৩) উত্তরে একটা API key আসবে — সেটা নিচে বসাও।</p>
+      <form id="waForm">
+        <div class="form-grid">
+          <div class="field"><label>তোমার WhatsApp নম্বর</label><input id="waPhone" inputmode="numeric" placeholder="9474368613"></div>
+          <div class="field"><label>CallMeBot API key</label><input id="waKey" type="password" autocomplete="off" placeholder="key বসাও"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="waBooking" checked> নতুন বুকিং এলে</label>
+        <label class="check"><input type="checkbox" id="waReview" checked> নতুন রিভিউ এলে</label>
+        <label class="check"><input type="checkbox" id="waLogin" checked> কেউ সাইটে ঢুকলে</label>
+        <div class="row" style="margin-top:14px">
+          <button class="btn outline sm" type="button" id="waTest">টেস্ট মেসেজ পাঠাও</button>
+          <button class="btn" type="submit">Save</button>
+        </div>
+      </form>
     </section>
 
     <section data-sec="account">
@@ -549,6 +684,7 @@ async function load() {
   renderUsers();
   renderLog();
   renderProjects();
+  loadExtrasAdmin();
 }
 
 function renderUsers() {
@@ -739,6 +875,250 @@ $('#reset').addEventListener('click', async () => {
   await api('reset_stats', {});
   toast('Reset done');
   load();
+});
+
+
+/* ---------- bookings, reviews, blog, packages, reports, WhatsApp ---------- */
+let XD = null;
+const STATUS = { new: 'নতুন', contacted: 'কথা হয়েছে', done: 'কাজ শেষ', cancelled: 'বাতিল' };
+const rupee = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+
+async function loadExtrasAdmin() {
+  const d = await api('admin_extras');
+  if (!d.ok) return;
+  XD = d;
+  setBadge('bookings', d.pending.bookings);
+  setBadge('reviews', d.pending.reviews);
+  renderBookings();
+  renderReviewsAdmin();
+  renderPostsAdmin();
+  renderPackagesAdmin();
+  renderQuoteItems();
+  renderReport();
+  fillWhatsApp();
+}
+
+function setBadge(tab, n) {
+  const btn = document.querySelector('#sidebar [data-tab="' + tab + '"]');
+  let b = btn.querySelector('.count');
+  if (!b) { b = document.createElement('span'); b.className = 'count'; btn.appendChild(b); }
+  b.textContent = n;
+  b.classList.toggle('hidden', !n);
+}
+
+function renderBookings() {
+  $('#bkBody').innerHTML = XD.bookings.map((b) => {
+    let q = '—';
+    try { const o = JSON.parse(b.quote || 'null'); if (o && o.total) q = rupee(o.total); } catch (e) {}
+    return `<tr>
+      <td>${esc(b.created)}</td>
+      <td>${esc(b.name)}</td>
+      <td><a class="tag" href="https://wa.me/91${esc(b.phone)}" target="_blank" rel="noopener">${esc(b.phone)}</a></td>
+      <td>${esc(b.service)}</td>
+      <td>${esc(b.package || '—')}</td>
+      <td>${esc(b.budget || '—')}</td>
+      <td>${esc(b.want_date || '—')}</td>
+      <td>${q}</td>
+      <td style="white-space:normal;min-width:200px">${esc(b.message || '')}</td>
+      <td><select data-bstatus="${b.id}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${b.status === k ? ' selected' : ''}>${v}</option>`).join('')}</select></td>
+      <td class="acts"><button data-bdel="${b.id}">ডিলিট</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="11" style="color:var(--muted)">এখনো কোনো বুকিং আসেনি</td></tr>';
+}
+
+$('#bkBody').addEventListener('change', async (e) => {
+  const id = e.target.dataset.bstatus;
+  if (!id) return;
+  const r = await api('booking_update', { id, status: e.target.value });
+  toast(r.ok ? 'Saved ✓' : r.error);
+  loadExtrasAdmin();
+});
+$('#bkBody').addEventListener('click', async (e) => {
+  const id = e.target.dataset.bdel;
+  if (!id || !confirm('এই বুকিংটা ডিলিট করবেন?')) return;
+  await api('booking_update', { id, delete: true });
+  toast('Deleted');
+  loadExtrasAdmin();
+});
+
+function renderReviewsAdmin() {
+  $('#rvAdmin').innerHTML = XD.reviews.map((r) => `
+    <div class="rv-item${+r.approved ? '' : ' pending'}">
+      <div class="stars">${'★'.repeat(+r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+      <p>${esc(r.body)}</p>
+      <small>${esc(r.name)} · ${esc(r.created)} ${+r.approved ? '<span class="tag">সাইটে দেখাচ্ছে</span>' : '<span class="tag new">অনুমোদনের অপেক্ষায়</span>'}</small>
+      <div class="act">
+        <button class="btn sm" data-rapprove="${r.id}" data-on="${+r.approved ? 0 : 1}">${+r.approved ? 'লুকাও' : 'অনুমোদন দাও'}</button>
+        <button class="btn sm danger" data-rdel="${r.id}">ডিলিট</button>
+      </div>
+    </div>`).join('') || '<p style="color:var(--muted)">এখনো কোনো রিভিউ আসেনি</p>';
+}
+$('#rvAdmin').addEventListener('click', async (e) => {
+  const a = e.target.dataset.rapprove, d = e.target.dataset.rdel;
+  if (a) await api('review_update', { id: a, approved: e.target.dataset.on === '1' });
+  if (d) { if (!confirm('রিভিউটা ডিলিট করবেন?')) return; await api('review_update', { id: d, delete: true }); }
+  if (a || d) { toast('Done ✓'); loadExtrasAdmin(); }
+});
+
+function renderPostsAdmin() {
+  $('#postBodyList').innerHTML = XD.posts.map((p) => `<tr>
+      <td>${esc(String(p.created).slice(0, 10))}</td>
+      <td style="white-space:normal">${esc(p.title)}</td>
+      <td>${+p.published ? '<span class="tag">সাইটে আছে</span>' : '<span class="tag off">লুকানো</span>'}</td>
+      <td>${p.views}</td>
+      <td class="acts"><button data-pedit="${p.id}">Edit</button><button data-pdel="${p.id}">ডিলিট</button></td>
+    </tr>`).join('') || '<tr><td colspan="5" style="color:var(--muted)">এখনো কোনো লেখা নেই</td></tr>';
+}
+function resetPostForm() {
+  $('#postForm').reset();
+  $('#postId').value = '';
+  $('#postPub').checked = true;
+  $('#postFormTitle').textContent = 'নতুন লেখা';
+  $('#postCancel').classList.add('hidden');
+}
+$('#postCancel').addEventListener('click', resetPostForm);
+$('#postBodyList').addEventListener('click', async (e) => {
+  const ed = e.target.dataset.pedit, del = e.target.dataset.pdel;
+  if (ed) {
+    const p = XD.posts.find((x) => String(x.id) === ed);
+    $('#postId').value = p.id;
+    $('#postTitle').value = p.title;
+    $('#postImg').value = p.image || '';
+    $('#postExcerpt').value = p.excerpt || '';
+    $('#postBody').value = p.body || '';
+    $('#postPub').checked = !!+p.published;
+    $('#postFormTitle').textContent = 'Edit: ' + p.title;
+    $('#postCancel').classList.remove('hidden');
+    $('#postForm').scrollIntoView({ behavior: 'smooth' });
+  }
+  if (del && confirm('লেখাটা ডিলিট করবেন?')) { await api('post_delete', { id: del }); toast('Deleted'); loadExtrasAdmin(); }
+});
+$('#postForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  let image = $('#postImg').value.trim();
+  const file = $('#postFile').files[0];
+  if (file) {
+    const fd = new FormData();
+    fd.append('image', file);
+    const up = await api('upload', fd, true);
+    if (!up.ok) return toast(up.error);
+    image = up.path;
+  }
+  const r = await api('post_save', {
+    id: $('#postId').value, title: $('#postTitle').value, image,
+    excerpt: $('#postExcerpt').value, body: $('#postBody').value, published: $('#postPub').checked
+  });
+  if (!r.ok) return toast(r.error);
+  toast('Saved ✓');
+  resetPostForm();
+  loadExtrasAdmin();
+});
+
+function renderPackagesAdmin() {
+  $('#pkBody').innerHTML = XD.packages.map((p) => `<tr>
+      <td>${p.sort}</td>
+      <td>${esc(p.name)} ${+p.popular ? '<span class="tag new">জনপ্রিয়</span>' : ''}</td>
+      <td>${rupee(p.price)}</td>
+      <td>${esc(p.period || '')}</td>
+      <td style="white-space:normal;color:var(--muted)">${esc((p.features || '').split('\n').join(' · '))}</td>
+      <td class="acts"><button data-kedit="${p.id}">Edit</button><button data-kdel="${p.id}">ডিলিট</button></td>
+    </tr>`).join('');
+}
+function resetPkForm() {
+  $('#pkForm').reset();
+  $('#pkId').value = '';
+  $('#pkFormTitle').textContent = 'নতুন প্যাকেজ';
+  $('#pkCancel').classList.add('hidden');
+}
+$('#pkCancel').addEventListener('click', resetPkForm);
+$('#pkBody').addEventListener('click', async (e) => {
+  const ed = e.target.dataset.kedit, del = e.target.dataset.kdel;
+  if (ed) {
+    const p = XD.packages.find((x) => String(x.id) === ed);
+    $('#pkId').value = p.id;
+    $('#pkName').value = p.name;
+    $('#pkPrice').value = p.price;
+    $('#pkPeriod').value = p.period || '';
+    $('#pkSort').value = p.sort;
+    $('#pkFeatures').value = p.features || '';
+    $('#pkPopular').checked = !!+p.popular;
+    $('#pkFormTitle').textContent = 'Edit: ' + p.name;
+    $('#pkCancel').classList.remove('hidden');
+    $('#pkForm').scrollIntoView({ behavior: 'smooth' });
+  }
+  if (del && confirm('প্যাকেজটা ডিলিট করবেন?')) { await api('package_delete', { id: del }); toast('Deleted'); loadExtrasAdmin(); }
+});
+$('#pkForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await api('package_save', {
+    id: $('#pkId').value, name: $('#pkName').value, price: $('#pkPrice').value, period: $('#pkPeriod').value,
+    sort: $('#pkSort').value, features: $('#pkFeatures').value, popular: $('#pkPopular').checked
+  });
+  if (!r.ok) return toast(r.error);
+  toast('Saved ✓');
+  resetPkForm();
+  loadExtrasAdmin();
+});
+
+function quoteRow(it) {
+  return `<div class="qi-row">
+      <input class="qi-name" value="${esc(it.name)}" placeholder="কী কাজ" maxlength="80">
+      <input class="qi-price" type="number" min="0" value="${it.price}" placeholder="₹">
+      <button type="button" class="qi-del" aria-label="Remove">✕</button>
+    </div>`;
+}
+function renderQuoteItems() {
+  $('#qiRows').innerHTML = XD.quoteItems.map(quoteRow).join('');
+}
+$('#qiAdd').addEventListener('click', () => $('#qiRows').insertAdjacentHTML('beforeend', quoteRow({ name: '', price: '' })));
+$('#qiRows').addEventListener('click', (e) => { if (e.target.classList.contains('qi-del')) e.target.parentElement.remove(); });
+$('#qiSave').addEventListener('click', async () => {
+  const items = [...document.querySelectorAll('.qi-row')].map((r) => ({ name: r.querySelector('.qi-name').value, price: r.querySelector('.qi-price').value }));
+  const r = await api('quote_items_save', { items });
+  toast(r.ok ? 'Saved ✓' : r.error);
+  loadExtrasAdmin();
+});
+
+function renderReport() {
+  const rows = XD.report;
+  const max = Math.max(1, ...rows.map((m) => Math.max(m.logins, m.bookings)));
+  const names = (m) => new Date(m + '-01').toLocaleDateString('bn-IN', { month: 'short', year: '2-digit' });
+  $('#mChart').innerHTML = rows.map((m) => `
+    <div class="bar" title="${m.month}: ${m.logins} login, ${m.bookings} booking">
+      <em>${m.logins || ''}</em>
+      <i style="height:${m.logins / max * 100}%"></i>
+      <span class="s" style="height:${m.bookings / max * 100}%"></span>
+      <small>${names(m.month)}</small>
+    </div>`).join('');
+  $('#mBody').innerHTML = rows.slice().reverse().map((m) => `<tr>
+      <td>${names(m.month)}</td><td>${m.logins}</td><td>${m.signups}</td><td>${m.views}</td><td>${m.clicks}</td><td><b>${m.bookings}</b></td><td>${m.reviews}</td>
+    </tr>`).join('');
+}
+
+function fillWhatsApp() {
+  const s = XD.settings;
+  if (document.activeElement && document.activeElement.closest('#waForm')) return;
+  $('#waPhone').value = s.wa_phone;
+  $('#waKey').value = '';
+  $('#waKey').placeholder = s.wa_key_set ? '•••••• (বসানো আছে — বদলাতে নতুন key দাও)' : 'key বসাও';
+  $('#waBooking').checked = s.notify_booking;
+  $('#waReview').checked = s.notify_review;
+  $('#waLogin').checked = s.notify_login;
+}
+$('#waForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await api('settings_save', {
+    wa_phone: $('#waPhone').value, wa_key: $('#waKey').value,
+    notify_booking: $('#waBooking').checked, notify_review: $('#waReview').checked, notify_login: $('#waLogin').checked
+  });
+  toast(r.ok ? 'Saved ✓' : r.error);
+  $('#waKey').blur();
+  loadExtrasAdmin();
+});
+$('#waTest').addEventListener('click', async () => {
+  toast('পাঠানো হচ্ছে...');
+  const r = await api('wa_test', {});
+  toast(r.ok ? 'WhatsApp-এ টেস্ট মেসেজ গেছে ✓' : r.error);
 });
 
 /* ---------- start ---------- */
