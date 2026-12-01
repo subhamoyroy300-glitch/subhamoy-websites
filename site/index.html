@@ -32,7 +32,6 @@
 }
 </script>
 <script>
-// a different colour set for each day of the week
 (function () {
   var themes = [
     { p: '#1e3a5f', pd: '#152a45', ps: '#e8eef6', a: '#e8792b', as: '#fdf0e6' }, // Sun - navy & orange
@@ -43,8 +42,18 @@
     { p: '#2b2f36', pd: '#1d2025', ps: '#eceef1', a: '#f07a2b', as: '#fdefe5' }, // Fri - charcoal & orange
     { p: '#1f4e8c', pd: '#173b6a', ps: '#e6eef8', a: '#e5a41f', as: '#fdf4de' }  // Sat - blue & yellow
   ];
+  // a new colour set every time the page is opened or refreshed (never the same one twice in a row)
   var m = location.search.match(/[?&]theme=(\d)/);
-  var t = themes[m ? +m[1] % 7 : new Date().getDay()];
+  var i;
+  if (m) {
+    i = +m[1] % themes.length;
+  } else {
+    var last = -1;
+    try { last = +(localStorage.getItem('lastTheme') || -1); } catch (e) {}
+    do { i = Math.floor(Math.random() * themes.length); } while (i === last);
+    try { localStorage.setItem('lastTheme', i); } catch (e) {}
+  }
+  var t = themes[i];
   var r = document.documentElement.style;
   r.setProperty('--primary', t.p);
   r.setProperty('--primary-dark', t.pd);
