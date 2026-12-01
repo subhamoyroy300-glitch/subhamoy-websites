@@ -61,12 +61,17 @@ header.solid{background:rgba(10,5,6,.78);backdrop-filter:blur(12px);border-botto
 .role b{color:var(--text)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .monogram{justify-self:center;width:min(380px,80vw);aspect-ratio:3/4;position:relative;border-radius:22px;background:linear-gradient(160deg,#2a0c10,#0e0607);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 40px 100px -30px var(--glow);transform-style:preserve-3d;transition:transform .15s ease-out}
-.monogram .sr{font-family:Anton,sans-serif;font-size:min(10rem,40vw);line-height:1;background:linear-gradient(180deg,#fff,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateZ(60px)}
-.monogram .tag{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.monogram{overflow:hidden}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(.45) contrast(1.12) brightness(.92)}
+.tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,42,42,.08) 30%,rgba(120,8,16,.55) 75%,rgba(10,5,6,.95));mix-blend-mode:normal}
+.tint::before{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:color;opacity:.28}
+.monogram .tag{z-index:2}
+.monogram::before{z-index:2}
+.monogram .tag{text-shadow:0 1px 6px #000;position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .monogram .tag b{color:var(--red)}
 .monogram::before{content:"";position:absolute;inset:14px;border:1px dashed rgba(255,60,60,.25);border-radius:14px}
 .scroll-cue{position:absolute;bottom:26px;left:50%;translate:-50%;z-index:2;font-size:.7rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
-@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.monogram{width:min(190px,50vw);order:-1}.monogram .sr{font-size:5.5rem}.hero{padding-top:84px}.slash{left:50%}}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.monogram{width:min(220px,58vw);order:-1}.hero{padding-top:84px}.slash{left:50%}}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;background:rgba(23,10,13,.7);backdrop-filter:blur(6px);margin-top:-30px;position:relative;z-index:3}
@@ -114,7 +119,10 @@ section.block{padding:120px 0 40px}
 .frame{position:relative;aspect-ratio:1;max-width:440px;justify-self:center;width:100%}
 .frame .card{position:absolute;inset:8% 8%;border-radius:20px;background:linear-gradient(150deg,var(--red2),#2a0a0e 70%);border:1px solid rgba(255,80,80,.35);display:grid;place-items:center;rotate:-6deg;box-shadow:0 30px 80px -20px var(--glow);animation:swing 6s ease-in-out infinite;transform-origin:50% -10%}
 .frame .card::before{content:"";position:absolute;top:-12%;left:50%;width:1px;height:12%;background:rgba(255,255,255,.35)}
-.frame .card span{font-family:Anton,sans-serif;font-size:5rem;color:#fff}
+.frame .card{overflow:visible}
+.frame .card .pic{position:absolute;inset:12px 12px 48px;border-radius:12px;overflow:hidden}
+.frame .card .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(.35) contrast(1.1)}
+.frame .card .pic::after{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:color;opacity:.25}
 .frame .card small{position:absolute;bottom:18px;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase}
 @keyframes swing{0%,100%{rotate:-5deg}50%{rotate:4deg}}
 @media(max-width:820px){.about{grid-template-columns:1fr}.frame{max-width:300px}}
@@ -196,7 +204,7 @@ footer p{color:var(--muted);font-size:.85rem;margin-top:18px}
         </div>
       </div>
       <div class="monogram" id="tilt">
-        <div class="sr">SR</div>
+        <img class="photo" src="images/subhamoy.jpg" alt="Subhamoy Roy" width="720" height="1098" fetchpriority="high"><div class="tint"></div>
         <div class="tag"><span>Portfolio</span><b>2026</b></div>
       </div>
     </div>
@@ -233,7 +241,7 @@ footer p{color:var(--muted);font-size:.85rem;margin-top:18px}
           <div><small>Open to</small>Web design roles</div>
         </div>
       </div>
-      <div class="frame reveal"><div class="card"><span>SR</span><small>Designer · Builder</small></div></div>
+      <div class="frame reveal"><div class="card"><div class="pic"><img src="images/subhamoy.jpg" alt="Subhamoy Roy portrait" loading="lazy"></div><small>Designer · Builder</small></div></div>
     </div>
   </section>
 
