@@ -860,10 +860,19 @@ function openProject(card) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ id: card.dataset.id })
   });
-  showViewer(card.dataset.url, card.querySelector('h3').textContent);
+  const url = card.dataset.url;
+  const sameSite = new URL(url, location.href).origin === location.origin;
+  if (sameSite) {
+    showViewer(url, card.querySelector('h3').textContent);
+    return;
+  }
+  // other websites usually refuse to load inside a frame, so open those in a new tab
+  const win = window.open(url, '_blank');
+  if (win) win.opener = null;
+  else location.href = url;
 }
 
-/* project viewer: opens the site on top of this page instead of a new tab */
+/* project viewer: opens our own project pages on top of this page */
 function showViewer(url, title) {
   $('#viewerTitle').textContent = title;
   $('#viewerNewTab').href = url;
