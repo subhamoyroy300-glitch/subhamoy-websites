@@ -6,5 +6,5 @@ deployment:
     - /bin/cp seo/sitemap.xml $DEPLOYPATH
     - /bin/cp seo/google44726d90beb78cc5.html $DEPLOYPATH
     - /bin/chmod 644 $DEPLOYPATH/robots.txt $DEPLOYPATH/sitemap.xml $DEPLOYPATH/google44726d90beb78cc5.html
-    - /bin/test -f $DEPLOYPATH/.htaccess.bak-seo || /bin/cp $DEPLOYPATH/.htaccess $DEPLOYPATH/.htaccess.bak-seo
+    - /bin/mkdir -p $HOME/site-backups && (/bin/test -f $HOME/site-backups/.htaccess.bak-seo || /bin/cp $DEPLOYPATH/.htaccess $HOME/site-backups/.htaccess.bak-seo)
     - /bin/grep -q SEO-ROBOTS-ALLOW $DEPLOYPATH/.htaccess || /bin/cat seo/htaccess-robots.snippet >> $DEPLOYPATH/.htaccess
