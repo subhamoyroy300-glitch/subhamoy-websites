@@ -327,6 +327,32 @@ footer a { color: #fff; font-weight: 600; }
 }
 .wa-float svg { width: 28px; height: 28px; fill: #fff; }
 
+/* language */
+.lang-switch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.lang-switch button {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.lang-switch button.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.lang-top { justify-content: flex-end; margin: -14px -8px 14px 0; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.lang-select {
+  padding: 7px 8px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+.lang-select option { color: var(--text); }
+
 @media (max-width: 860px) {
   .login-wrap { grid-template-columns: 1fr; }
   .about-side { padding: 36px 22px 30px; }
@@ -334,6 +360,7 @@ footer a { color: #fff; font-weight: 600; }
   .form-side { padding: 26px 16px 40px; }
 }
 @media (max-width: 600px) {
+  .lang-switch button { padding: 3px 7px; font-size: 12px; }
   .brand small { display: none; }
   .stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
   .stat { padding: 12px; }
@@ -357,33 +384,34 @@ footer a { color: #fff; font-weight: 600; }
     <div class="logo">SR</div>
     <h1>Subhamoy Roy</h1>
     <div class="role">AI Web Designer · Purba Bardhaman</div>
-    <p class="lead">দোকান, ক্লিনিক, জিম আর ছোট ব্যবসার জন্য ওয়েবসাইট আর হিসাবের সফটওয়্যার বানাই — দেখতে সুন্দর, ফোনে সহজে চলে।</p>
+    <p class="lead"><span data-t="lead">দোকান, ক্লিনিক, জিম আর ছোট ব্যবসার জন্য ওয়েবসাইট আর হিসাবের সফটওয়্যার বানাই — দেখতে সুন্দর, <span data-t="mobileS">ফোনে সহজে চলে</span>।</span></p>
     <ul class="service-list">
-      <li>ব্যবসার ওয়েবসাইট (ডাক্তার, জিম, জুয়েলারি, দোকান)</li>
-      <li>বিলিং, খাতা আর দৈনিক হিসাবের সফটওয়্যার</li>
-      <li>অ্যাডমিন প্যানেল, লগইন আর ডোমেন-হোস্টিং সেটআপ</li>
+      <li><span data-t="svc1"><span data-t="s1t">ব্যবসার ওয়েবসাইট</span> (ডাক্তার, জিম, জুয়েলারি, দোকান)</span></li>
+      <li><span data-t="svc2">বিলিং, খাতা আর দৈনিক হিসাবের সফটওয়্যার</span></li>
+      <li><span data-t="svc3"><span data-t="s3t">অ্যাডমিন প্যানেল</span>, লগইন আর ডোমেন-হোস্টিং সেটআপ</span></li>
     </ul>
     <div class="contact-row">
-      <a class="btn btn-light" href="tel:+919474368613"><svg><use href="#i-call"/></svg>কল করুন</a>
+      <a class="btn btn-light" href="tel:+919474368613"><svg><use href="#i-call"/></svg><span data-t="call">কল করুন</span></a>
       <a class="btn btn-wa" href="https://wa.me/919474368613?text=Hi%20Subhamoy" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
     </div>
   </div>
 
   <div class="form-side">
     <form class="login-card" id="enterForm" autocomplete="on">
-      <h2>আমার কাজ দেখুন</h2>
-      <p class="sub">নাম আর মোবাইল নম্বর দিয়ে ভেতরে আসুন</p>
+      <div class="lang-switch lang-top"></div>
+      <h2><span data-t="loginTitle"><span data-t="myWork">আমার কাজ</span> দেখুন</span></h2>
+      <p class="sub"><span data-t="loginSub">নাম আর <span data-t="phoneLbl"><span data-t="mobileT">মোবাইল</span> নম্বর</span> দিয়ে ভেতরে আসুন</span></p>
       <div class="field">
-        <label for="eName">আপনার নাম</label>
-        <input id="eName" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="যেমন: Rahul Das">
+        <label for="eName"><span data-t="nameLbl">আপনার নাম</span></label>
+        <input id="eName" name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="যেমন: Rahul Das" data-tp="namePh">
       </div>
       <div class="field">
-        <label for="ePhone">মোবাইল নম্বর</label>
-        <input id="ePhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="১০ সংখ্যার নম্বর" maxlength="16">
+        <label for="ePhone"><span data-t="phoneLbl"><span data-t="mobileT">মোবাইল</span> নম্বর</span></label>
+        <input id="ePhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="১০ সংখ্যার নম্বর" data-tp="phonePh" maxlength="16">
       </div>
       <div class="err" id="enterErr"></div>
-      <button class="btn btn-accent btn-block" type="submit">ভেতরে ঢুকুন →</button>
-      <p class="hint">একই নম্বর দিয়ে যেকোনো ফোন বা কম্পিউটার থেকে ঢুকলে আপনার একই অ্যাকাউন্ট খুলবে।</p>
+      <button class="btn btn-accent btn-block" type="submit"><span data-t="enter">ভেতরে ঢুকুন →</span></button>
+      <p class="hint"><span data-t="sameNo">একই নম্বর দিয়ে যেকোনো ফোন বা কম্পিউটার থেকে ঢুকলে আপনার একই অ্যাকাউন্ট খুলবে।</span></p>
     </form>
   </div>
 </section>
@@ -395,57 +423,60 @@ footer a { color: #fff; font-weight: 600; }
       <div class="logo">SR</div>
       <div class="brand-name">Subhamoy Roy<small>AI Web Designer</small></div>
     </div>
-    <button class="btn btn-ghost" id="logoutBtn">Logout</button>
+    <div class="top-actions">
+      <select class="lang-select" aria-label="Language"></select>
+      <button class="btn btn-ghost" id="logoutBtn">Logout</button>
+    </div>
   </header>
 
   <div class="hero">
     <div class="hero-inner">
-      <div class="hi">নমস্কার, <span id="vName"></span></div>
-      <h2>আমার বানানো লাইভ ওয়েবসাইট</h2>
-      <p>নিচের যেকোনো কাজে ট্যাপ করুন — পুরো ওয়েবসাইটটা খুলে যাবে। পছন্দ হলে এরকম একটা আপনার জন্যও বানিয়ে দেব।</p>
+      <div class="hi"><span data-t="hello">নমস্কার,</span> <span id="vName"></span></div>
+      <h2><span data-t="heroTitle">আমার বানানো লাইভ ওয়েবসাইট</span></h2>
+      <p><span data-t="heroText">নিচের যেকোনো কাজে ট্যাপ করুন — পুরো ওয়েবসাইটটা খুলে যাবে। পছন্দ হলে এরকম একটা আপনার জন্যও বানিয়ে দেব।</span></p>
       <div class="contact-row">
-        <a class="btn btn-accent" href="tel:+919474368613"><svg><use href="#i-call"/></svg>কল করুন</a>
+        <a class="btn btn-accent" href="tel:+919474368613"><svg><use href="#i-call"/></svg><span data-t="call">কল করুন</span></a>
         <a class="btn btn-wa" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
       </div>
     </div>
   </div>
 
   <div class="stats">
-    <div class="stat"><b id="pCount">–</b><span>লাইভ প্রজেক্ট</span></div>
-    <div class="stat"><b>মোবাইল</b><span>ফোনে সহজে চলে</span></div>
-    <div class="stat"><b>বাংলা</b><span>বাংলায় সাপোর্ট</span></div>
+    <div class="stat"><b id="pCount">–</b><span><span data-t="liveProj">লাইভ প্রজেক্ট</span></span></div>
+    <div class="stat"><b><span data-t="mobileT">মোবাইল</span></b><span><span data-t="mobileS">ফোনে সহজে চলে</span></span></div>
+    <div class="stat"><b data-t="langT">ভাষা</b><div class="lang-switch"></div></div>
   </div>
 
   <div class="section">
     <div class="section-title">
-      <h3>আমার কাজ</h3>
-      <span>ছবিতে ট্যাপ করে পুরো সাইট দেখুন</span>
+      <h3><span data-t="myWork">আমার কাজ</span></h3>
+      <span><span data-t="myWorkSub">ছবিতে ট্যাপ করে পুরো সাইট দেখুন</span></span>
     </div>
-    <div class="grid" id="grid"><p class="loading">লোড হচ্ছে...</p></div>
+    <div class="grid" id="grid"><p class="loading"><span data-t="loading">লোড হচ্ছে...</span></p></div>
   </div>
 
   <div class="section">
-    <div class="section-title"><h3>আমি যা বানাই</h3></div>
+    <div class="section-title"><h3><span data-t="whatIDo">আমি যা বানাই</span></h3></div>
     <div class="services">
       <div class="service">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
-        <h4>ব্যবসার ওয়েবসাইট</h4>
-        <p>দোকান, ক্লিনিক, জিম, জুয়েলারি — আপনার ব্যবসার নিজের সাইট।</p>
+        <h4><span data-t="s1t">ব্যবসার ওয়েবসাইট</span></h4>
+        <p><span data-t="s1d">দোকান, ক্লিনিক, জিম, জুয়েলারি — আপনার ব্যবসার নিজের সাইট।</span></p>
       </div>
       <div class="service">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></div>
-        <h4>বিলিং ও খাতা</h4>
-        <p>বিল প্রিন্ট, বাকির হিসাব, দৈনিক বিক্রি আর লাভ এক জায়গায়।</p>
+        <h4><span data-t="s2t">বিলিং ও খাতা</span></h4>
+        <p><span data-t="s2d">বিল প্রিন্ট, বাকির হিসাব, দৈনিক বিক্রি আর লাভ এক জায়গায়।</span></p>
       </div>
       <div class="service">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-        <h4>অ্যাডমিন প্যানেল</h4>
-        <p>নিজেই দাম, ছবি, লেখা বদলাতে পারবেন — কোড না জেনেও।</p>
+        <h4><span data-t="s3t">অ্যাডমিন প্যানেল</span></h4>
+        <p><span data-t="s3d">নিজেই দাম, ছবি, লেখা বদলাতে পারবেন — কোড না জেনেও।</span></p>
       </div>
       <div class="service">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-        <h4>ডোমেন ও হোস্টিং</h4>
-        <p>.com / .in নাম কেনা থেকে সাইট চালু করা আর Google-এ তোলা।</p>
+        <h4><span data-t="s4t">ডোমেন ও হোস্টিং</span></h4>
+        <p><span data-t="s4d">.com / .in নাম কেনা থেকে সাইট চালু করা আর Google-এ তোলা।</span></p>
       </div>
     </div>
   </div>
@@ -453,10 +484,10 @@ footer a { color: #fff; font-weight: 600; }
   <div class="cta">
     <div class="cta-box">
       <div>
-        <h3>আপনার ব্যবসার জন্য ওয়েবসাইট চান?</h3>
-        <p>একটা কল বা WhatsApp করুন, খরচ আর সময় জানিয়ে দেব।</p>
+        <h3><span data-t="ctaT">আপনার ব্যবসার জন্য ওয়েবসাইট চান?</span></h3>
+        <p><span data-t="ctaD">একটা কল বা WhatsApp করুন, খরচ আর সময় জানিয়ে দেব।</span></p>
       </div>
-      <a class="btn btn-light" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20need%20a%20website" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>এখনই কথা বলুন</a>
+      <a class="btn btn-light" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20need%20a%20website" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-t="ctaBtn">এখনই কথা বলুন</span></a>
     </div>
   </div>
 
@@ -468,6 +499,160 @@ footer a { color: #fff; font-weight: 600; }
 <script>
 const API = 'api.php';
 const $ = (sel) => document.querySelector(sel);
+
+const TEXT = {
+  "bn": {
+    "lead": "দোকান, ক্লিনিক, জিম আর ছোট ব্যবসার জন্য ওয়েবসাইট আর হিসাবের সফটওয়্যার বানাই — দেখতে সুন্দর, ফোনে সহজে চলে।",
+    "svc1": "ব্যবসার ওয়েবসাইট (ডাক্তার, জিম, জুয়েলারি, দোকান)",
+    "svc2": "বিলিং, খাতা আর দৈনিক হিসাবের সফটওয়্যার",
+    "svc3": "অ্যাডমিন প্যানেল, লগইন আর ডোমেন-হোস্টিং সেটআপ",
+    "call": "কল করুন",
+    "loginTitle": "আমার কাজ দেখুন",
+    "loginSub": "নাম আর মোবাইল নম্বর দিয়ে ভেতরে আসুন",
+    "nameLbl": "আপনার নাম",
+    "phoneLbl": "মোবাইল নম্বর",
+    "enter": "ভেতরে ঢুকুন →",
+    "sameNo": "একই নম্বর দিয়ে যেকোনো ফোন বা কম্পিউটার থেকে ঢুকলে আপনার একই অ্যাকাউন্ট খুলবে।",
+    "hello": "নমস্কার,",
+    "heroTitle": "আমার বানানো লাইভ ওয়েবসাইট",
+    "heroText": "নিচের যেকোনো কাজে ট্যাপ করুন — পুরো ওয়েবসাইটটা খুলে যাবে। পছন্দ হলে এরকম একটা আপনার জন্যও বানিয়ে দেব।",
+    "liveProj": "লাইভ প্রজেক্ট",
+    "mobileT": "মোবাইল",
+    "mobileS": "ফোনে সহজে চলে",
+    "myWork": "আমার কাজ",
+    "myWorkSub": "ছবিতে ট্যাপ করে পুরো সাইট দেখুন",
+    "loading": "লোড হচ্ছে...",
+    "whatIDo": "আমি যা বানাই",
+    "s1t": "ব্যবসার ওয়েবসাইট",
+    "s1d": "দোকান, ক্লিনিক, জিম, জুয়েলারি — আপনার ব্যবসার নিজের সাইট।",
+    "s2t": "বিলিং ও খাতা",
+    "s2d": "বিল প্রিন্ট, বাকির হিসাব, দৈনিক বিক্রি আর লাভ এক জায়গায়।",
+    "s3t": "অ্যাডমিন প্যানেল",
+    "s3d": "নিজেই দাম, ছবি, লেখা বদলাতে পারবেন — কোড না জেনেও।",
+    "s4t": "ডোমেন ও হোস্টিং",
+    "s4d": ".com / .in নাম কেনা থেকে সাইট চালু করা আর Google-এ তোলা।",
+    "ctaT": "আপনার ব্যবসার জন্য ওয়েবসাইট চান?",
+    "ctaD": "একটা কল বা WhatsApp করুন, খরচ আর সময় জানিয়ে দেব।",
+    "ctaBtn": "এখনই কথা বলুন",
+    "langT": "ভাষা",
+    "namePh": "যেমন: Rahul Das",
+    "phonePh": "১০ সংখ্যার নম্বর",
+    "open": "Website দেখুন →",
+    "empty": "এখনো কোনো প্রজেক্ট নেই",
+    "error": "কিছু একটা ভুল হয়েছে"
+  },
+  "en": {
+    "lead": "I build websites and accounting software for shops, clinics, gyms and small businesses — clean, and easy to use on a phone.",
+    "svc1": "Business websites (doctor, gym, jewellery, shop)",
+    "svc2": "Billing, khata and daily accounts software",
+    "svc3": "Admin panel, login and domain-hosting setup",
+    "call": "Call",
+    "loginTitle": "See my work",
+    "loginSub": "Enter your name and mobile number to come in",
+    "nameLbl": "Your name",
+    "phoneLbl": "Mobile number",
+    "enter": "Enter →",
+    "sameNo": "Use the same number on any phone or computer and your same account will open.",
+    "hello": "Hello,",
+    "heroTitle": "Live websites I have built",
+    "heroText": "Tap any project below to open the full website. Like it? I can build one like this for you too.",
+    "liveProj": "Live projects",
+    "mobileT": "Mobile",
+    "mobileS": "Works great on phones",
+    "myWork": "My work",
+    "myWorkSub": "Tap a picture to see the full site",
+    "loading": "Loading...",
+    "whatIDo": "What I build",
+    "s1t": "Business websites",
+    "s1d": "Shop, clinic, gym, jewellery — a site of your own for your business.",
+    "s2t": "Billing & khata",
+    "s2d": "Bill printing, dues, daily sales and profit in one place.",
+    "s3t": "Admin panel",
+    "s3d": "Change prices, photos and text yourself — no coding needed.",
+    "s4t": "Domain & hosting",
+    "s4d": "From buying a .com / .in name to going live and getting on Google.",
+    "ctaT": "Want a website for your business?",
+    "ctaD": "Call or WhatsApp me and I will tell you the cost and time.",
+    "ctaBtn": "Talk now",
+    "langT": "Language",
+    "namePh": "e.g. Rahul Das",
+    "phonePh": "10 digit number",
+    "open": "View website →",
+    "empty": "No projects yet",
+    "error": "Something went wrong"
+  },
+  "hi": {
+    "lead": "दुकान, क्लिनिक, जिम और छोटे बिज़नेस के लिए वेबसाइट और हिसाब का सॉफ़्टवेयर बनाता हूँ — सुंदर और फ़ोन पर आसान।",
+    "svc1": "बिज़नेस वेबसाइट (डॉक्टर, जिम, ज्वेलरी, दुकान)",
+    "svc2": "बिलिंग, खाता और रोज़ के हिसाब का सॉफ़्टवेयर",
+    "svc3": "एडमिन पैनल, लॉगिन और डोमेन-होस्टिंग सेटअप",
+    "call": "कॉल करें",
+    "loginTitle": "मेरा काम देखें",
+    "loginSub": "नाम और मोबाइल नंबर डालकर अंदर आइए",
+    "nameLbl": "आपका नाम",
+    "phoneLbl": "मोबाइल नंबर",
+    "enter": "अंदर जाएँ →",
+    "sameNo": "किसी भी फ़ोन या कंप्यूटर से इसी नंबर से आएँ, आपका वही अकाउंट खुलेगा।",
+    "hello": "नमस्ते,",
+    "heroTitle": "मेरी बनाई लाइव वेबसाइटें",
+    "heroText": "नीचे किसी भी काम पर टैप करें — पूरी वेबसाइट खुल जाएगी। पसंद आए तो आपके लिए भी ऐसी बना दूँगा।",
+    "liveProj": "लाइव प्रोजेक्ट",
+    "mobileT": "मोबाइल",
+    "mobileS": "फ़ोन पर आसानी से चलता है",
+    "myWork": "मेरा काम",
+    "myWorkSub": "तस्वीर पर टैप करके पूरी साइट देखें",
+    "loading": "लोड हो रहा है...",
+    "whatIDo": "मैं क्या बनाता हूँ",
+    "s1t": "बिज़नेस वेबसाइट",
+    "s1d": "दुकान, क्लिनिक, जिम, ज्वेलरी — आपके बिज़नेस की अपनी साइट।",
+    "s2t": "बिलिंग और खाता",
+    "s2d": "बिल प्रिंट, उधारी, रोज़ की बिक्री और मुनाफ़ा एक जगह।",
+    "s3t": "एडमिन पैनल",
+    "s3d": "दाम, फ़ोटो, लिखावट खुद बदल सकेंगे — बिना कोड जाने।",
+    "s4t": "डोमेन और होस्टिंग",
+    "s4d": ".com / .in नाम खरीदने से लेकर साइट चालू करने और Google पर लाने तक।",
+    "ctaT": "अपने बिज़नेस के लिए वेबसाइट चाहिए?",
+    "ctaD": "एक कॉल या WhatsApp करें, खर्च और समय बता दूँगा।",
+    "ctaBtn": "अभी बात करें",
+    "langT": "भाषा",
+    "namePh": "जैसे: Rahul Das",
+    "phonePh": "10 अंकों का नंबर",
+    "open": "वेबसाइट देखें →",
+    "empty": "अभी कोई प्रोजेक्ट नहीं",
+    "error": "कुछ गड़बड़ हो गई"
+  }
+};
+
+const LANGS = { bn: 'বাংলা', en: 'English', hi: 'हिंदी' };
+let lang = 'bn';
+try { lang = localStorage.getItem('lang') || 'bn'; } catch (e) {}
+if (!LANGS[lang]) lang = 'bn';
+
+const t = (key) => TEXT[lang][key] || TEXT.bn[key] || key;
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-tp]').forEach((el) => { el.placeholder = t(el.dataset.tp); });
+  document.querySelectorAll('.lang-switch button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+  document.querySelectorAll('.lang-select').forEach((s) => { s.value = lang; });
+}
+
+function setLang(code) {
+  lang = code;
+  try { localStorage.setItem('lang', code); } catch (e) {}
+  applyLang();
+}
+
+document.querySelectorAll('.lang-switch').forEach((box) => {
+  box.innerHTML = Object.entries(LANGS).map(([code, name]) => `<button type="button" data-lang="${code}">${name}</button>`).join('');
+  box.addEventListener('click', (e) => { if (e.target.dataset.lang) setLang(e.target.dataset.lang); });
+});
+document.querySelectorAll('.lang-select').forEach((sel) => {
+  sel.innerHTML = Object.entries(LANGS).map(([code, name]) => `<option value="${code}">${name}</option>`).join('');
+  sel.addEventListener('change', () => setLang(sel.value));
+});
+applyLang();
 
 async function api(action, data) {
   const opt = data
@@ -497,7 +682,7 @@ function projectCard(p) {
       <div class="body">
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.desc)}</p>
-        <span class="open">Website দেখুন →</span>
+        <span class="open" data-t="open">${t('open')}</span>
       </div>
     </article>`;
 }
@@ -511,7 +696,7 @@ async function loadGallery() {
   $('#pCount').textContent = res.projects.length;
   const grid = $('#grid');
   grid.innerHTML = res.projects.map(projectCard).join('')
-    || '<p class="empty">এখনো কোনো প্রজেক্ট নেই</p>';
+    || '<p class="empty" data-t="empty">' + t('empty') + '</p>';
 
   grid.querySelectorAll('.card').forEach((card) => {
     card.addEventListener('click', () => openProject(card));
@@ -542,7 +727,7 @@ $('#enterForm').addEventListener('submit', async (e) => {
   const res = await api('enter', { name: $('#eName').value, phone: $('#ePhone').value });
   btn.disabled = false;
   if (!res.ok) {
-    $('#enterErr').textContent = res.error || 'কিছু একটা ভুল হয়েছে';
+    $('#enterErr').textContent = res.error || t('error');
     return;
   }
   loadGallery();
