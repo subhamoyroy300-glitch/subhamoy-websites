@@ -394,6 +394,29 @@ body { top: 0 !important; }
   max-width: 120px;
 }
 
+/* clock & calendar */
+.hero-inner { display: grid; grid-template-columns: 1fr 300px; gap: 32px; align-items: center; }
+.today {
+  padding: 18px 18px 14px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+}
+.clock { font-family: 'Poppins', sans-serif; font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: 1px; }
+.clock small { font-size: 16px; opacity: .75; margin-left: 4px; }
+.today-date { margin-top: 6px; color: rgba(255, 255, 255, .8); font-size: 14px; }
+.cal { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .15); }
+.cal-head { margin-bottom: 8px; font-weight: 600; font-size: 14px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 12px; }
+.cal-grid .wd { color: rgba(255, 255, 255, .55); padding-bottom: 4px; }
+.cal-grid span { padding: 4px 0; border-radius: 6px; }
+.cal-grid .now { background: var(--accent); font-weight: 700; }
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 24px; }
+  .today { max-width: 360px; }
+}
+
 /* project viewer */
 .viewer {
   position: fixed;
@@ -512,6 +535,7 @@ body { top: 0 !important; }
 
   <div class="hero">
     <div class="hero-inner">
+      <div class="hero-text">
       <div class="hi"><span data-t="hello">নমস্কার,</span> <span id="vName" class="notranslate"></span></div>
       <h2><span data-t="heroTitle">আমার বানানো লাইভ ওয়েবসাইট</span></h2>
       <p><span data-t="heroText">নিচের যেকোনো কাজে ট্যাপ করুন — পুরো ওয়েবসাইটটা খুলে যাবে। পছন্দ হলে এরকম একটা আপনার জন্যও বানিয়ে দেব।</span></p>
@@ -520,6 +544,16 @@ body { top: 0 !important; }
         <a class="btn btn-wa" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
         <a class="btn btn-light" href="Subhamoy_Roy_CV.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg><span data-t="cv">আমার CV</span></a>
       </div>
+      </div>
+
+      <aside class="today notranslate" aria-label="Clock and calendar">
+        <div class="clock" id="clock">--:--</div>
+        <div class="today-date" id="todayDate"></div>
+        <div class="cal">
+          <div class="cal-head" id="calHead"></div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </aside>
     </div>
   </div>
 
@@ -774,6 +808,7 @@ function applyLang() {
   document.querySelectorAll('[data-tp]').forEach((el) => { el.placeholder = t(el.dataset.tp); });
   document.querySelectorAll('.lang-switch button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
   document.querySelectorAll('.lang-now').forEach((el) => { el.textContent = LANGS[lang] || langName(lang); });
+  if (window.todayReady) { calDay = ''; renderToday(); }
   document.querySelectorAll('.lang-more option[value=""]').forEach((o) => { o.textContent = '🌐 ' + t('more'); });
   document.querySelectorAll('.lang-more').forEach((s) => s.classList.toggle('on', isWorld(lang)));
   document.querySelectorAll('.lang-select').forEach((s) => {
@@ -939,6 +974,44 @@ $('#logoutBtn').addEventListener('click', async () => {
 });
 
 $('#yr').textContent = new Date().getFullYear();
+
+/* clock & calendar in the header area */
+const LOCALES = { bn: 'bn-IN', en: 'en-IN', hi: 'hi-IN' };
+let calDay = '';
+
+function renderToday() {
+  const now = new Date();
+  const loc = LOCALES[pageLang()] || 'en-IN';
+  const time = now.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+  const [main, ampm] = time.split(/\s(?=[^\s]+$)/);
+  $('#clock').innerHTML = esc(main) + (ampm ? '<small>' + esc(ampm) + '</small>' : '');
+
+  const key = loc + now.toDateString();
+  if (key === calDay) return;
+  calDay = key;
+
+  $('#todayDate').textContent = now.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  $('#calHead').textContent = now.toLocaleDateString(loc, { month: 'long', year: 'numeric' });
+
+  const fmt = new Intl.NumberFormat(loc);
+  const first = new Date(now.getFullYear(), now.getMonth(), 1);
+  const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(2024, 0, 7 + i); // a Sunday, then Monday...
+    html += '<span class="wd">' + esc(d.toLocaleDateString(loc, { weekday: 'narrow' })) + '</span>';
+  }
+  for (let i = 0; i < first.getDay(); i++) html += '<span></span>';
+  for (let d = 1; d <= days; d++) {
+    html += '<span' + (d === now.getDate() ? ' class="now"' : '') + '>' + fmt.format(d) + '</span>';
+  }
+  $('#calGrid').innerHTML = html;
+}
+
+renderToday();
+setInterval(renderToday, 1000);
+window.todayReady = true;
+
 
 (async () => {
   const s = await api('session');
