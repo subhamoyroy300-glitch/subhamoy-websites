@@ -64,12 +64,21 @@
   if (meta) meta.setAttribute('content', t.p);
 })();
 </script>
+<script>
+(function () {
+  var m = null;
+  try { m = localStorage.getItem('mode'); } catch (e) {}
+  if (!m) m = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-mode', m);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Bodoni+Moda:opsz,wght@6..96,800&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f4f6f9;
   --surface: #ffffff;
+  --input: #ffffff;
   --line: #dfe3ea;
   --text: #1f2937;
   --muted: #6b7280;
@@ -190,7 +199,7 @@ a { color: var(--primary); text-decoration: none; }
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fff;
+  background: var(--input);
   color: var(--text);
   font: inherit;
   font-size: 15px;
@@ -400,7 +409,7 @@ footer a { color: #fff; font-weight: 600; }
   padding: 4px 10px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   font: inherit;
   font-size: 13px;
@@ -418,20 +427,20 @@ footer a { color: #fff; font-weight: 600; }
   font: inherit;
   font-size: 14px;
 }
-.lang-select option { color: var(--text); }
+.lang-select option { color: var(--text); background: var(--surface); }
 
 /* hide the Google Translate bar */
 .goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
 body { top: 0 !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
 .lang-now { color: var(--accent); }
-.lang-switch .lang-more option { background: #fff; color: var(--text); }
+.lang-switch .lang-more option { background: var(--surface); color: var(--text); }
 .lang-switch .lang-more.on { background: var(--primary); border-color: var(--primary); color: #fff; }
 .lang-switch .lang-more {
   padding: 4px 6px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   font-size: 13px;
   max-width: 120px;
@@ -553,6 +562,64 @@ body { top: 0 !important; }
   .wx-more { font-size: 10px; }
   .wx-place { margin-top: 4px; font-size: 10px; }
   .wx-place button { width: 20px; height: 20px; flex-basis: 20px; }
+}
+
+/* dark mode */
+html[data-mode="dark"] {
+  --bg: #0f1115;
+  --surface: #181b21;
+  --input: #12141a;
+  --line: #2a2f38;
+  --text: #e7e9ee;
+  --muted: #9aa1ad;
+  color-scheme: dark;
+}
+html[data-mode="dark"] .card .open { background: rgba(255, 255, 255, .07); color: #fff; }
+html[data-mode="dark"] .stat b,
+html[data-mode="dark"] .dc-day { color: var(--accent-light); }
+html[data-mode="dark"] .service .ic { background: rgba(255, 255, 255, .06); }
+html[data-mode="dark"] .login-card { box-shadow: none; }
+html[data-mode="dark"] footer { background: #0a0c10; }
+
+/* day / night switch in the hero */
+.hero-inner { position: relative; }
+.mode-btn {
+  position: absolute;
+  top: -24px;
+  right: 0;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 30px;
+  background: rgba(0, 0, 0, .18);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mode-btn:hover { background: rgba(0, 0, 0, .3); }
+.mode-btn .knob {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent);
+  transition: transform .5s;
+}
+.mode-btn svg { width: 17px; height: 17px; }
+.mode-btn .moon { display: none; }
+html[data-mode="dark"] .mode-btn .sun { display: none; }
+html[data-mode="dark"] .mode-btn .moon { display: block; }
+html[data-mode="dark"] .mode-btn .knob { background: #1c2030; color: #ffd36b; transform: rotate(360deg); }
+body, .card, .stat, .service, .login-card, .topbar, footer { transition: background-color .4s, color .4s, border-color .4s; }
+@media (max-width: 860px) {
+  .mode-btn { position: static; margin-bottom: 14px; }
 }
 
 /* project viewer */
@@ -677,6 +744,13 @@ body { top: 0 !important; }
 
   <div class="hero">
     <div class="hero-inner">
+      <button type="button" class="mode-btn notranslate" id="modeBtn" aria-label="Day / night mode">
+        <span class="knob">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+        </span>
+        <span id="modeLabel">Day</span>
+      </button>
       <div class="hero-text">
       <div class="hi"><span data-t="hello">নমস্কার,</span> <span id="vName" class="notranslate"></span></div>
       <h2><span class="shine-text" data-t="heroTitle">আমার বানানো লাইভ ওয়েবসাইট</span></h2>
@@ -847,6 +921,8 @@ const TEXT = {
     "ctaBtn": "এখনই কথা বলুন",
     "langT": "ভাষা",
     "cv": "আমার CV",
+    "day": "দিন",
+    "night": "রাত",
     "wxHum": "আর্দ্রতা",
     "wxWind": "হাওয়া",
     "wxErr": "আবহাওয়া পাওয়া যায়নি",
@@ -893,6 +969,8 @@ const TEXT = {
     "ctaBtn": "Talk now",
     "langT": "Language",
     "cv": "My CV",
+    "day": "Day",
+    "night": "Night",
     "wxHum": "Humidity",
     "wxWind": "Wind",
     "wxErr": "Weather unavailable",
@@ -939,6 +1017,8 @@ const TEXT = {
     "ctaBtn": "अभी बात करें",
     "langT": "भाषा",
     "cv": "मेरा CV",
+    "day": "दिन",
+    "night": "रात",
     "wxHum": "नमी",
     "wxWind": "हवा",
     "wxErr": "मौसम नहीं मिला",
@@ -1002,7 +1082,7 @@ function applyLang() {
   document.querySelectorAll('[data-tp]').forEach((el) => { el.placeholder = t(el.dataset.tp); });
   document.querySelectorAll('.lang-switch button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
   document.querySelectorAll('.lang-now').forEach((el) => { el.textContent = LANGS[lang] || langName(lang); });
-  if (window.todayReady) { calDay = ''; renderToday(); renderWeather(); }
+  if (window.todayReady) { calDay = ''; renderToday(); renderWeather(); paintModeLabel(); }
   document.querySelectorAll('.lang-more option[value=""]').forEach((o) => { o.textContent = '🌐 ' + t('more'); });
   document.querySelectorAll('.lang-more').forEach((s) => s.classList.toggle('on', isWorld(lang)));
   document.querySelectorAll('.lang-select').forEach((s) => {
@@ -1238,6 +1318,20 @@ function reveal(elements) {
 }
 
 reveal(document.querySelectorAll('.hero-text > *, .stat, .section-title, .service, .cta-box, footer, .about-side > *, .login-card'));
+
+
+/* day / night mode */
+function paintModeLabel() {
+  const dark = document.documentElement.getAttribute('data-mode') === 'dark';
+  $('#modeLabel').textContent = t(dark ? 'night' : 'day');
+}
+$('#modeBtn').addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-mode', next);
+  try { localStorage.setItem('mode', next); } catch (e) {}
+  paintModeLabel();
+});
+paintModeLabel();
 
 $('#yr').textContent = new Date().getFullYear();
 
