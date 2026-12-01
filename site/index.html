@@ -353,6 +353,20 @@ footer a { color: #fff; font-weight: 600; }
 }
 .lang-select option { color: var(--text); }
 
+/* hide the Google Translate bar */
+.goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+.lang-switch .lang-more {
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--text);
+  font-size: 13px;
+  max-width: 120px;
+}
+
 @media (max-width: 860px) {
   .login-wrap { grid-template-columns: 1fr; }
   .about-side { padding: 36px 22px 30px; }
@@ -378,11 +392,13 @@ footer a { color: #fff; font-weight: 600; }
   <symbol id="i-call" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
 </svg>
 
+<div id="google_translate_element" style="display:none"></div>
+
 <!-- login -->
 <section id="loginView" class="login-wrap hidden">
   <div class="about-side">
-    <div class="logo">SR</div>
-    <h1>Subhamoy Roy</h1>
+    <div class="logo notranslate">SR</div>
+    <h1 class="notranslate">Subhamoy Roy</h1>
     <div class="role">AI Web Designer · Purba Bardhaman</div>
     <p class="lead"><span data-t="lead">দোকান, ক্লিনিক, জিম আর ছোট ব্যবসার জন্য ওয়েবসাইট আর হিসাবের সফটওয়্যার বানাই — দেখতে সুন্দর, <span data-t="mobileS">ফোনে সহজে চলে</span>।</span></p>
     <ul class="service-list">
@@ -398,7 +414,7 @@ footer a { color: #fff; font-weight: 600; }
 
   <div class="form-side">
     <form class="login-card" id="enterForm" autocomplete="on">
-      <div class="lang-switch lang-top"></div>
+      <div class="lang-switch lang-top notranslate"></div>
       <h2><span data-t="loginTitle"><span data-t="myWork">আমার কাজ</span> দেখুন</span></h2>
       <p class="sub"><span data-t="loginSub">নাম আর <span data-t="phoneLbl"><span data-t="mobileT">মোবাইল</span> নম্বর</span> দিয়ে ভেতরে আসুন</span></p>
       <div class="field">
@@ -420,18 +436,18 @@ footer a { color: #fff; font-weight: 600; }
 <section id="galleryView" class="hidden">
   <header class="topbar">
     <div class="brand">
-      <div class="logo">SR</div>
-      <div class="brand-name">Subhamoy Roy<small>AI Web Designer</small></div>
+      <div class="logo notranslate">SR</div>
+      <div class="brand-name notranslate">Subhamoy Roy<small>AI Web Designer</small></div>
     </div>
     <div class="top-actions">
-      <select class="lang-select" aria-label="Language"></select>
+      <select class="lang-select notranslate" aria-label="Language"></select>
       <button class="btn btn-ghost" id="logoutBtn">Logout</button>
     </div>
   </header>
 
   <div class="hero">
     <div class="hero-inner">
-      <div class="hi"><span data-t="hello">নমস্কার,</span> <span id="vName"></span></div>
+      <div class="hi"><span data-t="hello">নমস্কার,</span> <span id="vName" class="notranslate"></span></div>
       <h2><span data-t="heroTitle">আমার বানানো লাইভ ওয়েবসাইট</span></h2>
       <p><span data-t="heroText">নিচের যেকোনো কাজে ট্যাপ করুন — পুরো ওয়েবসাইটটা খুলে যাবে। পছন্দ হলে এরকম একটা আপনার জন্যও বানিয়ে দেব।</span></p>
       <div class="contact-row">
@@ -444,7 +460,7 @@ footer a { color: #fff; font-weight: 600; }
   <div class="stats">
     <div class="stat"><b id="pCount">–</b><span><span data-t="liveProj">লাইভ প্রজেক্ট</span></span></div>
     <div class="stat"><b><span data-t="mobileT">মোবাইল</span></b><span><span data-t="mobileS">ফোনে সহজে চলে</span></span></div>
-    <div class="stat"><b data-t="langT">ভাষা</b><div class="lang-switch"></div></div>
+    <div class="stat"><b data-t="langT">ভাষা</b><div class="lang-switch notranslate"></div></div>
   </div>
 
   <div class="section">
@@ -624,34 +640,101 @@ const TEXT = {
 };
 
 const LANGS = { bn: 'বাংলা', en: 'English', hi: 'हिंदी' };
+
+// every other language goes through Google Translate (English page as the source)
+const WORLD = ('af sq am ar hy as ay az bm eu be bho bs bg ca ceb ny zh-CN zh-TW co hr cs da dv doi nl eo et ee tl fi fr fy gl ka de el gn gu ht ha haw iw hmn hu is ig ilo id ga it ja jw kn kk km rw gom ko kri ku ckb ky lo la lv ln lt lg lb mk mai mg ms ml mt mi mr mni-Mtei lus mn my ne no or om ps fa pl pt pa qu ro ru sm sa gd nso sr st sn sd si sk sl so es su sw sv tg ta tt te th ti ts tr tk ak uk ur ug uz vi cy xh yi yo zu').split(' ');
+
+function langName(code) {
+  const fix = { iw: 'he', jw: 'jv', 'mni-Mtei': 'mni' };
+  try {
+    const c = fix[code] || code;
+    const name = new Intl.DisplayNames([c], { type: 'language' }).of(c);
+    return name && name !== c ? name.charAt(0).toUpperCase() + name.slice(1) : code;
+  } catch (e) {
+    return code;
+  }
+}
+
 let lang = 'bn';
 try { lang = localStorage.getItem('lang') || 'bn'; } catch (e) {}
-if (!LANGS[lang]) lang = 'bn';
+if (!LANGS[lang] && !WORLD.includes(lang)) lang = 'bn';
 
-const t = (key) => TEXT[lang][key] || TEXT.bn[key] || key;
+const isWorld = (code) => !LANGS[code];
+const pageLang = () => (isWorld(lang) ? 'en' : lang);
+const t = (key) => TEXT[pageLang()][key] || TEXT.bn[key] || key;
+
+function setGoogleCookie(value) {
+  const host = location.hostname;
+  const expire = value ? '' : '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+  const v = value || '';
+  document.cookie = 'googtrans=' + v + '; path=/' + expire;
+  document.cookie = 'googtrans=' + v + '; path=/; domain=' + host + expire;
+  document.cookie = 'googtrans=' + v + '; path=/; domain=.' + host.replace(/^www\./, '') + expire;
+}
+const googleActive = () => /(^|;\s*)googtrans=\/en\//.test(document.cookie);
+
+function loadGoogle() {
+  if (window.googleTranslateInit) return;
+  window.googleTranslateInit = () => {
+    new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+  };
+  const sc = document.createElement('script');
+  sc.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateInit';
+  document.body.appendChild(sc);
+}
 
 function applyLang() {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = pageLang();
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-tp]').forEach((el) => { el.placeholder = t(el.dataset.tp); });
   document.querySelectorAll('.lang-switch button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
-  document.querySelectorAll('.lang-select').forEach((s) => { s.value = lang; });
+  document.querySelectorAll('.lang-select').forEach((s) => {
+    s.value = s.classList.contains('lang-more') && !isWorld(lang) ? '' : lang;
+  });
 }
 
 function setLang(code) {
+  const wasGoogle = googleActive();
   lang = code;
   try { localStorage.setItem('lang', code); } catch (e) {}
+  if (isWorld(code)) {
+    setGoogleCookie('/en/' + code);
+    location.reload();
+    return;
+  }
+  if (wasGoogle) {
+    setGoogleCookie('');
+    location.reload();
+    return;
+  }
   applyLang();
 }
 
+const worldOptions = WORLD
+  .map((code) => [code, langName(code)])
+  .sort((a, b) => a[1].localeCompare(b[1]))
+  .map(([code, name]) => `<option value="${code}">${name}</option>`)
+  .join('');
+const mainOptions = Object.entries(LANGS).map(([code, name]) => `<option value="${code}">${name}</option>`).join('');
+
 document.querySelectorAll('.lang-switch').forEach((box) => {
-  box.innerHTML = Object.entries(LANGS).map(([code, name]) => `<button type="button" data-lang="${code}">${name}</button>`).join('');
+  box.innerHTML = Object.entries(LANGS).map(([code, name]) => `<button type="button" data-lang="${code}">${name}</button>`).join('')
+    + `<select class="lang-select lang-more" aria-label="More languages"></select>`;
   box.addEventListener('click', (e) => { if (e.target.dataset.lang) setLang(e.target.dataset.lang); });
 });
 document.querySelectorAll('.lang-select').forEach((sel) => {
-  sel.innerHTML = Object.entries(LANGS).map(([code, name]) => `<option value="${code}">${name}</option>`).join('');
-  sel.addEventListener('change', () => setLang(sel.value));
+  const more = sel.classList.contains('lang-more');
+  sel.innerHTML = (more ? '<option value="" disabled>🌐 ' + 'More' + '</option>' : '')
+    + `<optgroup label="★">${mainOptions}</optgroup><optgroup label="🌐">${worldOptions}</optgroup>`;
+  sel.addEventListener('change', () => { if (sel.value) setLang(sel.value); });
 });
+
+if (isWorld(lang)) {
+  if (!googleActive()) setGoogleCookie('/en/' + lang);
+  loadGoogle();
+} else if (googleActive()) {
+  setGoogleCookie('');
+}
 applyLang();
 
 async function api(action, data) {
