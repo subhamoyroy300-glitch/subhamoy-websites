@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f3ec">
+<meta name="theme-color" content="#111111">
 <title>Subhamoy Roy – AI Web Designer | Website Design in Purba Bardhaman</title>
 <meta name="description" content="Subhamoy Roy – AI Web Designer, Purba Bardhaman। দোকান, ডাক্তার, জিম, জুয়েলারি, রিচার্জ শপের জন্য প্রফেশনাল ওয়েবসাইট ও বিলিং সফটওয়্যার। কল/WhatsApp: 9474368613">
 <meta name="robots" content="index, follow">
@@ -35,13 +35,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f7f3ec;
-  --white: #fff;
-  --line: #e6dfd3;
-  --text: #2a241d;
-  --muted: #6f665a;
-  --green: #1d6b4f;
-  --green-dark: #155540;
+  --bg: #111111;
+  --surface: #1a1a1a;
+  --input: #141414;
+  --line: #2b2b2b;
+  --text: #ececec;
+  --muted: #9b9b9b;
+  --green: #3a9d78;
+  --green-dark: #2f8364;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -65,7 +66,7 @@ a { color: var(--green); text-decoration: none; }
   margin: 0 auto 16px;
   border: 2px solid var(--green);
   border-radius: 50%;
-  background: var(--white);
+  background: var(--surface);
   color: var(--green);
   font-weight: 700;
   font-size: 22px;
@@ -105,7 +106,7 @@ a { color: var(--green); text-decoration: none; }
   width: 100%;
   max-width: 400px;
   padding: 32px 26px;
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-top: 5px solid var(--green);
   border-radius: 6px;
@@ -118,16 +119,16 @@ a { color: var(--green); text-decoration: none; }
 .field input {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #d8cfc0;
+  border: 1px solid var(--line);
   border-radius: 4px;
-  background: #fffdf9;
+  background: var(--input);
   color: var(--text);
   font: inherit;
   font-size: 15px;
 }
-.field input:focus { outline: 2px solid rgba(29, 107, 79, .2); border-color: var(--green); }
+.field input:focus { outline: 2px solid rgba(58, 157, 120, .25); border-color: var(--green); }
 
-.err { min-height: 18px; margin: 4px 0 10px; color: #c0392b; font-size: 13px; text-align: center; }
+.err { min-height: 18px; margin: 4px 0 10px; color: #e5735f; font-size: 13px; text-align: center; }
 .hint { margin-top: 14px; color: var(--muted); font-size: 13px; text-align: center; }
 .tel { font-weight: 600; white-space: nowrap; }
 
@@ -141,7 +142,7 @@ a { color: var(--green); text-decoration: none; }
   justify-content: space-between;
   gap: 12px;
   padding: 10px clamp(16px, 4vw, 48px);
-  background: var(--white);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
@@ -171,7 +172,7 @@ a { color: var(--green); text-decoration: none; }
   padding: 20px clamp(16px, 4vw, 48px) 60px;
 }
 .card {
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 6px;
   overflow: hidden;
@@ -207,7 +208,7 @@ a { color: var(--green); text-decoration: none; }
 
 footer {
   padding: 26px 20px 90px;
-  background: var(--white);
+  background: var(--surface);
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 14px;
@@ -225,7 +226,7 @@ footer {
   height: 54px;
   border-radius: 50%;
   background: #25d366;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
 }
 .wa svg { width: 28px; height: 28px; fill: #fff; }
 
