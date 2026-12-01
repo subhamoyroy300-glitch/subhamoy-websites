@@ -267,9 +267,42 @@ a { color: var(--primary); text-decoration: none; }
   cursor: pointer;
 }
 .card:hover { border-color: var(--primary); box-shadow: 0 10px 26px rgba(30, 58, 95, .12); }
-.card .thumb { position: relative; aspect-ratio: 16 / 10; background: var(--primary-soft); }
+.card .thumb { position: relative; aspect-ratio: 16 / 10; background: var(--primary-soft); overflow: hidden; }
 .card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* live preview: the real website, drawn at desktop size and scaled down into the card */
+.card .live {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 800px;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .5s;
+  background: #fff;
+}
+.card .live.ready { opacity: 1; }
+.card .live-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, .65);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+.card .live-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #2ecc71; animation: pulse 1.6s infinite; }
+.card .live.ready ~ .live-badge { display: inline-flex; }
 .card .chip {
+  z-index: 2;
   position: absolute;
   top: 12px;
   left: 12px;
@@ -1039,6 +1072,49 @@ function showView(name) {
   $('#galleryView').classList.toggle('hidden', name !== 'gallery');
 }
 
+/* live previews: load each project page inside its card once the card is on screen */
+function scaleLive(frame) {
+  const box = frame.parentElement;
+  frame.style.transform = 'scale(' + box.clientWidth / 1280 + ')';
+}
+
+async function startLive(card) {
+  const url = card.dataset.url;
+  if (new URL(url, location.href).origin !== location.origin) return; // other sites block framing
+  try {
+    const html = await fetch(url, { credentials: 'same-origin' }).then((r) => (r.ok ? r.text() : ''));
+    if (html.length < 3000 || html.includes('এই ফোল্ডারে')) return; // empty or placeholder page: keep the picture
+  } catch (e) {
+    return;
+  }
+  const frame = document.createElement('iframe');
+  frame.className = 'live';
+  frame.title = card.getAttribute('aria-label') + ' preview';
+  frame.setAttribute('tabindex', '-1');
+  frame.setAttribute('scrolling', 'no');
+  frame.setAttribute('loading', 'lazy');
+  frame.addEventListener('load', () => frame.classList.add('ready'));
+  frame.src = url;
+  const badge = document.createElement('span');
+  badge.className = 'live-badge';
+  badge.textContent = 'LIVE';
+  card.querySelector('.thumb').append(frame, badge);
+  scaleLive(frame);
+}
+
+const liveWatcher = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          liveWatcher.unobserve(e.target);
+          startLive(e.target);
+        }
+      });
+    }, { rootMargin: '200px' })
+  : null;
+
+window.addEventListener('resize', () => document.querySelectorAll('.card .live').forEach(scaleLive));
+
 function projectCard(p) {
   return `
     <article class="card" data-id="${esc(p.id)}" data-url="${esc(p.url)}" tabindex="0" role="link" aria-label="${esc(p.title)}">
@@ -1066,6 +1142,7 @@ async function loadGallery() {
     || '<p class="empty" data-t="empty">' + t('empty') + '</p>';
 
   reveal(grid.querySelectorAll('.card'));
+  if (liveWatcher) grid.querySelectorAll('.card').forEach((c) => liveWatcher.observe(c));
   grid.querySelectorAll('.card').forEach((card) => {
     card.addEventListener('click', () => openProject(card));
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter') openProject(card); });
