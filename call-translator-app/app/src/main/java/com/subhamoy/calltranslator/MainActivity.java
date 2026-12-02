@@ -92,8 +92,9 @@ public class MainActivity extends Activity {
             js("onSRError('perm')");
             return;
         }
-        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
-            js("onSRError('na')");
+        lastLang = lang;
+        if (useDialog || !SpeechRecognizer.isRecognitionAvailable(this)) {
+            openDialog(lang);
             return;
         }
         killRecognizer();
@@ -111,7 +112,15 @@ public class MainActivity extends Activity {
             @Override public void onBufferReceived(byte[] b) {}
             @Override public void onEndOfSpeech() {}
             @Override public void onEvent(int t, Bundle b) {}
-            @Override public void onError(int e) { js("onSRError('" + e + "')"); }
+            @Override public void onError(int e) {
+                // 5 client, 8 busy, 9 perms, 10 too many, 11 server disconnected, 12/13 language not supported/available
+                if (e == 5 || e == 8 || e == 10 || e == 11 || e == 12 || e == 13) {
+                    useDialog = true;
+                    main.post(() -> { killRecognizer(); openDialog(lastLang); });
+                } else {
+                    js("onSRError('" + e + "')");
+                }
+            }
             @Override public void onPartialResults(Bundle b) {
                 ArrayList<String> r = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                 if (r != null && !r.isEmpty()) js("onSRPartial(" + q(r.get(0)) + ")");
@@ -122,6 +131,41 @@ public class MainActivity extends Activity {
             }
         });
         sr.startListening(i);
+    }
+
+    private boolean useDialog = false;
+    private String lastLang = "bn-IN";
+
+    private void openDialog(String lang) {
+        Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang);
+        i.putExtra(RecognizerIntent.EXTRA_PROMPT, "বলুন…");
+        try {
+            startActivityForResult(i, 77);
+        } catch (Exception ex) {
+            js("onSRError('na')");
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != 77) return;
+        if (res == RESULT_OK && data != null) {
+            ArrayList<String> r = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+            js("onSRResult(" + q(r != null && !r.isEmpty() ? r.get(0) : "") + ")");
+        } else {
+            js("onSRError('7')");
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] grants) {
+        super.onRequestPermissionsResult(req, perms, grants);
+        boolean ok = grants.length > 0 && grants[0] == PackageManager.PERMISSION_GRANTED;
+        js("onPerm(" + ok + ")");
     }
 
     private void doSpeak(String text, String lang) {

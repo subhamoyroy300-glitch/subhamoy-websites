@@ -40,7 +40,7 @@ label.chk{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:cent
 <body>
 <div id="warn"></div>
 <header>
-  <h1>কল অনুবাদক</h1>
+  <h1>কল অনুবাদক <small style="font-size:12px;color:var(--mute)">v2</small></h1>
   <select id="lang" aria-label="ওদের ভাষা"></select>
 </header>
 <div class="row" style="padding:8px 16px 0;gap:16px">
@@ -112,12 +112,15 @@ function listen(who){
   $('live').textContent='শুনছি…';
   A.listen(who==='them'?cur()[2]:'bn-IN');
 }
+window.onPerm=ok=>{$('live').textContent=ok?'মাইক চালু ✓':'মাইকের অনুমতি দেওয়া হয়নি — Settings → Apps → কল অনুবাদক → Permissions → Microphone চালু করুন।'};
+window.onerror=(m)=>{warn('Error: '+m)};
 window.onSRReady=()=>{$('live').textContent='বলুন… শুনছি'};
 window.onSRPartial=t=>{$('live').textContent=t};
 window.onSRError=code=>{
   const m=mode;mode=null;setBtn();
   if(code==='perm'){$('live').textContent='মাইকের অনুমতি দিন, তারপর আবার টিপুন।';return}
-  if(code==='na'){warn('ফোনে ভয়েস চেনার সিস্টেম নেই। Google অ্যাপ ইনস্টল/আপডেট করুন।');return}
+  if(code==='na'){warn('ফোনে ভয়েস চেনার সিস্টেম নেই। Play Store থেকে Google অ্যাপ ইনস্টল/আপডেট করুন।');return}
+  if(code==='9'){$('live').textContent='মাইকের অনুমতি নেই — Settings → Apps → কল অনুবাদক → Permissions → Microphone চালু করুন।';return}
   $('live').textContent=(code==='7'||code==='6')?'':'আবার চেষ্টা করুন ('+code+')';
   if(m==='them'&&$('auto').checked)setTimeout(()=>{if(!mode&&!busy&&$('auto').checked)listen('them')},400);
 };
