@@ -80,9 +80,134 @@ function wa_send($text) {
     $ctx = stream_context_create(['http' => ['timeout' => 6]]);
     return @file_get_contents($url, false, $ctx) !== false;
 }
-function wa_notify($event, $text) {
+function wa_notify($event, $text, $buttons = null) {
     if (setting('notify_' . $event, '1') !== '1') return;
+    tg_send($text, $buttons);
     wa_send($text);
+}
+
+/* ---------- Telegram bot: alerts with buttons + a few commands ---------- */
+function tg_api($method, $params = []) {
+    $token = trim((string)setting('tg_token', ''));
+    if ($token === '' || !function_exists('curl_init')) return null;
+    $c = curl_init('https://api.telegram.org/bot' . $token . '/' . $method);
+    curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 4,
+        CURLOPT_POST => true, CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+        CURLOPT_POSTFIELDS => json_encode($params, JSON_UNESCAPED_UNICODE)]);
+    $res = curl_exec($c);
+    curl_close($c);
+    return $res === false ? null : json_decode($res, true);
+}
+function tg_send($text, $buttons = null, $chat = null) {
+    $chat = $chat ?: setting('tg_chat', '');
+    if ($chat === '' || setting('tg_token', '') === '') return false;
+    $p = ['chat_id' => $chat, 'text' => mb_substr($text, 0, 4000), 'disable_web_page_preview' => true];
+    if ($buttons) $p['reply_markup'] = ['inline_keyboard' => $buttons];
+    $r = tg_api('sendMessage', $p);
+    return !empty($r['ok']);
+}
+function tg_wa_link($phone) {
+    $d = preg_replace('/\D/', '', (string)$phone);
+    if (strlen($d) === 10) $d = '91' . $d;
+    return 'https://wa.me/' . $d;
+}
+function tg_booking_buttons($id, $phone) {
+    return [
+        [['text' => '💬 WhatsApp-এ কথা বলো', 'url' => tg_wa_link($phone)]],
+        [['text' => '📞 যোগাযোগ করেছি', 'callback_data' => "b:$id:contacted"], ['text' => '✅ কাজ শেষ', 'callback_data' => "b:$id:done"]],
+        [['text' => '✖ বাতিল', 'callback_data' => "b:$id:cancelled"]],
+    ];
+}
+function tg_review_buttons($id) {
+    return [[['text' => '✅ সাইটে দেখাও', 'callback_data' => "r:$id:ok"], ['text' => '🗑 মুছে দাও', 'callback_data' => "r:$id:del"]]];
+}
+function tg_help() {
+    return "যা যা লিখতে পারো:\n/today — আজকের হিসাব\n/month — এই মাসের হিসাব\n/bookings — নতুন বুকিংগুলো\n/reviews — অনুমোদনের অপেক্ষায় রিভিউ\n/help — এই তালিকা";
+}
+function tg_today() {
+    $d = q('SELECT * FROM daily WHERE day = ?', [today()])->fetch() ?: [];
+    $from = today() . ' 00:00:00';
+    $b = (int)q('SELECT COUNT(*) FROM bookings WHERE created >= ?', [$from])->fetchColumn();
+    $r = (int)q('SELECT COUNT(*) FROM reviews WHERE created >= ?', [$from])->fetchColumn();
+    return "📊 আজ (" . today() . ")\n👀 পেজ ভিউ: " . (int)($d['views'] ?? 0) . "\n🔑 লগইন: " . (int)($d['logins'] ?? 0) .
+        "\n🆕 নতুন অ্যাকাউন্ট: " . (int)($d['signups'] ?? 0) . "\n🖱 প্রজেক্ট ওপেন: " . (int)($d['clicks'] ?? 0) .
+        "\n📩 বুকিং: $b\n⭐ রিভিউ: $r";
+}
+function tg_month() {
+    $all = monthly_report();
+    $m = end($all);
+    return "📅 এই মাস ({$m['month']})\n👀 পেজ ভিউ: {$m['views']}\n🔑 লগইন: {$m['logins']}\n🆕 নতুন অ্যাকাউন্ট: {$m['signups']}" .
+        "\n🖱 প্রজেক্ট ওপেন: {$m['clicks']}\n📩 বুকিং: {$m['bookings']}\n⭐ রিভিউ: {$m['reviews']}";
+}
+function tg_booking_text($b) {
+    $t = "📩 বুকিং #{$b['id']}\n{$b['name']} — {$b['phone']}\nকাজ: {$b['service']}";
+    if ($b['package'] !== '' && $b['package'] !== null) $t .= "\nপ্যাকেজ: {$b['package']}";
+    if ($b['budget'] !== '' && $b['budget'] !== null) $t .= "\nবাজেট: {$b['budget']}";
+    if ($b['want_date'] !== '' && $b['want_date'] !== null) $t .= "\nকবে চাই: {$b['want_date']}";
+    if ($b['message'] !== '' && $b['message'] !== null) $t .= "\n\n{$b['message']}";
+    return $t;
+}
+function tg_handle($update) {
+    $owner = (string)setting('tg_chat', '');
+    if (isset($update['callback_query'])) {
+        $cb = $update['callback_query'];
+        $chat = (string)($cb['message']['chat']['id'] ?? '');
+        if ($owner === '' || $chat !== $owner) { tg_api('answerCallbackQuery', ['callback_query_id' => $cb['id'], 'text' => 'অনুমতি নেই']); return; }
+        $parts = explode(':', (string)($cb['data'] ?? ''));
+        $id = (int)($parts[1] ?? 0);
+        $done = '';
+        if ($parts[0] === 'b' && in_array($parts[2] ?? '', ['contacted', 'done', 'cancelled'], true)) {
+            q('UPDATE bookings SET status = ? WHERE id = ?', [$parts[2], $id]);
+            $done = ['contacted' => '📞 যোগাযোগ করা হয়েছে', 'done' => '✅ কাজ শেষ', 'cancelled' => '✖ বাতিল'][$parts[2]];
+        } elseif ($parts[0] === 'r' && ($parts[2] ?? '') === 'ok') {
+            q('UPDATE reviews SET approved = 1 WHERE id = ?', [$id]);
+            $done = '✅ রিভিউ সাইটে দেখানো হচ্ছে';
+        } elseif ($parts[0] === 'r' && ($parts[2] ?? '') === 'del') {
+            q('DELETE FROM reviews WHERE id = ?', [$id]);
+            $done = '🗑 রিভিউ মুছে দেওয়া হয়েছে';
+        }
+        tg_api('answerCallbackQuery', ['callback_query_id' => $cb['id'], 'text' => $done ?: 'ঠিক আছে']);
+        if ($done !== '') {
+            $p = ['chat_id' => $chat, 'message_id' => $cb['message']['message_id'],
+                  'text' => mb_substr(($cb['message']['text'] ?? '') . "\n\n— $done", 0, 4000)];
+            if ($parts[0] === 'b' && $parts[2] !== 'done' && $parts[2] !== 'cancelled') {
+                $b = q('SELECT phone FROM bookings WHERE id = ?', [$id])->fetch();
+                if ($b) $p['reply_markup'] = ['inline_keyboard' => array_slice(tg_booking_buttons($id, $b['phone']), 0, 1)];
+            }
+            tg_api('editMessageText', $p);
+        }
+        return;
+    }
+    $msg = $update['message'] ?? null;
+    if (!$msg || !isset($msg['text'])) return;
+    $chat = (string)$msg['chat']['id'];
+    $text = trim($msg['text']);
+    if (preg_match('/^\/start(?:\s+(\S+))?/', $text, $m)) {
+        $code = (string)setting('tg_code', '');
+        if ($owner === '' && $code !== '' && ($m[1] ?? '') === $code) {
+            set_setting('tg_chat', $chat);
+            set_setting('tg_code', '');
+            tg_send("✅ সংযোগ হয়ে গেছে! এখন থেকে subhamoy.co.in-এর বুকিং, রিভিউ আর লগইনের খবর এখানে আসবে।\n\n" . tg_help(), null, $chat);
+        } elseif ($chat === $owner) {
+            tg_send("আগেই সংযোগ করা আছে ✓\n\n" . tg_help(), null, $chat);
+        } else {
+            tg_send('এই বটটা শুধু সাইটের মালিকের জন্য।', null, $chat);
+        }
+        return;
+    }
+    if ($owner === '' || $chat !== $owner) { tg_send('এই বটটা শুধু সাইটের মালিকের জন্য।', null, $chat); return; }
+    $cmd = strtolower(preg_replace('/@\S+$/', '', strtok($text, ' ')));
+    if ($cmd === '/today') tg_send(tg_today());
+    elseif ($cmd === '/month') tg_send(tg_month());
+    elseif ($cmd === '/bookings') {
+        $rows = q("SELECT * FROM bookings WHERE status IN ('new','contacted') ORDER BY id DESC LIMIT 5")->fetchAll();
+        if (!$rows) tg_send('এখন কোনো খোলা বুকিং নেই 👍');
+        foreach ($rows as $b) tg_send(tg_booking_text($b) . ($b['status'] === 'contacted' ? "\n\n— 📞 যোগাযোগ করা হয়েছে" : ''), tg_booking_buttons($b['id'], $b['phone']));
+    } elseif ($cmd === '/reviews') {
+        $rows = q('SELECT * FROM reviews WHERE approved = 0 ORDER BY id DESC LIMIT 5')->fetchAll();
+        if (!$rows) tg_send('অপেক্ষায় কোনো রিভিউ নেই 👍');
+        foreach ($rows as $r) tg_send("⭐ রিভিউ #{$r['id']} ({$r['rating']}/5)\n{$r['name']}\n{$r['body']}", tg_review_buttons($r['id']));
+    } else tg_send(tg_help());
 }
 
 function public_post($p, $full = false) {

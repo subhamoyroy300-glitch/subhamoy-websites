@@ -215,6 +215,7 @@ body.side-closed .main { margin-left: 0; }
   font-size: 16px;
 }
 .panel h3 .note { font-size: 13px; font-weight: 400; color: var(--muted); }
+.muted { color: var(--muted); font-size: 14px; }
 .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
 
 .chart { display: flex; align-items: flex-end; gap: 6px; height: 170px; padding-top: 10px; }
@@ -361,7 +362,7 @@ th { position: sticky; top: 0; background: var(--white); color: var(--muted); fo
     <button data-tab="blog">Blog</button>
     <button data-tab="packages">Packages</button>
     <button data-tab="reports">Reports</button>
-    <button data-tab="whatsapp">WhatsApp</button>
+    <button data-tab="whatsapp">অ্যালার্ট</button>
     <button data-tab="account">Account</button>
   </nav>
   <div class="shade hidden" id="shade"></div>
@@ -511,6 +512,29 @@ th { position: sticky; top: 0; background: var(--white); color: var(--muted); fo
     </section>
 
     <section data-sec="whatsapp" class="panel">
+      <h3>Telegram বট <span class="note" id="tgState"></span></h3>
+      <div id="tgSetup">
+        <p class="note-box">Telegram-এ নিজের একটা বট বানাও — পুরো ফ্রি, ২ মিনিটের কাজ:<br>
+          ১) Telegram-এ <a href="https://t.me/BotFather" target="_blank" rel="noopener"><b>@BotFather</b></a> খোলো → <b>/newbot</b> লেখো ২) একটা নাম দাও (যেমন Subhamoy Site) ৩) একটা ইউজারনেম দাও, শেষে <b>bot</b> থাকতে হবে (যেমন subhamoy_site_bot) ৪) উত্তরে একটা লম্বা <b>token</b> আসবে — সেটা নিচে বসিয়ে Connect চাপো।</p>
+        <div class="row">
+          <input id="tgToken" type="password" autocomplete="off" placeholder="123456789:ABC..." style="flex:1;min-width:220px">
+          <button class="btn" type="button" id="tgConnect">Connect</button>
+        </div>
+      </div>
+      <div id="tgLink" class="hidden">
+        <p class="note-box">শেষ ধাপ: নিচের বাটনে চাপো → Telegram খুলবে → <b>Start</b> চাপো। তারপর এখানে "টেস্ট" চাপো।</p>
+        <div class="row"><a class="btn" id="tgOpen" target="_blank" rel="noopener">Telegram-এ খোলো ↗</a></div>
+      </div>
+      <div id="tgDone" class="hidden">
+        <p class="muted">বুকিং এলে মেসেজের নিচেই বাটন থাকবে — "WhatsApp-এ কথা বলো", "যোগাযোগ করেছি", "কাজ শেষ"। রিভিউ এলে "সাইটে দেখাও" / "মুছে দাও"। বটে লিখতে পারো: /today /month /bookings /reviews</p>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn outline sm hidden" type="button" id="tgTest">টেস্ট মেসেজ পাঠাও</button>
+        <button class="btn outline sm hidden" type="button" id="tgOff">বট খুলে ফেলো</button>
+      </div>
+    </section>
+
+    <section data-sec="whatsapp" class="panel">
       <h3>WhatsApp অ্যালার্ট</h3>
       <p class="note-box">কেউ বুকিং করলে, রিভিউ দিলে বা সাইটে ঢুকলে তোমার নিজের WhatsApp-এ সাথে সাথে মেসেজ যাবে। এর জন্য একবার ফ্রি <b>CallMeBot</b> চালু করতে হয়:<br>
         ১) <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">callmebot.com</a>-এ দেওয়া বটের নম্বরটা ফোনে সেভ করো (নম্বরটা মাঝে মাঝে বদলায়) ২) ওই নম্বরে WhatsApp-এ লেখো: <b>I allow callmebot to send me messages</b> ৩) উত্তরে একটা API key আসবে — সেটা নিচে বসাও। ২ মিনিটে না এলে ২৪ ঘণ্টা পরে আবার চেষ্টা করো।</p>
@@ -519,6 +543,7 @@ th { position: sticky; top: 0; background: var(--white); color: var(--muted); fo
           <div class="field"><label>তোমার WhatsApp নম্বর</label><input id="waPhone" inputmode="numeric" placeholder="9474368613"></div>
           <div class="field"><label>CallMeBot API key</label><input id="waKey" type="password" autocomplete="off" placeholder="key বসাও"></div>
         </div>
+        <p class="muted" style="margin:10px 0 4px">কখন খবর দেবে (Telegram আর WhatsApp দুটোতেই):</p>
         <label class="check"><input type="checkbox" id="waBooking" checked> নতুন বুকিং এলে</label>
         <label class="check"><input type="checkbox" id="waReview" checked> নতুন রিভিউ এলে</label>
         <label class="check"><input type="checkbox" id="waLogin" checked> কেউ সাইটে ঢুকলে</label>
@@ -896,6 +921,7 @@ async function loadExtrasAdmin() {
   renderQuoteItems();
   renderReport();
   fillWhatsApp();
+  fillTelegram();
 }
 
 function setBadge(tab, n) {
@@ -1115,6 +1141,42 @@ $('#waForm').addEventListener('submit', async (e) => {
   $('#waKey').blur();
   loadExtrasAdmin();
 });
+function fillTelegram() {
+  const s = XD.settings;
+  const step = !s.tg_token_set ? 'setup' : (s.tg_linked ? 'done' : 'link');
+  $('#tgSetup').classList.toggle('hidden', step !== 'setup');
+  $('#tgLink').classList.toggle('hidden', step !== 'link');
+  $('#tgDone').classList.toggle('hidden', step !== 'done');
+  $('#tgTest').classList.toggle('hidden', step !== 'done');
+  $('#tgOff').classList.toggle('hidden', step === 'setup');
+  if (s.tg_bot) $('#tgOpen').href = 'https://t.me/' + s.tg_bot + '?start=' + s.tg_code;
+  $('#tgState').textContent = step === 'done' ? '✓ চালু — @' + s.tg_bot : step === 'link' ? 'Start চাপা বাকি' : '';
+}
+$('#tgConnect').addEventListener('click', async () => {
+  const token = $('#tgToken').value.trim();
+  if (!token) return toast('আগে token বসাও');
+  toast('Telegram-এর সাথে যোগাযোগ হচ্ছে...');
+  const r = await api('tg_connect', { token });
+  if (!r.ok) return toast(r.error || 'হলো না');
+  $('#tgToken').value = '';
+  toast('Connect হয়েছে ✓ এবার Telegram-এ Start চাপো');
+  loadExtrasAdmin();
+});
+$('#tgTest').addEventListener('click', async () => {
+  toast('পাঠানো হচ্ছে...');
+  const r = await api('tg_test', {});
+  toast(r.ok ? 'Telegram-এ টেস্ট মেসেজ গেছে ✓' : r.error);
+});
+$('#tgOff').addEventListener('click', async () => {
+  if (!confirm('Telegram বট খুলে ফেলবে?')) return;
+  await api('tg_disconnect', {});
+  toast('বট খুলে ফেলা হয়েছে');
+  loadExtrasAdmin();
+});
+// after tapping Start in Telegram, notice the link without a manual refresh
+setInterval(() => {
+  if (XD && XD.settings && XD.settings.tg_token_set && !XD.settings.tg_linked && !document.hidden) loadExtrasAdmin();
+}, 6000);
 $('#waTest').addEventListener('click', async () => {
   toast('পাঠানো হচ্ছে...');
   const r = await api('wa_test', {});
