@@ -10,3 +10,4 @@ deployment:
     - /bin/chmod 644 $DEPLOYPATH/robots.txt $DEPLOYPATH/sitemap.xml $DEPLOYPATH/google44726d90beb78cc5.html
     - /bin/mkdir -p $HOME/site-backups && (/bin/test -f $HOME/site-backups/.htaccess.bak-seo || /bin/cp $DEPLOYPATH/.htaccess $HOME/site-backups/.htaccess.bak-seo)
     - /bin/grep -q SEO-ROBOTS-ALLOW $DEPLOYPATH/.htaccess || /bin/cat seo/htaccess-robots.snippet >> $DEPLOYPATH/.htaccess
+    - PHPBIN=$(command -v php || echo /usr/local/bin/php); $PHPBIN server/patch-api.php $DEPLOYPATH/api.php
