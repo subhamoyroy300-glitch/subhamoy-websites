@@ -714,6 +714,106 @@ html[data-mode="dark"] .form-ok { background: rgba(46, 204, 113, .12); color: #7
 html[data-mode="dark"] .bk-quote { background: rgba(255, 255, 255, .05); }
 .bk-quote button { margin-left: 8px; border: 0; background: none; color: var(--muted); cursor: pointer; }
 
+/* top menu */
+.main-nav { display: flex; align-items: center; gap: 2px; }
+.main-nav a { padding: 8px 12px; border-radius: 8px; color: rgba(255, 255, 255, .85); font-size: 15px; font-weight: 600; text-decoration: none; }
+.main-nav a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.main-nav a.active { color: #fff; box-shadow: inset 0 -2px 0 var(--accent-light); border-radius: 0; }
+.main-nav .nav-cta { margin-left: 6px; background: var(--accent); color: #fff; border-radius: 8px; box-shadow: none; }
+.main-nav .nav-cta:hover { background: var(--accent); filter: brightness(.92); }
+.nav-toggle { display: none; width: 38px; height: 38px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 8px; background: transparent; cursor: pointer; }
+.nav-toggle span, .nav-toggle span::before, .nav-toggle span::after { display: block; width: 18px; height: 2px; margin: 0 auto; border-radius: 2px; background: #fff; position: relative; transition: .25s; }
+.nav-toggle span::before, .nav-toggle span::after { content: ''; position: absolute; left: 0; }
+.nav-toggle span::before { top: -6px; }
+.nav-toggle span::after { top: 6px; }
+.nav-open .nav-toggle span { background: transparent; }
+.nav-open .nav-toggle span::before { top: 0; transform: rotate(45deg); }
+.nav-open .nav-toggle span::after { top: 0; transform: rotate(-45deg); }
+.section, .hero { scroll-margin-top: 64px; }
+html { scroll-behavior: smooth; }
+@media (max-width: 1180px) {
+  .nav-toggle { display: grid; place-items: center; }
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 12px 14px;
+    background: var(--primary-dark);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .25);
+  }
+  .nav-open .main-nav { display: flex; }
+  .main-nav a { padding: 12px 10px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+  .main-nav a.active { box-shadow: inset 3px 0 0 var(--accent-light); padding-left: 14px; }
+  .main-nav .nav-cta { margin: 10px 0 0; text-align: center; border-bottom: 0; }
+}
+
+.nav-extra { display: none; }
+@media (max-width: 600px) {
+  .top-actions .lang-select, .top-actions #logoutBtn { display: none; }
+  .nav-extra { display: flex; gap: 10px; margin-top: 12px; }
+  .nav-extra .lang-select { flex: 1; max-width: none; padding: 10px; font-size: 15px; }
+  .nav-extra .btn-ghost { padding: 10px 16px; font-size: 15px; }
+}
+
+/* how it works */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; counter-reset: s; }
+.steps li { position: relative; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.steps b { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 12px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: 'Poppins', sans-serif; font-size: 14px; }
+html[data-mode="dark"] .steps b { background: rgba(255, 255, 255, .06); }
+.steps h4 { font-size: 16px; margin-bottom: 4px; }
+.steps p { color: var(--muted); font-size: 14px; }
+@media (min-width: 900px) {
+  .steps li:not(:last-child)::after { content: '→'; position: absolute; right: -14px; top: 30px; color: var(--accent); font-weight: 700; }
+}
+
+/* floating quote button + inquiry card */
+.quote-fab {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
+}
+.quote-fab svg { width: 20px; height: 20px; }
+.quote-fab:hover { filter: brightness(.93); }
+.inquiry {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  z-index: 60;
+  width: min(330px, calc(100vw - 36px));
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  border-top: 4px solid var(--accent);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .25);
+  animation: rise .4s ease-out both;
+}
+.inquiry h4 { font-size: 17px; padding-right: 20px; }
+.inquiry p { margin: 6px 0 14px; color: var(--muted); font-size: 14px; }
+.inq-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.inq-actions .btn { padding: 10px 14px; font-size: 14px; }
+.inq-x { position: absolute; top: 10px; right: 10px; border: 0; background: none; color: var(--muted); font-size: 16px; cursor: pointer; }
+@media (max-width: 600px) {
+  .quote-fab { padding: 10px 14px; font-size: 14px; }
+  .inquiry { right: 12px; left: 12px; width: auto; bottom: 80px; }
+}
+
 /* project viewer */
 .viewer {
   position: fixed;
@@ -830,6 +930,19 @@ html[data-mode="dark"] .bk-quote { background: rgba(255, 255, 255, .05); }
       <div class="logo notranslate">SR</div>
       <div class="brand-name notranslate">Subhamoy Roy<small>AI Web Designer</small></div>
     </div>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="#home" data-t="navHome">হোম</a>
+      <a href="#work" data-t="navWork">কাজ</a>
+      <a href="#services" data-t="navServices">সার্ভিস</a>
+      <a href="#packages" data-t="navPrice">দাম</a>
+      <a href="#reviews" data-t="navReviews">রিভিউ</a>
+      <a href="#blog" data-t="navBlog">ব্লগ</a>
+      <a href="#booking" class="nav-cta" data-t="navBook">বুক করুন</a>
+      <div class="nav-extra">
+        <select class="lang-select notranslate" aria-label="Language"></select>
+        <button type="button" class="btn btn-ghost" id="logoutBtn2">Logout</button>
+      </div>
+    </nav>
     <div class="top-actions">
       <button type="button" class="mode-btn notranslate" id="modeBtn" aria-label="Day / night mode" title="Day / night">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -837,10 +950,11 @@ html[data-mode="dark"] .bk-quote { background: rgba(255, 255, 255, .05); }
       </button>
       <select class="lang-select notranslate" aria-label="Language"></select>
       <button class="btn btn-ghost" id="logoutBtn">Logout</button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
   </header>
 
-  <div class="hero">
+  <div class="hero" id="home">
     <div class="hero-inner">
       <div class="hero-text">
       <div class="hi"><span data-t="hello">নমস্কার,</span> <span id="vName" class="notranslate"></span></div>
@@ -910,7 +1024,7 @@ html[data-mode="dark"] .bk-quote { background: rgba(255, 255, 255, .05); }
     <div class="stat"><b class="lang-now notranslate"></b><span data-t="langT">ভাষা</span></div>
   </div>
 
-  <div class="section">
+  <div class="section" id="work">
     <div class="section-title">
       <h3><span data-t="myWork">আমার কাজ</span></h3>
       <span><span data-t="myWorkSub">ছবিতে ট্যাপ করে পুরো সাইট দেখুন</span></span>
@@ -918,7 +1032,7 @@ html[data-mode="dark"] .bk-quote { background: rgba(255, 255, 255, .05); }
     <div class="grid" id="grid"><p class="loading"><span data-t="loading">লোড হচ্ছে...</span></p></div>
   </div>
 
-  <div class="section">
+  <div class="section" id="services">
     <div class="section-title"><h3><span data-t="whatIDo">আমি যা বানাই</span></h3></div>
     <div class="services">
       <div class="service">
@@ -942,6 +1056,16 @@ html[data-mode="dark"] .bk-quote { background: rgba(255, 255, 255, .05); }
         <p><span data-t="s4d">.com / .in নাম কেনা থেকে সাইট চালু করা আর Google-এ তোলা।</span></p>
       </div>
     </div>
+  </div>
+
+  <div class="section" id="process">
+    <div class="section-title"><h3><span data-t="stepsTitle">কীভাবে কাজ হয়</span></h3></div>
+    <ol class="steps">
+      <li><b>01</b><h4 data-t="st1t">কথা বলুন</h4><p data-t="st1d">কল, WhatsApp বা বুকিং ফর্মে আপনার ব্যবসার কথা বলুন।</p></li>
+      <li><b>02</b><h4 data-t="st2t">ডিজাইন দেখুন</h4><p data-t="st2d">আগে ডিজাইন দেখাব, আপনার পছন্দমতো বদলাব।</p></li>
+      <li><b>03</b><h4 data-t="st3t">সাইট চালু</h4><p data-t="st3d">ডোমেন, হোস্টিং আর Google-এ তোলা — সব আমি করে দেব।</p></li>
+      <li><b>04</b><h4 data-t="st4t">পাশে থাকা</h4><p data-t="st4d">পরেও কিছু বদলাতে হলে একটা মেসেজই যথেষ্ট।</p></li>
+    </ol>
   </div>
 
   <!-- packages & quote -->
@@ -1050,6 +1174,17 @@ html[data-mode="dark"] .bk-quote { background: rgba(255, 255, 255, .05); }
 
   <footer>© <span id="yr"></span> Subhamoy Roy · Bonpas, Purba Bardhaman · <a href="tel:+919474368613">9474368613</a></footer>
 
+  <a class="quote-fab" href="#packages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6M9 11h6M9 15h3"/><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg><span data-t="fab">ফ্রি কোটেশন</span></a>
+
+  <div class="inquiry hidden" id="inquiry" role="dialog" aria-live="polite">
+    <button type="button" class="inq-x" id="inqClose" aria-label="Close">✕</button>
+    <h4 data-t="popT">আপনার ব্যবসার জন্য ওয়েবসাইট চান?</h4>
+    <p data-t="popD">২ মিনিটে দাম জেনে নিন — কোনো চাপ নেই।</p>
+    <div class="inq-actions">
+      <a class="btn btn-accent" href="#packages" id="inqQuote"><span data-t="popQuote">কোটেশন বানান</span></a>
+      <a class="btn btn-wa" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20want%20a%20website" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+    </div>
+  </div>
   <a class="wa-float" href="https://wa.me/919474368613?text=Hi%20Subhamoy%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
 </section>
 
@@ -1106,6 +1241,26 @@ const TEXT = {
     "ctaBtn": "এখনই কথা বলুন",
     "langT": "ভাষা",
     "cv": "আমার CV",
+    "navHome": "হোম",
+    "navWork": "কাজ",
+    "navServices": "সার্ভিস",
+    "navPrice": "দাম",
+    "navReviews": "রিভিউ",
+    "navBlog": "ব্লগ",
+    "navBook": "বুক করুন",
+    "stepsTitle": "কীভাবে কাজ হয়",
+    "st1t": "কথা বলুন",
+    "st1d": "কল, WhatsApp বা বুকিং ফর্মে আপনার ব্যবসার কথা বলুন।",
+    "st2t": "ডিজাইন দেখুন",
+    "st2d": "আগে ডিজাইন দেখাব, আপনার পছন্দমতো বদলাব।",
+    "st3t": "সাইট চালু",
+    "st3d": "ডোমেন, হোস্টিং আর Google-এ তোলা — সব আমি করে দেব।",
+    "st4t": "পাশে থাকা",
+    "st4d": "পরেও কিছু বদলাতে হলে একটা মেসেজই যথেষ্ট।",
+    "fab": "ফ্রি কোটেশন",
+    "popT": "আপনার ব্যবসার জন্য ওয়েবসাইট চান?",
+    "popD": "২ মিনিটে দাম জেনে নিন — কোনো চাপ নেই।",
+    "popQuote": "কোটেশন বানান",
     "pkTitle": "প্যাকেজ ও দাম",
     "pkSub": "আপনার কাজের মাপে বেছে নিন",
     "popular": "সবচেয়ে জনপ্রিয়",
@@ -1187,6 +1342,26 @@ const TEXT = {
     "ctaBtn": "Talk now",
     "langT": "Language",
     "cv": "My CV",
+    "navHome": "Home",
+    "navWork": "Work",
+    "navServices": "Services",
+    "navPrice": "Pricing",
+    "navReviews": "Reviews",
+    "navBlog": "Blog",
+    "navBook": "Book now",
+    "stepsTitle": "How it works",
+    "st1t": "Talk to me",
+    "st1d": "Tell me about your business by call, WhatsApp or the booking form.",
+    "st2t": "See the design",
+    "st2d": "I show you the design first and change it the way you like.",
+    "st3t": "Go live",
+    "st3d": "Domain, hosting and getting on Google — I handle all of it.",
+    "st4t": "Ongoing support",
+    "st4d": "Need a change later? One message is enough.",
+    "fab": "Free quote",
+    "popT": "Want a website for your business?",
+    "popD": "Get a price in 2 minutes — no pressure.",
+    "popQuote": "Build a quote",
     "pkTitle": "Packages & pricing",
     "pkSub": "Pick what fits your work",
     "popular": "Most popular",
@@ -1268,6 +1443,26 @@ const TEXT = {
     "ctaBtn": "अभी बात करें",
     "langT": "भाषा",
     "cv": "मेरा CV",
+    "navHome": "होम",
+    "navWork": "काम",
+    "navServices": "सर्विस",
+    "navPrice": "दाम",
+    "navReviews": "रिव्यू",
+    "navBlog": "ब्लॉग",
+    "navBook": "बुक करें",
+    "stepsTitle": "काम कैसे होता है",
+    "st1t": "बात करें",
+    "st1d": "कॉल, WhatsApp या बुकिंग फ़ॉर्म से अपने बिज़नेस के बारे में बताएं।",
+    "st2t": "डिज़ाइन देखें",
+    "st2d": "पहले डिज़ाइन दिखाऊँगा, आपकी पसंद से बदलूँगा।",
+    "st3t": "साइट चालू",
+    "st3d": "डोमेन, होस्टिंग और Google पर लाना — सब मैं करूँगा।",
+    "st4t": "साथ बने रहना",
+    "st4d": "बाद में कुछ बदलना हो तो एक मैसेज काफ़ी है।",
+    "fab": "फ्री कोटेशन",
+    "popT": "अपने बिज़नेस के लिए वेबसाइट चाहिए?",
+    "popD": "2 मिनट में दाम जानिए — कोई दबाव नहीं।",
+    "popQuote": "कोटेशन बनाएं",
     "pkTitle": "पैकेज और दाम",
     "pkSub": "अपने काम के हिसाब से चुनें",
     "popular": "सबसे लोकप्रिय",
@@ -1602,7 +1797,7 @@ function reveal(elements) {
   });
 }
 
-reveal(document.querySelectorAll('.hero-text > *, .stat, .section-title, .service, .cta-box, footer, .about-side > *, .login-card'));
+reveal(document.querySelectorAll('.hero-text > *, .stat, .section-title, .service, .steps li, .cta-box, footer, .about-side > *, .login-card'));
 
 
 /* day / night mode */
@@ -1803,6 +1998,44 @@ $('#bkForm').addEventListener('submit', async (e) => {
   $('#bkForm').classList.add('hidden');
   $('#bkOk').classList.remove('hidden');
 });
+
+
+/* top menu: open/close on phones, highlight the section in view */
+$('#logoutBtn2').addEventListener('click', () => $('#logoutBtn').click());
+$('#navToggle').addEventListener('click', () => {
+  const open = $('.topbar').classList.toggle('nav-open');
+  $('#navToggle').setAttribute('aria-expanded', open);
+});
+$('#mainNav').addEventListener('click', (e) => {
+  if (e.target.closest('a')) $('.topbar').classList.remove('nav-open');
+});
+const navLinks = [...document.querySelectorAll('#mainNav a')];
+const spy = 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id && !a.classList.contains('nav-cta')));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' })
+  : null;
+if (spy) ['home', 'work', 'services', 'packages', 'reviews', 'blog', 'booking'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+/* friendly inquiry card: once per visit, after some scrolling or time */
+let inqShown = false;
+try { inqShown = sessionStorage.getItem('inqShown') === '1'; } catch (e) {}
+function showInquiry() {
+  if (inqShown || $('#galleryView').classList.contains('hidden')) return;
+  inqShown = true;
+  try { sessionStorage.setItem('inqShown', '1'); } catch (e) {}
+  $('#inquiry').classList.remove('hidden');
+}
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.45) showInquiry();
+}, { passive: true });
+setTimeout(showInquiry, 35000);
+$('#inqClose').addEventListener('click', () => $('#inquiry').classList.add('hidden'));
+$('#inqQuote').addEventListener('click', () => $('#inquiry').classList.add('hidden'));
 
 $('#yr').textContent = new Date().getFullYear();
 
