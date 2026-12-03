@@ -82,6 +82,7 @@ case 'admin_extras':
             'tg_bot' => (string)setting('tg_bot', ''),
             'tg_linked' => setting('tg_chat', '') !== '',
             'tg_code' => (string)setting('tg_code', ''),
+            'tg_relay' => (string)setting('tg_relay', ''),
         ],
         'report' => monthly_report(),
         'pending' => ['reviews' => (int)q('SELECT COUNT(*) FROM reviews WHERE approved = 0')->fetchColumn(),
@@ -178,7 +179,10 @@ case 'tg_connect':
     if (!preg_match('/^\d{5,15}:[A-Za-z0-9_-]{30,60}$/', $token)) out(['ok' => false, 'error' => 'Token ঠিক নেই — BotFather-এর দেওয়া পুরো লাইনটা কপি করো'], 400);
     set_setting('tg_token', $token);
     $me = tg_api('getMe');
-    if (empty($me['ok'])) { set_setting('tg_token', ''); out(['ok' => false, 'error' => 'Telegram এই token চিনতে পারল না']); }
+    if (empty($me['ok'])) {
+        set_setting('tg_token', '');
+        out(['ok' => false, 'error' => $me === null ? 'সার্ভার থেকে Telegram-এ যাওয়া যাচ্ছে না — নিচে Google রিলে বসাও' : 'Telegram এই token চিনতে পারল না']);
+    }
     $secret = bin2hex(random_bytes(16));
     $hook = 'https://' . $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') . '/api.php?action=tg_hook';
     $set = tg_api('setWebhook', ['url' => $hook, 'secret_token' => $secret, 'allowed_updates' => ['message', 'callback_query']]);
@@ -193,6 +197,14 @@ case 'tg_connect':
         ['command' => 'bookings', 'description' => 'নতুন বুকিং'], ['command' => 'reviews', 'description' => 'অপেক্ষায় রিভিউ'],
         ['command' => 'help', 'description' => 'সাহায্য']]]);
     out(['ok' => true, 'bot' => $me['result']['username'], 'code' => $code]);
+
+case 'tg_relay_save':
+    ensure_extra();
+    need_admin();
+    $url = trim((string)(input()['url'] ?? ''));
+    if ($url !== '' && !preg_match('#^https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec$#', $url)) out(['ok' => false, 'error' => 'লিংকটা ঠিক নেই — শেষে /exec থাকতে হবে'], 400);
+    set_setting('tg_relay', $url);
+    out(['ok' => true]);
 
 case 'tg_disconnect':
     ensure_extra();

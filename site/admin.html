@@ -528,6 +528,14 @@ th { position: sticky; top: 0; background: var(--white); color: var(--muted); fo
       <div id="tgDone" class="hidden">
         <p class="muted">বুকিং এলে মেসেজের নিচেই বাটন থাকবে — "WhatsApp-এ কথা বলো", "যোগাযোগ করেছি", "কাজ শেষ"। রিভিউ এলে "সাইটে দেখাও" / "মুছে দাও"। বটে লিখতে পারো: /today /month /bookings /reviews</p>
       </div>
+      <details id="tgRelayBox" style="margin-top:14px">
+        <summary class="muted" style="cursor:pointer">Google রিলে (হোস্টিং Telegram বন্ধ রাখলে)</summary>
+        <p class="note-box" style="margin-top:10px">script.google.com-এ একটা প্রজেক্ট খুলে <a href="https://raw.githubusercontent.com/subhamoyroy300-glitch/subhamoy-websites/main/server/telegram-relay.gs" target="_blank" rel="noopener">এই কোড</a> বসাও → Deploy → New deployment → Web app, Execute as: Me, Who has access: Anyone → যে লিংক আসবে (শেষে /exec) সেটা নিচে দাও।</p>
+        <div class="row">
+          <input id="tgRelay" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:220px">
+          <button class="btn sm" type="button" id="tgRelaySave">Save</button>
+        </div>
+      </details>
       <div class="row" style="margin-top:12px">
         <button class="btn outline sm hidden" type="button" id="tgTest">টেস্ট মেসেজ পাঠাও</button>
         <button class="btn outline sm hidden" type="button" id="tgOff">বট খুলে ফেলো</button>
@@ -1150,6 +1158,8 @@ function fillTelegram() {
   $('#tgTest').classList.toggle('hidden', step !== 'done');
   $('#tgOff').classList.toggle('hidden', step === 'setup');
   if (s.tg_bot) $('#tgOpen').href = 'https://t.me/' + s.tg_bot + '?start=' + s.tg_code;
+  if (document.activeElement !== $('#tgRelay')) $('#tgRelay').value = s.tg_relay || '';
+  if (s.tg_relay) $('#tgRelayBox').open = true;
   $('#tgState').textContent = step === 'done' ? '✓ চালু — @' + s.tg_bot : step === 'link' ? 'Start চাপা বাকি' : '';
 }
 $('#tgConnect').addEventListener('click', async () => {
@@ -1160,6 +1170,11 @@ $('#tgConnect').addEventListener('click', async () => {
   if (!r.ok) return toast(r.error || 'হলো না');
   $('#tgToken').value = '';
   toast('Connect হয়েছে ✓ এবার Telegram-এ Start চাপো');
+  loadExtrasAdmin();
+});
+$('#tgRelaySave').addEventListener('click', async () => {
+  const r = await api('tg_relay_save', { url: $('#tgRelay').value.trim() });
+  toast(r.ok ? 'রিলে Saved ✓ এবার token দিয়ে Connect চাপো' : r.error);
   loadExtrasAdmin();
 });
 $('#tgTest').addEventListener('click', async () => {

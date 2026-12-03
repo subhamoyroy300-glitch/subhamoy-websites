@@ -34,7 +34,8 @@ case 'review_add':
     if (q('SELECT COUNT(*) FROM reviews WHERE user_id = ? AND created >= ?', [$u['id'], date('Y-m-d H:i:s', time() - 86400)])->fetchColumn() >= 2)
         out(['ok' => false, 'error' => 'limit'], 429);
     q('INSERT INTO reviews(user_id,name,rating,body,approved,created) VALUES(?,?,?,?,0,?)', [$u['id'], $u['name'], $rating, $body, now()]);
-    wa_notify('review', "⭐ নতুন রিভিউ ($rating/5)\n{$u['name']} ({$u['phone']})\n$body\n\nAdmin থেকে অনুমোদন দিন।");
+    $rid = (int)db()->lastInsertId();
+    wa_notify('review', "⭐ নতুন রিভিউ ($rating/5)\n{$u['name']} ({$u['phone']})\n$body\n\nAdmin থেকে অনুমোদন দিন।", tg_review_buttons($rid));
     out(['ok' => true]);
 
 case 'booking_add':
@@ -50,13 +51,14 @@ case 'booking_add':
     $row = [$u['id'], $u['name'], $u['phone'], $service, clean($in['package'] ?? '', 80), clean($in['budget'] ?? '', 40),
         clean($in['date'] ?? '', 20), clean($in['message'] ?? '', 1000), $quoteJson, now()];
     q('INSERT INTO bookings(user_id,name,phone,service,package,budget,want_date,message,quote,created) VALUES(?,?,?,?,?,?,?,?,?,?)', $row);
+    $bid = (int)db()->lastInsertId();
     $txt = "📩 নতুন বুকিং\n{$u['name']} — {$u['phone']}\nকাজ: $service";
     if ($row[4] !== '') $txt .= "\nপ্যাকেজ: {$row[4]}";
     if ($row[5] !== '') $txt .= "\nবাজেট: {$row[5]}";
     if ($row[6] !== '') $txt .= "\nকবে চাই: {$row[6]}";
     if (is_array($quote) && isset($quote['total'])) $txt .= "\nকোটেশন: ₹" . (int)$quote['total'];
     if ($row[7] !== '') $txt .= "\n\n{$row[7]}";
-    wa_notify('booking', $txt);
+    wa_notify('booking', $txt, tg_booking_buttons($bid, $u['phone']));
     out(['ok' => true]);
 
 /* ================= EXTRAS (admin) ================= */
@@ -76,6 +78,10 @@ case 'admin_extras':
             'notify_login' => setting('notify_login', '1') === '1',
             'notify_booking' => setting('notify_booking', '1') === '1',
             'notify_review' => setting('notify_review', '1') === '1',
+            'tg_token_set' => setting('tg_token', '') !== '',
+            'tg_bot' => (string)setting('tg_bot', ''),
+            'tg_linked' => setting('tg_chat', '') !== '',
+            'tg_code' => (string)setting('tg_code', ''),
         ],
         'report' => monthly_report(),
         'pending' => ['reviews' => (int)q('SELECT COUNT(*) FROM reviews WHERE approved = 0')->fetchColumn(),
@@ -164,6 +170,50 @@ case 'settings_save':
     if (!empty($in['wa_key_clear'])) set_setting('wa_key', '');
     foreach (['login', 'booking', 'review'] as $e) set_setting('notify_' . $e, empty($in['notify_' . $e]) ? '0' : '1');
     out(['ok' => true]);
+
+case 'tg_connect':
+    ensure_extra();
+    need_admin();
+    $token = trim((string)(input()['token'] ?? ''));
+    if (!preg_match('/^\d{5,15}:[A-Za-z0-9_-]{30,60}$/', $token)) out(['ok' => false, 'error' => 'Token ঠিক নেই — BotFather-এর দেওয়া পুরো লাইনটা কপি করো'], 400);
+    set_setting('tg_token', $token);
+    $me = tg_api('getMe');
+    if (empty($me['ok'])) { set_setting('tg_token', ''); out(['ok' => false, 'error' => 'Telegram এই token চিনতে পারল না']); }
+    $secret = bin2hex(random_bytes(16));
+    $hook = 'https://' . $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') . '/api.php?action=tg_hook';
+    $set = tg_api('setWebhook', ['url' => $hook, 'secret_token' => $secret, 'allowed_updates' => ['message', 'callback_query']]);
+    if (empty($set['ok'])) out(['ok' => false, 'error' => 'Webhook বসানো গেল না: ' . ($set['description'] ?? '')]);
+    $code = bin2hex(random_bytes(6));
+    set_setting('tg_secret', $secret);
+    set_setting('tg_bot', $me['result']['username']);
+    set_setting('tg_chat', '');
+    set_setting('tg_code', $code);
+    tg_api('setMyCommands', ['commands' => [
+        ['command' => 'today', 'description' => 'আজকের হিসাব'], ['command' => 'month', 'description' => 'এই মাসের হিসাব'],
+        ['command' => 'bookings', 'description' => 'নতুন বুকিং'], ['command' => 'reviews', 'description' => 'অপেক্ষায় রিভিউ'],
+        ['command' => 'help', 'description' => 'সাহায্য']]]);
+    out(['ok' => true, 'bot' => $me['result']['username'], 'code' => $code]);
+
+case 'tg_disconnect':
+    ensure_extra();
+    need_admin();
+    tg_api('deleteWebhook');
+    foreach (['tg_token', 'tg_secret', 'tg_bot', 'tg_chat', 'tg_code'] as $k) set_setting($k, '');
+    out(['ok' => true]);
+
+case 'tg_hook':
+    ensure_extra();
+    $secret = (string)setting('tg_secret', '');
+    if ($secret === '' || !hash_equals($secret, (string)($_SERVER['HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN'] ?? ''))) out(['ok' => false], 403);
+    $update = json_decode((string)file_get_contents('php://input'), true);
+    if (is_array($update)) { try { tg_handle($update); } catch (Throwable $e) {} }
+    out(['ok' => true]);
+
+case 'tg_test':
+    ensure_extra();
+    need_admin();
+    $ok = tg_send("✅ subhamoy.co.in থেকে টেস্ট মেসেজ — Telegram অ্যালার্ট ঠিকঠাক কাজ করছে।\n\n" . tg_help());
+    out(['ok' => $ok, 'error' => $ok ? null : 'পাঠানো গেল না — আগে বটে Start চাপো']);
 
 case 'wa_test':
     ensure_extra();
