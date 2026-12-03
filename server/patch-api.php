@@ -5,7 +5,7 @@ $api = $argv[1] ?? '';
 if (!is_file($api)) { echo "patch-api: api.php not found\n"; exit(0); }
 $src = file_get_contents($api);
 $dir = __DIR__;
-$out = $src;
+$out = str_replace("\r\n", "\n", $src);
 foreach (['extras-functions.php', 'extras-cases.php'] as $f) {
     $new = trim(file_get_contents("$dir/$f"));
     $old = trim(file_get_contents("$dir/prev/$f"));
@@ -14,7 +14,7 @@ foreach (['extras-functions.php', 'extras-cases.php'] as $f) {
     if ($at === false) { echo "patch-api: $f — old block not found, api.php left as is\n"; exit(0); }
     $out = substr_replace($out, $new, $at, strlen($old));
 }
-if ($out === $src) exit(0);
+if ($out === str_replace("\r\n", "\n", $src)) exit(0);
 $tmp = $api . '.new';
 file_put_contents($tmp, $out);
 exec(escapeshellarg(PHP_BINARY) . ' -l ' . escapeshellarg($tmp) . ' 2>&1', $lint, $code);
