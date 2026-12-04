@@ -1,0 +1,5 @@
+# only webhook.php and admin.php are meant to be opened
+<FilesMatch "^(lib|config\.sample)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
