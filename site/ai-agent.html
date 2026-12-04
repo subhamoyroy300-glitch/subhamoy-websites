@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1e3a5f">
+<title>AI দোকান এজেন্ট – কল, WhatsApp, Insta/FB DM-এর উত্তর ২৪ ঘণ্টা | Subhamoy Roy</title>
+<meta name="description" content="আপনার দোকানের জন্য AI এজেন্ট: ফোন কল, WhatsApp আর Insta/FB DM-এ কাস্টমারকে সঙ্গে সঙ্গে উত্তর দেয়, লিড সেভ করে, আপনাকে WhatsApp-এ সামারি পাঠায়। কল/WhatsApp: 9474368613">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://subhamoy.co.in/ai-agent.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subhamoy.co.in/ai-agent.html">
+<meta property="og:title" content="AI দোকান এজেন্ট – একটাও কাস্টমার মিস হবে না">
+<meta property="og:description" content="কল, WhatsApp, Insta/FB DM – সব জায়গায় সঙ্গে সঙ্গে উত্তর। লিড সেভ, আপনাকে WhatsApp সামারি।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --line: #dfe3ea;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #1e3a5f;
+  --primary-dark: #152a45;
+  --primary-soft: #e8eef6;
+  --accent: #e8792b;
+  --accent-soft: #fdf0e6;
+  --ai: #4338ca;
+  --ai-soft: #eef0fd;
+  --wa: #25d366;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: 'Poppins', 'Hind Siliguri', sans-serif; line-height: 1.25; }
+a { color: var(--primary); text-decoration: none; }
+svg { flex-shrink: 0; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 22px; border: 0; border-radius: 10px;
+  background: var(--primary); color: #fff;
+  font: inherit; font-weight: 600; font-size: 16px; cursor: pointer;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn svg { width: 20px; height: 20px; fill: currentColor; }
+.btn-wa { background: var(--wa); }
+.btn-wa:hover { background: #1eb457; }
+.btn-accent { background: var(--accent); }
+.btn-accent:hover { filter: brightness(.93); background: var(--accent); }
+.btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); }
+.btn-ghost:hover { background: #fff; color: var(--primary); }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 10; background: var(--primary); color: #fff; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; font-family: 'Poppins', sans-serif; font-weight: 600; }
+.brand .logo { width: 36px; height: 36px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; font-size: 14px; font-weight: 700; }
+.top nav { display: flex; gap: 20px; }
+.top nav a { color: rgba(255,255,255,.85); font-size: 15px; }
+.top nav a:hover { color: #fff; }
+.top .btn { padding: 8px 14px; font-size: 14px; }
+@media (max-width: 760px) { .top nav { display: none; } }
+
+/* hero */
+.hero {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 1px, transparent 1px 22px),
+    linear-gradient(var(--primary), var(--primary-dark));
+  color: #fff; padding: 64px 0 72px;
+}
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.tag { display: inline-block; padding: 5px 12px; border-radius: 99px; background: rgba(255,255,255,.12); color: #ffd7b8; font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+.hero h1 { font-size: clamp(30px, 5vw, 46px); }
+.hero h1 span { color: #ffb27a; }
+.hero p.lead { margin-top: 16px; font-size: 18px; color: rgba(255,255,255,.85); max-width: 540px; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero .stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 34px; }
+.hero .stats b { display: block; font-family: 'Poppins', sans-serif; font-size: 26px; color: #fff; }
+.hero .stats small { color: rgba(255,255,255,.7); font-size: 14px; }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+/* phone chat mock */
+.phone {
+  background: #ece5dd; border-radius: 26px; padding: 0 0 14px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35); border: 8px solid #111827;
+  max-width: 360px; width: 100%; margin: 0 auto; overflow: hidden; color: #111;
+}
+.phone .bar { background: #075e54; color: #fff; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+.phone .bar .av { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.phone .bar b { display: block; font-size: 15px; }
+.phone .bar small { font-size: 12px; opacity: .8; }
+.chat { padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 330px; max-height: 330px; overflow-y: auto; }
+.msg { max-width: 82%; padding: 7px 10px; border-radius: 9px; font-size: 14.5px; line-height: 1.45; box-shadow: 0 1px 1px rgba(0,0,0,.08); white-space: pre-line; animation: pop .25s ease; }
+.msg.in { background: #fff; align-self: flex-start; border-top-left-radius: 2px; }
+.msg.out { background: #dcf8c6; align-self: flex-end; border-top-right-radius: 2px; }
+.msg .who { display: block; font-size: 11px; font-weight: 700; color: var(--ai); margin-bottom: 2px; }
+.typing { align-self: flex-end; background: #dcf8c6; border-radius: 9px; padding: 9px 12px; display: flex; gap: 4px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: #6b7280; animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes pop { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px; }
+.quick button { border: 1px solid #075e54; background: #fff; color: #075e54; border-radius: 99px; padding: 5px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+.quick button:hover { background: #075e54; color: #fff; }
+.demo-note { text-align: center; font-size: 12.5px; color: rgba(255,255,255,.65); margin-top: 10px; }
+
+/* sections */
+.section { padding: 72px 0; }
+.section.alt { background: var(--surface); }
+.head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+.head .kicker { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .04em; }
+.head h2 { font-size: clamp(24px, 3.6vw, 34px); margin-top: 6px; }
+.head p { color: var(--muted); margin-top: 10px; font-size: 17px; }
+
+/* problem cards */
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.section.alt .card { background: var(--bg); }
+.card .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; }
+.card .ic svg { width: 24px; height: 24px; }
+.card h3 { font-size: 18px; margin-bottom: 6px; }
+.card p { color: var(--muted); font-size: 15.5px; }
+.ic.bad { background: #fde8e8; color: #c0392b; }
+.ic.good { background: var(--ai-soft); color: var(--ai); }
+.ic.acc { background: var(--accent-soft); color: var(--accent); }
+
+/* flow */
+.flow { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.node { border-radius: 12px; padding: 14px 18px; text-align: center; width: 100%; }
+.node b { display: block; font-size: 17px; }
+.node small { font-size: 14px; opacity: .85; }
+.node.step { background: #7a2e14; color: #fff; max-width: 420px; }
+.node.ai { background: var(--ai); color: #fff; }
+.node.plain { background: var(--surface); border: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+.row .node { padding: 12px 10px; }
+.arrow { width: 2px; height: 30px; background: #9ca3af; position: relative; margin: 4px 0 10px; }
+.arrow::after { content: ''; position: absolute; bottom: -6px; left: -5px; border: 6px solid transparent; border-top-color: #9ca3af; border-bottom: 0; }
+.agent-row { display: grid; grid-template-columns: 1fr auto 200px; gap: 12px; align-items: center; width: 100%; max-width: 640px; }
+.agent-row .side-arrow { color: #9ca3af; font-size: 22px; }
+.num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.2); font-size: 13px; margin-right: 6px; }
+@media (max-width: 560px) {
+  .row { grid-template-columns: 1fr; }
+  .agent-row { grid-template-columns: 1fr; }
+  .agent-row .side-arrow { display: none; }
+  .agent-row .node.plain { order: -1; }
+}
+
+/* who */
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.chip { background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 9px 16px; font-weight: 600; font-size: 15px; }
+
+/* pricing */
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: stretch; }
+.plan { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px; display: flex; flex-direction: column; position: relative; }
+.plan.best { border: 2px solid var(--accent); background: var(--surface); box-shadow: 0 14px 40px rgba(30,58,95,.12); }
+.plan .badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; padding: 3px 12px; border-radius: 99px; white-space: nowrap; }
+.plan h3 { font-size: 20px; }
+.plan .for { color: var(--muted); font-size: 14.5px; }
+.plan .price { margin: 16px 0 4px; font-family: 'Poppins', sans-serif; font-size: 34px; font-weight: 700; color: var(--primary); }
+.plan .price small { font-size: 15px; color: var(--muted); font-weight: 500; }
+.plan .setup { font-size: 14px; color: var(--muted); }
+.plan ul { list-style: none; margin: 18px 0 24px; display: grid; gap: 9px; flex: 1; }
+.plan li { display: flex; gap: 9px; font-size: 15.5px; }
+.plan li::before {
+  content: ''; flex: 0 0 18px; height: 18px; margin-top: 3px; border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+.plan li.no { color: var(--muted); text-decoration: line-through; }
+.plan li.no::before { background: #d1d5db; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; counter-reset: s; }
+.steps .card { position: relative; padding-top: 30px; }
+.steps .card::before {
+  counter-increment: s; content: counter(s);
+  position: absolute; top: -16px; left: 22px; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--primary); color: #fff; display: grid; place-items: center; font-family: 'Poppins', sans-serif; font-weight: 700;
+}
+
+/* faq */
+.faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+.section.alt .faq details { background: var(--bg); }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 16.5px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::after { content: '+'; color: var(--accent); font-size: 22px; line-height: 1; }
+.faq details[open] summary::after { content: '−'; }
+.faq p { margin-top: 10px; color: var(--muted); }
+
+/* final cta */
+.final { background: linear-gradient(var(--primary), var(--primary-dark)); color: #fff; text-align: center; padding: 64px 0; }
+.final h2 { font-size: clamp(24px, 4vw, 34px); }
+.final p { margin: 10px auto 26px; color: rgba(255,255,255,.8); max-width: 560px; }
+.final .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+footer { text-align: center; padding: 22px; font-size: 14px; color: var(--muted); }
+
+.float-wa {
+  position: fixed; right: 18px; bottom: 18px; z-index: 20; width: 58px; height: 58px; border-radius: 50%;
+  background: var(--wa); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.float-wa svg { width: 30px; height: 30px; fill: #fff; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.5.2-.7.2-1.3.2-1.5-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.3-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="logo">SR</span>AI দোকান এজেন্ট</a>
+    <nav>
+      <a href="#how">কীভাবে কাজ করে</a>
+      <a href="#features">সুবিধা</a>
+      <a href="#pricing">দাম</a>
+      <a href="#faq">প্রশ্ন</a>
+    </nav>
+    <a class="btn btn-wa" id="topWa" href="#"><svg><use href="#wa"/></svg>ডেমো নিন</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">দোকান মালিকদের জন্য নতুন সার্ভিস</span>
+      <h1>অ্যাডে টাকা দিচ্ছেন, কিন্তু কাস্টমার <span>উত্তর না পেয়ে চলে যাচ্ছে?</span></h1>
+      <p class="lead">আমাদের AI এজেন্ট আপনার হয়ে ফোন কল, WhatsApp আর Insta/FB DM-এ সঙ্গে সঙ্গে উত্তর দেয়। দাম, অফার, স্টক সব বলে দেয়, কাস্টমারের নাম-নম্বর সেভ করে, আর আপনাকে WhatsApp-এ সামারি পাঠায়।</p>
+      <div class="cta">
+        <a class="btn btn-wa" id="heroWa" href="#"><svg><use href="#wa"/></svg>ফ্রি ডেমো দেখুন</a>
+        <a class="btn btn-ghost" href="#how">কীভাবে কাজ করে</a>
+      </div>
+      <div class="stats">
+        <div><b>২৪×৭</b><small>রাতেও উত্তর দেয়</small></div>
+        <div><b>৫ সেকেন্ডে</b><small>প্রথম রিপ্লাই</small></div>
+        <div><b>বাংলা · हिंदी · English</b><small>কাস্টমারের ভাষায়</small></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="phone" aria-label="ডেমো চ্যাট">
+        <div class="bar">
+          <span class="av">মা</span>
+          <div><b>মা তারা বস্ত্রালয়</b><small id="status">অনলাইন · AI এজেন্ট</small></div>
+        </div>
+        <div class="chat" id="chat"></div>
+        <div class="quick" id="quick"></div>
+      </div>
+      <p class="demo-note">এটা একটা নমুনা দোকানের ডেমো। প্রশ্নে ট্যাপ করে দেখুন।</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">সমস্যা</span>
+      <h2>বেশিরভাগ দোকান কাস্টমার হারায় শুধু দেরিতে উত্তর দেওয়ার জন্য</h2>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ic bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>দোকানে ভিড়, ফোন ধরা হয় না</h3>
+        <p>কাস্টমার সামলাতে গিয়ে কল মিস হয়। যে ফোন করেছিল, সে পাশের দোকানে চলে যায়।</p>
+      </div>
+      <div class="card">
+        <div class="ic bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
+        <h3>DM পড়ে থাকে ঘণ্টার পর ঘণ্টা</h3>
+        <p>অ্যাড দেখে "দাম কত?" জিজ্ঞেস করেছে। উত্তর গেল রাতে, ততক্ষণে আগ্রহ শেষ।</p>
+      </div>
+      <div class="card">
+        <div class="ic bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+        <h3>অ্যাডের টাকা জলে যায়</h3>
+        <p>কে জিজ্ঞেস করল, কী চাইল, কোনো হিসাব থাকে না। পরে ফলো-আপ করারও উপায় নেই।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="how">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">কীভাবে কাজ করে</span>
+      <h2>অ্যাড থেকে দোকান পর্যন্ত, সব এক জায়গায়</h2>
+      <p>কাস্টমার যেখান থেকেই যোগাযোগ করুক, একটাই AI এজেন্ট সব সামলায়।</p>
+    </div>
+
+    <div class="flow">
+      <div class="node step"><b><span class="num">১</span>অ্যাড চলবে</b><small>Facebook, Instagram, WhatsApp</small></div>
+      <div class="arrow"></div>
+      <div class="row">
+        <div class="node plain"><b>ফোন কল</b><small>কথা বলে</small></div>
+        <div class="node plain"><b>WhatsApp</b><small>মেসেজ করে</small></div>
+        <div class="node plain"><b>Insta / FB</b><small>DM পাঠায়</small></div>
+      </div>
+      <div class="arrow"></div>
+      <div class="agent-row">
+        <div class="node ai"><b><span class="num">২</span>একটাই AI এজেন্ট</b><small>সব জায়গায় উত্তর দেয়</small></div>
+        <span class="side-arrow">←</span>
+        <div class="node plain"><b>আপনার দোকানের তথ্য</b><small>রেট, অফার, স্টক</small></div>
+      </div>
+      <div class="arrow"></div>
+      <div class="row">
+        <div class="node ai"><b>কাস্টমারকে উত্তর</b><small>সঙ্গে সঙ্গে</small></div>
+        <div class="node ai"><b>লিড সেভ</b><small>নাম, নম্বর, কী চায়</small></div>
+        <div class="node ai"><b>আপনাকে খবর</b><small>WhatsApp সামারি</small></div>
+      </div>
+      <div class="arrow"></div>
+      <div class="node step"><b><span class="num">৩</span>কাস্টমার দোকানে আসে</b><small>কেনা / অর্ডার</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">সুবিধা</span>
+      <h2>আপনি দোকান চালান, বাকিটা এজেন্ট দেখবে</h2>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ic good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div>
+        <h3>সঙ্গে সঙ্গে উত্তর</h3>
+        <p>দিন হোক বা রাত, কয়েক সেকেন্ডের মধ্যে কাস্টমার উত্তর পায়। আগ্রহ থাকতে থাকতেই।</p>
+      </div>
+      <div class="card">
+        <div class="ic good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+        <h3>আপনার রেট-অফার জানে</h3>
+        <p>আপনার দামের তালিকা, অফার, দোকানের সময়, ঠিকানা দিয়ে সাজানো। ভুলভাল দাম বলবে না।</p>
+      </div>
+      <div class="card">
+        <div class="ic good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>প্রতিটা লিড সেভ</h3>
+        <p>নাম, নম্বর, কী জিনিস চায়, কোন অ্যাড থেকে এসেছে, সব একটা লিস্টে জমা থাকে।</p>
+      </div>
+      <div class="card">
+        <div class="ic acc"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg></div>
+        <h3>WhatsApp-এ রিপোর্ট</h3>
+        <p>নতুন কাস্টমার এলেই আপনার WhatsApp-এ ছোট সামারি। দিনের শেষে পুরো হিসাব।</p>
+      </div>
+      <div class="card">
+        <div class="ic acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>কাস্টমারের ভাষায় কথা</h3>
+        <p>বাংলা, হিন্দি, ইংরেজি, বা মিশিয়ে লেখা "dam koto?" সবই বোঝে, সেই ভাষাতেই উত্তর দেয়।</p>
+      </div>
+      <div class="card">
+        <div class="ic acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <h3>দরকারে আপনার কাছে পাঠায়</h3>
+        <p>দরদাম বা বিশেষ অর্ডারের মতো যেখানে আপনাকে লাগবে, সেখানে এজেন্ট আপনাকে ডেকে নেয়।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">কাদের জন্য</span>
+      <h2>যে দোকানে কাস্টমার ফোন করে, মেসেজ করে, তাদের সবার জন্য</h2>
+    </div>
+    <div class="chips">
+      <span class="chip">কাপড়ের দোকান</span>
+      <span class="chip">মোবাইল ও রিচার্জ শপ</span>
+      <span class="chip">জুয়েলারি</span>
+      <span class="chip">ইলেকট্রনিক্স</span>
+      <span class="chip">ফার্নিচার</span>
+      <span class="chip">জিম</span>
+      <span class="chip">ডাক্তার চেম্বার ও ক্লিনিক</span>
+      <span class="chip">বিউটি পার্লার ও সেলুন</span>
+      <span class="chip">কোচিং সেন্টার</span>
+      <span class="chip">রেস্টুরেন্ট ও ক্যাটারিং</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">দাম</span>
+      <h2>আপনার দোকানের মাপে প্ল্যান</h2>
+      <p>একবার সেটআপ, তারপর মাসিক। যখন খুশি বন্ধ করতে পারেন।</p>
+    </div>
+    <div class="plans" id="plans"></div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">শুরু করতে</span>
+      <h2>৩ দিনে আপনার এজেন্ট চালু</h2>
+    </div>
+    <div class="steps">
+      <div class="card"><h3>WhatsApp করুন</h3><p>দোকানের নাম আর কী বিক্রি করেন জানান। ফ্রি ডেমো দেখাব।</p></div>
+      <div class="card"><h3>দোকানের তথ্য দিন</h3><p>রেট লিস্ট, অফার, সময়, ঠিকানা। ছবি তুলে পাঠালেও হবে।</p></div>
+      <div class="card"><h3>আমরা সাজিয়ে দিই</h3><p>WhatsApp, Insta/FB আর কল লাইনের সঙ্গে জুড়ে, টেস্ট করে দিই।</p></div>
+      <div class="card"><h3>অ্যাড চালান</h3><p>এবার প্রতিটা কাস্টমার উত্তর পাবে, আর আপনি পাবেন লিডের হিসাব।</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">প্রশ্ন</span>
+      <h2>সাধারণ কিছু প্রশ্ন</h2>
+    </div>
+    <div class="faq">
+      <details><summary>AI কি ভুল দাম বলে দেবে?</summary><p>না। এজেন্ট শুধু আপনার দেওয়া রেট আর অফার থেকেই উত্তর দেয়। যা জানে না, সেটা বানিয়ে বলে না, বরং আপনাকে জানিয়ে দেয়।</p></details>
+      <details><summary>আমার নিজের WhatsApp নম্বরেই চলবে?</summary><p>হ্যাঁ, WhatsApp Business নম্বরে চালানো যায়। আলাদা নম্বর রাখতে চাইলে সেটাও করে দেওয়া যায়।</p></details>
+      <details><summary>ফোন কলে সত্যিই কথা বলে?</summary><p>প্রো প্ল্যানে AI ভয়েস এজেন্ট কল ধরে বাংলায় কথা বলে, প্রশ্নের উত্তর দেয়, আর কলের সামারি আপনাকে পাঠায়।</p></details>
+      <details><summary>আমি নিজে কি কথা বলতে পারব?</summary><p>অবশ্যই। যেকোনো সময় আপনি চ্যাটে ঢুকে নিজে উত্তর দিতে পারেন, এজেন্ট তখন চুপ থাকে।</p></details>
+      <details><summary>দাম বা অফার বদলালে কী করব?</summary><p>আমাদের WhatsApp করে দিন, অথবা ছোট একটা প্যানেল থেকে নিজেই বদলে নিন। সঙ্গে সঙ্গে এজেন্ট নতুন দাম বলবে।</p></details>
+      <details><summary>অ্যাডও কি চালিয়ে দেন?</summary><p>হ্যাঁ, চাইলে Facebook/Instagram অ্যাড সেটআপও করে দিই। অ্যাডের খরচ আলাদা, সেটা সরাসরি Meta-কে দেবেন।</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>আর একটাও কাস্টমার মিস নয়</h2>
+    <p>আপনার দোকানের জন্য ফ্রি ডেমো দেখতে আজই যোগাযোগ করুন।</p>
+    <div class="cta">
+      <a class="btn btn-wa" id="finalWa" href="#"><svg><use href="#wa"/></svg>WhatsApp করুন</a>
+      <a class="btn btn-accent" href="tel:+919474368613"><svg><use href="#phone"/></svg>কল করুন: 9474368613</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Subhamoy Roy – AI Web Designer, Purba Bardhaman · <a href="/">মূল ওয়েবসাইট</a></footer>
+
+<a class="float-wa" id="floatWa" href="#" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+/* ---- edit here: phone number and plans ---- */
+const PHONE = '919474368613';
+const PLANS = [
+  {
+    name: 'স্টার্টার', for: 'ছোট দোকানের জন্য', setup: 1999, monthly: 999,
+    items: ['WhatsApp-এ AI উত্তর', 'রেট-অফার সাজিয়ে দেওয়া', 'লিড লিস্ট', 'রোজ WhatsApp সামারি'],
+    no: ['Insta / FB DM', 'ফোন কলে AI']
+  },
+  {
+    name: 'বিজনেস', for: 'যাদের অ্যাড চলে', setup: 2999, monthly: 1999, best: true,
+    items: ['WhatsApp-এ AI উত্তর', 'Instagram ও Facebook DM', 'লিড লিস্ট + কোন অ্যাড থেকে এল', 'নতুন লিড এলেই WhatsApp খবর', 'মাসে একবার রেট আপডেট'],
+    no: ['ফোন কলে AI']
+  },
+  {
+    name: 'প্রো', for: 'কল বেশি আসে এমন দোকান', setup: 4999, monthly: 3499,
+    items: ['বিজনেস প্ল্যানের সব কিছু', 'ফোন কলে AI ভয়েস (বাংলা)', 'কলের সামারি WhatsApp-এ', 'অ্যাড সেটআপে সাহায্য', 'যখন খুশি রেট আপডেট']
+  }
+];
+/* ------------------------------------------- */
+
+const bn = (n) => new Intl.NumberFormat('bn-IN').format(n);
+const wa = (text) => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
+
+const demoMsg = 'Hi Subhamoy, AI dokan agent er demo dekhte chai';
+['topWa', 'heroWa', 'finalWa', 'floatWa'].forEach((id) => { document.getElementById(id).href = wa(demoMsg); });
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+document.getElementById('plans').innerHTML = PLANS.map((p) => `
+  <div class="plan${p.best ? ' best' : ''}">
+    ${p.best ? '<span class="badge">সবচেয়ে জনপ্রিয়</span>' : ''}
+    <h3>${p.name}</h3>
+    <div class="for">${p.for}</div>
+    <div class="price">₹${bn(p.monthly)}<small> / মাস</small></div>
+    <div class="setup">একবারের সেটআপ ₹${bn(p.setup)}</div>
+    <ul>
+      ${p.items.map((i) => `<li>${i}</li>`).join('')}
+      ${(p.no || []).map((i) => `<li class="no">${i}</li>`).join('')}
+    </ul>
+    <a class="btn ${p.best ? 'btn-accent' : ''}" href="${wa('Hi Subhamoy, AI agent er ' + p.name + ' plan niye jante chai')}">এই প্ল্যান নিন</a>
+  </div>`).join('');
+
+/* ---- demo chat (sample shop, scripted answers) ---- */
+const DEMO = [
+  { q: 'Ad e je saree ta dekhlam, dam koto?', a: 'নমস্কার! 🙏 অ্যাডের ওই তাঁতের শাড়িটা ₹৮৫০। এই সপ্তাহে ২টো নিলে ₹১৫০০।\nলাল, সবুজ আর হলুদ রঙে আছে। কোনটা দেখতে চান?' },
+  { q: 'Dokan kothay? Kokhon khola?', a: 'আমাদের দোকান বনপাস বাজারে, স্টেশন রোডের পাশে। 📍\nসকাল ৯টা থেকে রাত ৯টা, রোজ খোলা। রবিবার দুপুর ১-৩টে বন্ধ।' },
+  { q: 'Lal ta rakhe din, kal jabo', a: 'অবশ্যই! আপনার নামটা আর নম্বরটা দিলে লাল শাড়িটা কালকের জন্য তুলে রাখছি। 😊' },
+  { q: 'Rina Das, 98XXXXXX21', a: 'ধন্যবাদ রিনা দি! ✅ লাল তাঁতের শাড়ি (₹৮৫০) কালকের জন্য রাখা হল।\nদোকানে এসে আপনার নাম বললেই হবে।', owner: true }
+];
+const chat = document.getElementById('chat');
+const quick = document.getElementById('quick');
+const statusEl = document.getElementById('status');
+let step = 0;
+
+function add(text, cls, who) {
+  const m = document.createElement('div');
+  m.className = 'msg ' + cls;
+  if (who) { const w = document.createElement('span'); w.className = 'who'; w.textContent = who; m.appendChild(w); }
+  m.appendChild(document.createTextNode(text));
+  chat.appendChild(m);
+  chat.scrollTop = chat.scrollHeight;
+}
+function showQuick() {
+  quick.innerHTML = '';
+  if (step >= DEMO.length) {
+    const b = document.createElement('button');
+    b.textContent = '↺ আবার দেখুন';
+    b.onclick = reset;
+    quick.appendChild(b);
+    return;
+  }
+  const b = document.createElement('button');
+  b.textContent = DEMO[step].q;
+  b.onclick = ask;
+  quick.appendChild(b);
+}
+function ask() {
+  const d = DEMO[step++];
+  quick.innerHTML = '';
+  add(d.q, 'in');
+  const t = document.createElement('div');
+  t.className = 'typing';
+  t.innerHTML = '<i></i><i></i><i></i>';
+  statusEl.textContent = 'লিখছে…';
+  setTimeout(() => { chat.appendChild(t); chat.scrollTop = chat.scrollHeight; }, 300);
+  setTimeout(() => {
+    t.remove();
+    statusEl.textContent = 'অনলাইন · AI এজেন্ট';
+    add(d.a, 'out', 'AI এজেন্ট');
+    if (d.owner) {
+      setTimeout(() => add('📩 মালিকের WhatsApp-এ গেল:\nনতুন লিড – রিনা দাস, 98XXXXXX21\nলাল তাঁতের শাড়ি, কাল আসবেন। সোর্স: Facebook অ্যাড', 'in', 'আপনার কাছে খবর'), 700);
+    }
+    showQuick();
+  }, 1300);
+}
+function reset() { step = 0; chat.innerHTML = ''; start(); }
+function start() {
+  add('নমস্কার! মা তারা বস্ত্রালয়ে স্বাগতম। 🙏 কী জানতে চান বলুন।', 'out', 'AI এজেন্ট');
+  showQuick();
+}
+start();
+</script>
+</body>
+</html>

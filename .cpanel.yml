@@ -4,6 +4,10 @@ deployment:
     - export DEPLOYPATH=$HOME/public_html/
     - /bin/cp site/index.html $DEPLOYPATH
     - /bin/cp site/admin.html $DEPLOYPATH
+    - /bin/cp site/ai-agent.html $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATH/agent $HOME/agent-data && /bin/chmod 700 $HOME/agent-data
+    - /bin/cp agent/webhook.php agent/admin.php agent/lib.php agent/.htaccess $DEPLOYPATH/agent/
+    - /bin/test -f $HOME/agent-data/config.php || (/bin/cp agent/config.sample.php $HOME/agent-data/config.php && /bin/chmod 600 $HOME/agent-data/config.php)
     - /bin/cp seo/robots.txt $DEPLOYPATH
     - /bin/cp seo/sitemap.xml $DEPLOYPATH
     - /bin/cp seo/google44726d90beb78cc5.html $DEPLOYPATH
