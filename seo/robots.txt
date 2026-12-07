@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin
 Disallow: /admin.html
 Disallow: /admin.php
+Disallow: /ai/
 
 Sitemap: https://subhamoy.co.in/sitemap.xml

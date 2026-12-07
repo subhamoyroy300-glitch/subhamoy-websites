@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1e3a5f">
+<title>দোকানের AI এজেন্ট — কীভাবে কাজ করে | Subhamoy Roy</title>
+<meta name="description" content="বিজ্ঞাপন থেকে গ্রাহক মেসেজ করে, একটাই AI এজেন্ট WhatsApp, Facebook, Instagram-এ সঙ্গে সঙ্গে উত্তর দেয়, লিড সেভ করে, মালিককে খবর পাঠায় — আর গ্রাহক দোকানে আসে।">
+<link rel="canonical" href="https://subhamoy.co.in/ai-flow.html">
+<meta property="og:title" content="দোকানের AI এজেন্ট — কীভাবে কাজ করে">
+<meta property="og:description" content="বিজ্ঞাপন → মেসেজ → AI উত্তর → লিড → দোকানে গ্রাহক।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6f9; --ink: #18202b; --muted: #5b6573; --card: #fff; --line: #9aa6b5;
+  --warm: #b4471f; --warm-bg: #fdf0e6; --ai: #3b3a9e; --ai-bg: #ecebfb; --soft: #e3e8ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15181d; --ink: #e9edf2; --muted: #9aa4b1; --card: #1f242b; --line: #5c6672;
+    --warm: #f08a5d; --warm-bg: #3a2218; --ai: #a9a7ff; --ai-bg: #26254d; --soft: #2c323a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hind Siliguri", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+header { max-width: 900px; margin: 0 auto; padding: 28px 18px 8px; text-align: center; }
+header h1 { margin: 0 0 6px; font-size: clamp(24px, 5vw, 34px); }
+header p { margin: 0; color: var(--muted); }
+.flow { max-width: 900px; margin: 0 auto; padding: 18px; }
+.row { display: grid; gap: 12px; justify-content: center; }
+.row.one { grid-template-columns: minmax(0, 420px); }
+.row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.row.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.row.side { grid-template-columns: minmax(0, 420px) 190px; align-items: center; }
+.box { background: var(--card); border: 1.5px solid var(--soft); border-radius: 14px; padding: 12px 14px; text-align: center; position: relative; }
+.box b { display: block; font-size: 17px; }
+.box span { display: block; color: var(--muted); font-size: 14px; }
+.box .ico { font-size: 24px; display: block; margin-bottom: 2px; }
+.box.warm { background: var(--warm-bg); border-color: var(--warm); }
+.box.warm b { color: var(--warm); }
+.box.ai { background: var(--ai-bg); border-color: var(--ai); }
+.box.ai b { color: var(--ai); }
+.box.big { padding: 16px; }
+.box.big b { font-size: 20px; }
+.box.data { border-style: dashed; }
+.box .soon { position: absolute; top: -9px; right: 8px; background: var(--muted); color: var(--card); font-size: 11px; padding: 0 7px; border-radius: 8px; }
+.arrow { position: relative; height: 34px; color: var(--line); }
+.arrow::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 9px; width: 2px; background: var(--line); transform: translateX(-50%); }
+.arrow::after { content: "▼"; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-size: 12px; line-height: 1; }
+.side-arrow { display: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 5px; }
+.chat { max-width: 900px; margin: 10px auto 0; padding: 0 18px 30px; }
+.chat h2 { text-align: center; font-size: 22px; margin: 18px 0 12px; }
+.phone { max-width: 380px; margin: 0 auto; background: var(--card); border-radius: 18px; padding: 14px; border: 1.5px solid var(--soft); display: flex; flex-direction: column; gap: 8px; }
+.m { max-width: 85%; padding: 8px 11px; border-radius: 12px; font-size: 15px; }
+.m.c { align-self: flex-end; background: #1e3a5f; color: #fff; border-bottom-right-radius: 4px; }
+.m.a { align-self: flex-start; background: var(--ai-bg); border-bottom-left-radius: 4px; }
+.m.o { align-self: center; background: var(--warm-bg); color: var(--warm); font-size: 13px; text-align: center; max-width: 95%; }
+.cta { text-align: center; padding: 10px 18px 40px; }
+.cta a { display: inline-block; background: #e0702a; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 30px; font-weight: 600; margin: 4px; }
+.cta a.alt { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+@media (max-width: 640px) {
+  .row.three, .row.four { grid-template-columns: 1fr 1fr; }
+  .row.side { grid-template-columns: 1fr; }
+  .row.three .box:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>দোকানের AI এজেন্ট কীভাবে কাজ করে</h1>
+  <p>বিজ্ঞাপন দেখে গ্রাহক মেসেজ করেন — একটাই AI সব জায়গায় সঙ্গে সঙ্গে উত্তর দেয়</p>
+</header>
+
+<section class="flow" aria-label="কাজের ধাপ">
+  <div class="row one"><div class="box warm big"><span class="ico">📣</span><b>১. বিজ্ঞাপন চলবে</b><span>Facebook, Instagram, WhatsApp</span></div></div>
+  <div class="arrow" aria-hidden="true"></div>
+  <div class="row four">
+    <div class="box"><span class="soon">শীঘ্রই</span><span class="ico">📞</span><b>ফোন কল</b><span>কথা বলেন</span></div>
+    <div class="box"><span class="ico">💬</span><b>WhatsApp</b><span>মেসেজ করেন</span></div>
+    <div class="box"><span class="ico">📸</span><b>Insta / FB</b><span>DM পাঠান</span></div>
+    <div class="box"><span class="ico">🌐</span><b>ওয়েবসাইট</b><span>চ্যাট বক্স</span></div>
+  </div>
+  <div class="arrow" aria-hidden="true"></div>
+  <div class="row side">
+    <div class="box ai big"><span class="ico">🤖</span><b>২. একটাই AI এজেন্ট</b><span>সব জায়গায় সঙ্গে সঙ্গে উত্তর দেয় — বাংলা, Banglish, হিন্দি, ইংরেজি</span></div>
+    <div class="box data"><span class="ico">📋</span><b>দোকানের তথ্য</b><span>দাম, অফার, সময়, ঠিকানা → AI শুধু এখান থেকেই বলে</span></div>
+  </div>
+  <div class="arrow" aria-hidden="true"></div>
+  <div class="row three">
+    <div class="box ai"><span class="ico">⚡</span><b>গ্রাহককে উত্তর</b><span>সঙ্গে সঙ্গে, রাত ২টোতেও</span></div>
+    <div class="box ai"><span class="ico">🧲</span><b>লিড সেভ</b><span>নাম, নম্বর, কী চান</span></div>
+    <div class="box ai"><span class="ico">📲</span><b>আপনাকে খবর</b><span>WhatsApp / Telegram-এ, রোজ রাতে সারাংশ</span></div>
+  </div>
+  <div class="arrow" aria-hidden="true"></div>
+  <div class="row one"><div class="box warm big"><span class="ico">🛍️</span><b>৩. গ্রাহক দোকানে আসেন</b><span>কেনেন / অর্ডার দেন</span></div></div>
+
+  <div class="legend">
+    <span><i style="background:var(--warm-bg);border:1.5px solid var(--warm)"></i>আপনার ব্যবসা</span>
+    <span><i style="background:var(--ai-bg);border:1.5px solid var(--ai)"></i>AI যা করে</span>
+    <span><i style="border:1.5px dashed var(--line)"></i>আপনি যা দেন</span>
+  </div>
+</section>
+
+<section class="chat">
+  <h2>একটা আসল উদাহরণ</h2>
+  <div class="phone">
+    <div class="m c">dada mishti doi er dam koto? 🙂</div>
+    <div class="m a">Namaskar! Mishti doi 1 kg ₹180, ½ kg ₹95. Ei shoptahe 2 kg nile ₹20 chhar 🎉 Kototuku lagbe?</div>
+    <div class="m c">2 kg. kal sokale nite parbo?</div>
+    <div class="m a">Haan, kal sokal 8tay dokan khule jay. Apnar naam ta bolben? Ready kore rakhbo 🙏</div>
+    <div class="m c">Rahul</div>
+    <div class="m a">Dhonnobad Rahul da! 2 kg mishti doi kal sokale ready thakbe — ₹340.</div>
+    <div class="m o">📲 মালিকের ফোনে: “🆕 নতুন লিড — Rahul · 2 kg মিষ্টি দই, কাল সকাল”</div>
+  </div>
+</section>
+
+<div class="cta">
+  <a href="https://wa.me/919474368613?text=AI%20agent%20niye%20jante%20chai">💬 WhatsApp-এ কথা বলুন</a>
+  <a class="alt" href="ai-agent.html">দাম ও লাইভ ডেমো →</a>
+</div>
+</body>
+</html>
