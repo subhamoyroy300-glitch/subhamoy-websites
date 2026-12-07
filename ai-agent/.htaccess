@@ -1,0 +1,8 @@
+# Dokaner AI agent
+Options -Indexes
+<FilesMatch "^(lib\.php|.*\.sqlite.*|.*\.log)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options nosniff
+</IfModule>
