@@ -332,7 +332,7 @@ html[data-mode="dark"] .mode-btn .moon { display: block; }
 .empty, .loading { grid-column: 1 / -1; padding: 32px 0; color: var(--muted); }
 
 /* services */
-.services { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1.5px solid var(--line-strong); }
+.services { display: grid; grid-template-columns: repeat(2, 1fr); }
 .service { display: grid; grid-template-columns: 44px 1fr; gap: 4px 16px; padding: 26px 24px 28px 0; border-bottom: 1px solid var(--line); }
 .service:nth-child(odd) { border-right: 1px solid var(--line); }
 .service:nth-child(even) { padding-left: 28px; }
@@ -470,12 +470,64 @@ footer a { color: var(--text); }
 .viewer-btn svg { width: 22px; height: 22px; }
 .viewer iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 
+/* ---------- motion: background, scroll progress, scroll-linked bits ---------- */
+:root { --bgline: rgba(23, 25, 28, .075); --bgline-accent: rgba(180, 83, 42, .22); }
+html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rgba(224, 135, 92, .22); }
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+#loginView, #galleryView { position: relative; z-index: 1; }
+.form-side { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(2px); }
+.progress { position: fixed; top: 0; left: 0; right: 0; z-index: 70; height: 2px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); pointer-events: none; }
+
+/* login: name comes in letter by letter */
+.intro h1 .ch { display: inline-block; animation: chIn .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 45ms + 150ms); }
+.intro h1 .sp { display: inline-block; width: .25em; }
+@keyframes chIn { from { opacity: 0; transform: translateY(.45em) rotate(4deg); filter: blur(6px); } }
+
+/* hero: heading rises on load, then drifts away as you scroll past */
+.hero h2 > span { display: inline-block; animation: heroIn 1.1s cubic-bezier(.2, .7, .2, 1) both .1s; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(40px); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -20% 0); } }
+.hero .wrap { transform: translateY(calc(var(--x, 0) * 90px)); opacity: calc(1 - var(--x, 0) * .85); }
+
+/* moving band of services */
+.band { overflow: hidden; padding: clamp(22px, 3vw, 34px) 0; border-bottom: 1px solid var(--line); }
+.band-track { display: flex; align-items: center; gap: clamp(22px, 3vw, 44px); width: max-content; white-space: nowrap; font-family: var(--serif); font-size: clamp(40px, 7vw, 96px); font-weight: 500; line-height: 1.15; letter-spacing: -.02em; transform: translate3d(var(--bx, 0px), 0, 0); will-change: transform; }
+.band-track span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1px var(--text); }
+.band-track i { flex: none; width: .22em; height: .22em; border-radius: 50%; background: var(--accent); }
+
+/* section headings: rule draws across, title slides up */
+.sec-head { position: relative; padding-bottom: 18px; }
+.sec-head::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line-strong); transform: scaleX(var(--p, 1)); transform-origin: 0 50%; }
+.sec-head h3 { transform: translateY(calc((1 - var(--p, 1)) * 46px)); opacity: calc(.1 + var(--p, 1) * .9); }
+.sec-head .sec-no { opacity: var(--p, 1); }
+
+/* project pictures open upwards while scrolling */
+.card .thumb { clip-path: inset(calc((1 - var(--p, 1)) * 100%) 0 0 0); }
+.card .thumb img { transform: scale(calc(1 + (1 - var(--p, 1)) * .18)); transition: none; }
+.card:hover .thumb img { transform: scale(1.02); transition: transform .5s ease; }
+
+/* process: one line fills, steps light up one after another */
+.steps { position: relative; padding-top: 2px; }
+.steps::before, .steps::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1.5px; background: var(--line); }
+.steps::after { background: var(--accent); transform: scaleX(var(--p, 1)); transform-origin: 0 50%; }
+.steps li { border-top: 0; transition: opacity .3s; }
+.steps li:nth-child(1) { opacity: clamp(.25, calc(var(--p, 1) * 4), 1); }
+.steps li:nth-child(2) { opacity: clamp(.25, calc(var(--p, 1) * 4 - 1), 1); }
+.steps li:nth-child(3) { opacity: clamp(.25, calc(var(--p, 1) * 4 - 2), 1); }
+.steps li:nth-child(4) { opacity: clamp(.25, calc(var(--p, 1) * 4 - 3), 1); }
+@media (max-width: 1020px) { .steps::before, .steps::after { display: none; } .steps li { border-top: 1.5px solid var(--line-strong); opacity: 1 !important; } }
+
+/* closing block widens out to full width */
+.cta { position: relative; clip-path: inset(0 calc((1 - var(--p, 1)) * 7%) round calc((1 - var(--p, 1)) * 28px)); }
+
 /* scroll reveal */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
 .reveal.from-top { transform: translateY(-14px); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .intro h1 .ch, .hero h2 > span { animation: none; }
+  [data-scrub], .hero { --p: 1 !important; --x: 0 !important; }
+  .band-track { transform: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 
@@ -532,6 +584,8 @@ footer a { color: var(--text); }
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h8v2H8z"/></symbol>
 </svg>
 
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
 <div id="google_translate_element" style="display:none"></div>
 
 <!-- login -->
@@ -627,9 +681,11 @@ footer a { color: var(--text); }
     </div>
   </div>
 
+  <div class="band" aria-hidden="true"><div class="band-track" id="bandTrack"><span data-t="s1t">ব্যবসার ওয়েবসাইট</span><i></i><span data-t="s2t">বিলিং ও খাতা</span><i></i><span data-t="s3t">অ্যাডমিন প্যানেল</span><i></i><span data-t="s4t">ডোমেন ও হোস্টিং</span><i></i><span data-t="s1t">ব্যবসার ওয়েবসাইট</span><i></i><span data-t="s2t">বিলিং ও খাতা</span><i></i><span data-t="s3t">অ্যাডমিন প্যানেল</span><i></i><span data-t="s4t">ডোমেন ও হোস্টিং</span><i></i><span data-t="s1t">ব্যবসার ওয়েবসাইট</span><i></i><span data-t="s2t">বিলিং ও খাতা</span><i></i><span data-t="s3t">অ্যাডমিন প্যানেল</span><i></i><span data-t="s4t">ডোমেন ও হোস্টিং</span><i></i></div></div>
+
   <section class="section" id="work">
     <div class="wrap">
-      <header class="sec-head">
+      <header class="sec-head" data-scrub>
         <span class="sec-no">01</span>
         <h3 data-t="myWork">আমার কাজ</h3>
         <span data-t="myWorkSub">ছবিতে ট্যাপ করে পুরো সাইট দেখুন</span>
@@ -640,7 +696,7 @@ footer a { color: var(--text); }
 
   <section class="section" id="services">
     <div class="wrap">
-      <header class="sec-head">
+      <header class="sec-head" data-scrub>
         <span class="sec-no">02</span>
         <h3 data-t="whatIDo">আমি যা বানাই</h3>
       </header>
@@ -671,11 +727,11 @@ footer a { color: var(--text); }
 
   <section class="section" id="process">
     <div class="wrap">
-      <header class="sec-head">
+      <header class="sec-head" data-scrub>
         <span class="sec-no">03</span>
         <h3 data-t="stepsTitle">কীভাবে কাজ হয়</h3>
       </header>
-      <ol class="steps">
+      <ol class="steps" data-scrub="0.75">
         <li><b>01</b><h4 data-t="st1t">কথা বলুন</h4><p data-t="st1d">কল, WhatsApp বা বুকিং ফর্মে আপনার ব্যবসার কথা বলুন।</p></li>
         <li><b>02</b><h4 data-t="st2t">ডিজাইন দেখুন</h4><p data-t="st2d">আগে ডিজাইন দেখাব, আপনার পছন্দমতো বদলাব।</p></li>
         <li><b>03</b><h4 data-t="st3t">সাইট চালু</h4><p data-t="st3d">ডোমেন, হোস্টিং আর Google-এ তোলা — সব আমি করে দেব।</p></li>
@@ -686,7 +742,7 @@ footer a { color: var(--text); }
 
   <section class="section" id="packages">
     <div class="wrap">
-      <header class="sec-head">
+      <header class="sec-head" data-scrub>
         <span class="sec-no">04</span>
         <h3 data-t="pkTitle">প্যাকেজ ও দাম</h3>
         <span data-t="pkSub">আপনার কাজের মাপে বেছে নিন</span>
@@ -716,7 +772,7 @@ footer a { color: var(--text); }
 
   <section class="section" id="reviews">
     <div class="wrap">
-      <header class="sec-head">
+      <header class="sec-head" data-scrub>
         <span class="sec-no">05</span>
         <h3 data-t="rvTitle">ক্লায়েন্টরা যা বলেছেন</h3>
         <span class="rv-avg notranslate" id="rvAvg"></span>
@@ -737,7 +793,7 @@ footer a { color: var(--text); }
 
   <section class="section" id="blog">
     <div class="wrap">
-      <header class="sec-head">
+      <header class="sec-head" data-scrub>
         <span class="sec-no">06</span>
         <h3 data-t="blTitle">ব্লগ ও কাজের গল্প</h3>
       </header>
@@ -747,7 +803,7 @@ footer a { color: var(--text); }
 
   <section class="section" id="booking">
     <div class="wrap">
-      <header class="sec-head">
+      <header class="sec-head" data-scrub>
         <span class="sec-no">07</span>
         <h3 data-t="bkTitle">কাজ বুক করুন</h3>
         <span data-t="bkSub">ফর্মটা ভরুন, আমি নিজে ফোন বা WhatsApp করব</span>
@@ -783,7 +839,7 @@ footer a { color: var(--text); }
     </div>
   </section>
 
-  <div class="cta">
+  <div class="cta" data-scrub="0.9">
     <div class="wrap cta-inner">
       <div>
         <h3 data-t="ctaT">আপনার ব্যবসার জন্য ওয়েবসাইট চান?</h3>
@@ -1304,7 +1360,7 @@ window.addEventListener('resize', () => document.querySelectorAll('.card .live')
 
 function projectCard(p) {
   return `
-    <article class="card" data-id="${esc(p.id)}" data-url="${esc(p.url)}" tabindex="0" role="link" aria-label="${esc(p.title)}">
+    <article class="card" data-scrub="0.8" data-id="${esc(p.id)}" data-url="${esc(p.url)}" tabindex="0" role="link" aria-label="${esc(p.title)}">
       <div class="thumb">
         ${p.category ? `<span class="chip">${esc(p.category)}</span>` : ''}
         <img src="${esc(p.image || 'images/portfolio.svg')}" alt="${esc(p.title)}" loading="lazy">
@@ -1425,7 +1481,7 @@ function reveal(elements) {
   });
 }
 
-reveal(document.querySelectorAll('.hero-text > *, .fact, .sec-head, .service, .steps li, .cta-inner, .intro > *, .login-card'));
+reveal(document.querySelectorAll('.hero-text > *, .fact, .service, .steps li, .cta-inner, .intro > *, .login-card'));
 
 
 /* day / night mode */
@@ -1673,6 +1729,107 @@ window.appReady = true;
   const s = await api('session');
   if (s.loggedIn) loadGallery();
   else showView('login');
+})();
+</script>
+<script>
+/* ---------- motion ---------- */
+(function () {
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  /* login name, letter by letter */
+  const h1 = document.querySelector('.intro h1');
+  if (h1 && !still) {
+    h1.setAttribute('aria-label', h1.textContent);
+    h1.innerHTML = [...h1.textContent].map((c, i) => c === ' '
+      ? '<span class="sp"></span>'
+      : `<span class="ch" aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
+  }
+
+  /* background: slow contour lines that drift with time, scroll and the pointer */
+  const cv = document.getElementById('bg');
+  const cx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, line = '', lineA = '';
+  let mx = -9999, my = -9999, tx = -9999, ty = -9999;
+  const GAP = 44;
+
+  function colours() {
+    const cs = getComputedStyle(root);
+    line = cs.getPropertyValue('--bgline').trim();
+    lineA = cs.getPropertyValue('--bgline-accent').trim();
+  }
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function draw(t) {
+    cx.clearRect(0, 0, W, H);
+    const shift = scrollY * 0.22;
+    const first = Math.floor(shift / GAP) - 2;
+    const off = shift % GAP;
+    const rows = Math.ceil(H / GAP) + 4;
+    const step = W < 700 ? 22 : 16;
+    mx += (tx - mx) * 0.08; my += (ty - my) * 0.08;
+    for (let r = 0; r < rows; r++) {
+      const n = first + r;                      // fixed id for this line, so colours don't jump
+      const y0 = (r - 2) * GAP - off;
+      cx.beginPath();
+      for (let x = -step; x <= W + step; x += step) {
+        let y = y0
+          + Math.sin(x * 0.0042 + t * 0.00018 + n * 0.55) * 26
+          + Math.sin(x * 0.0115 - t * 0.00013 + n * 1.3) * 9;
+        const dx = x - mx, dy = y - my;
+        y -= 34 * Math.exp(-(dx * dx + dy * dy) / 26000);
+        x === -step ? cx.moveTo(x, y) : cx.lineTo(x, y);
+      }
+      const accent = ((n % 7) + 7) % 7 === 0;
+      cx.strokeStyle = accent ? lineA : line;
+      cx.lineWidth = accent ? 1.2 : 1;
+      cx.stroke();
+    }
+  }
+  let running = false;
+  function loop(t) {
+    draw(t);
+    if (running) requestAnimationFrame(loop);
+  }
+  function start() { if (!running && !still) { running = true; requestAnimationFrame(loop); } }
+  colours(); size(); draw(0); start();
+  addEventListener('resize', () => { size(); draw(performance.now()); });
+  addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; if (mx < -999) { mx = tx; my = ty; } }, { passive: true });
+  document.addEventListener('pointerleave', () => { tx = ty = -9999; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else start(); });
+  new MutationObserver(() => { colours(); draw(performance.now()); }).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
+
+  /* scroll-linked values: --sp (page), --x (hero exit), --p per [data-scrub] element, band offset */
+  const bar = document.querySelector('.progress');
+  const hero = document.getElementById('home');
+  const band = document.getElementById('bandTrack');
+  let queued = false;
+  function onScroll() {
+    queued = false;
+    const vh = innerHeight;
+    const max = root.scrollHeight - vh;
+    const items = [...document.querySelectorAll('[data-scrub]')].map((el) => [el, el.getBoundingClientRect().top, +el.dataset.scrub || 0.55]);
+    const heroBox = hero && hero.offsetParent ? hero.getBoundingClientRect() : null;
+    const setW = band && band.offsetParent ? band.scrollWidth / 3 : 0;
+    if (still) return;
+    bar.style.setProperty('--sp', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    items.forEach(([el, top, f]) => {
+      const p = Math.min(1, Math.max(0, (vh - top) / (vh * f)));
+      el.style.setProperty('--p', p.toFixed(3));
+    });
+    if (heroBox) hero.style.setProperty('--x', Math.min(1, Math.max(0, -heroBox.top / heroBox.height)).toFixed(3));
+    if (setW) band.style.setProperty('--bx', -((scrollY * 0.45) % setW) + 'px');
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  // cards, reviews etc. arrive later from the server: keep the values fresh when the page changes
+  new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+  queue();
 })();
 </script>
 </body>
