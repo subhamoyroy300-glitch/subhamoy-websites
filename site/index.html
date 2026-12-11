@@ -519,6 +519,15 @@ html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rg
 /* closing block widens out to full width */
 .cta { position: relative; clip-path: inset(0 calc((1 - var(--p, 1)) * 7%) round calc((1 - var(--p, 1)) * 28px)); }
 
+/* welcome card shown right after login */
+.wcard { position: fixed; z-index: 200; display: grid; place-items: center; overflow: hidden; background: var(--ink); color: var(--ink-fg); border-radius: 4px; backface-visibility: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .22); }
+.wc-in { width: 100%; padding: 32px 28px; }
+.wcard .mark { border-color: currentColor; margin-bottom: 26px; }
+.wc-hi { font-size: 16px; opacity: .65; }
+.wc-name { margin-top: 2px; font-family: var(--serif); font-size: clamp(30px, 4vw, 42px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.wc-bar { height: 2px; margin-top: 26px; background: color-mix(in srgb, currentColor 18%, transparent); }
+.wc-bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
 /* scroll reveal */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
 .reveal.from-top { transform: translateY(-14px); }
@@ -1448,8 +1457,51 @@ $('#enterForm').addEventListener('submit', async (e) => {
     $('#enterErr').textContent = res.error || t('error');
     return;
   }
-  loadGallery();
+  await welcomeCard($('#eName').value.trim());
 });
+
+/* after login: the form card flips over into a welcome card, which then opens out into the site */
+async function welcomeCard(name) {
+  const card = $('.login-card');
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !card.animate) { await loadGallery(); return; }
+
+  const r = card.getBoundingClientRect();
+  const w = document.createElement('div');
+  w.className = 'wcard';
+  w.setAttribute('aria-live', 'polite');
+  w.innerHTML = `<div class="wc-in">
+      <div class="mark notranslate">SR</div>
+      <div class="wc-hi">${esc(t('hello'))}</div>
+      <div class="wc-name notranslate">${esc(name)}</div>
+      <div class="wc-bar"><i></i></div>
+    </div>`;
+  Object.assign(w.style, { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' });
+  document.body.appendChild(w);
+
+  const ease = 'cubic-bezier(.65, 0, .35, 1)';
+  // 1. flip: form turns away, welcome card turns in
+  card.animate([{ transform: 'perspective(1200px) rotateY(0)', opacity: 1 }, { transform: 'perspective(1200px) rotateY(90deg)', opacity: .4 }],
+    { duration: 380, easing: 'cubic-bezier(.5, 0, .75, 0)', fill: 'forwards' });
+  await w.animate([{ transform: 'perspective(1200px) rotateY(-90deg)' }, { transform: 'perspective(1200px) rotateY(0)' }],
+    { duration: 520, delay: 360, easing: 'cubic-bezier(.25, 1, .5, 1)', fill: 'both' }).finished;
+  // 2. the line under the name fills up
+  await w.querySelector('.wc-bar i').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+    { duration: 650, easing: ease, fill: 'forwards' }).finished;
+  // 3. card grows to cover the screen
+  w.querySelector('.wc-in').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
+  await w.animate([
+    { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: '4px' },
+    { top: '0px', left: '0px', width: innerWidth + 'px', height: innerHeight + 'px', borderRadius: '0px' }
+  ], { duration: 620, easing: ease, fill: 'forwards' }).finished;
+  // 4. load the site underneath, then lift the cover away
+  await loadGallery();
+  scrollTo(0, 0);
+  card.getAnimations().forEach((a) => a.cancel());
+  await w.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }],
+    { duration: 700, easing: ease, fill: 'forwards' }).finished;
+  w.remove();
+}
 
 $('#logoutBtn').addEventListener('click', async () => {
   await api('logout');
