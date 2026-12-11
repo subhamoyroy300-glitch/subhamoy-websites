@@ -278,13 +278,26 @@ html[data-mode="dark"] .mode-btn .moon { display: block; }
 .nav-open .nav-toggle span::after { transform: translateY(-5px) rotate(-45deg); }
 
 /* ---------- hero ---------- */
-.hero { padding: clamp(48px, 9vw, 112px) 0 clamp(40px, 6vw, 72px); border-bottom: 1px solid var(--line); }
-.hero .wrap { display: grid; grid-template-columns: 1fr 300px; gap: clamp(32px, 6vw, 88px); align-items: end; }
+/* hero is a pinned stage: the 3D particles change shape while you scroll through it */
+.stage { position: relative; height: 420vh; }
+.stage-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage-wrap { position: relative; height: 100%; display: flex; align-items: center; pointer-events: none; }
+.stage-wrap a, .stage-wrap button { pointer-events: auto; }
+.hero-text { position: relative; max-width: 620px; padding-top: 40px; }
+.cap { position: absolute; left: var(--pad); top: 50%; max-width: 380px; opacity: 0; transform: translateY(-50%); pointer-events: none; }
+.cap-no { display: block; margin-bottom: 14px; font-family: var(--serif); font-size: 14px; color: var(--accent); }
+.cap h3 { font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -.02em; }
+.cap p { margin-top: 10px; color: var(--muted); font-size: 17px; }
+.scroll-hint { position: absolute; left: 50%; bottom: 22px; display: flex; flex-direction: column; align-items: center; gap: 8px; transform: translateX(-50%); color: var(--muted); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.scroll-hint i { width: 1px; height: 38px; background: linear-gradient(var(--line), var(--text)); animation: hint 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.facts-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(20px, 4vw, 48px); padding-top: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--line); border-top: 0; }
+.facts-row .fact { border-bottom: 0; border-top: 1.5px solid var(--line-strong); }
 .hi { margin-bottom: 18px; color: var(--muted); font-size: 17px; }
 .hi #vName { color: var(--text); font-weight: 600; }
-.hero h2 { font-size: clamp(38px, 6.2vw, 76px); line-height: 1.04; letter-spacing: -.03em; max-width: 14ch; }
-.hero p { margin: 22px 0 30px; max-width: 540px; font-size: 18px; color: var(--muted); }
-.facts { border-top: 1.5px solid var(--line-strong); }
+.hero-text h2 { font-size: clamp(38px, 6.2vw, 76px); line-height: 1.04; letter-spacing: -.03em; max-width: 14ch; }
+.hero-text p { margin: 22px 0 30px; max-width: 540px; font-size: 18px; color: var(--muted); }
 .fact { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .fact b { font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1.1; }
 .fact span { color: var(--muted); font-size: 14px; text-align: right; }
@@ -484,9 +497,8 @@ html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rg
 @keyframes chIn { from { opacity: 0; transform: translateY(.45em) rotate(4deg); filter: blur(6px); } }
 
 /* hero: heading rises on load, then drifts away as you scroll past */
-.hero h2 > span { display: inline-block; animation: heroIn 1.1s cubic-bezier(.2, .7, .2, 1) both .1s; }
+.hero-text h2 > span { display: inline-block; animation: heroIn 1.1s cubic-bezier(.2, .7, .2, 1) both .1s; }
 @keyframes heroIn { from { opacity: 0; transform: translateY(40px); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -20% 0); } }
-.hero .wrap { transform: translateY(calc(var(--x, 0) * 90px)); opacity: calc(1 - var(--x, 0) * .85); }
 
 /* moving band of services */
 .band { overflow: hidden; padding: clamp(22px, 3vw, 34px) 0; border-bottom: 1px solid var(--line); }
@@ -543,7 +555,9 @@ html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rg
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .intro h1 .ch, .hero h2 > span { animation: none; }
+  .intro h1 .ch, .hero-text h2 > span, .scroll-hint i { animation: none; }
+  .stage { height: auto; }
+  .stage-pin { position: relative; height: auto; min-height: 80vh; }
   [data-scrub], .hero { --p: 1 !important; --x: 0 !important; }
   .band-track { transform: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -568,7 +582,11 @@ html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rg
   .login { grid-template-columns: 1fr; }
   .intro { border-right: 0; border-bottom: 1px solid var(--line); gap: 32px; padding-bottom: 32px; }
   .form-side { padding-top: 36px; padding-bottom: 48px; }
-  .hero .wrap { grid-template-columns: 1fr; }
+  .stage-wrap { align-items: flex-end; padding-bottom: 104px; }
+  .hero-text h2 { font-size: clamp(34px, 9vw, 52px); }
+  .hero-text p { margin: 14px 0 20px; font-size: 16px; }
+  .cap { top: auto; bottom: 110px; transform: none; }
+  .facts-row { grid-template-columns: 1fr; }
   .services { grid-template-columns: 1fr; }
   .service, .service:nth-child(even) { padding: 22px 0; border-right: 0; }
   .service:nth-child(odd) { border-right: 0; }
@@ -679,9 +697,11 @@ html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rg
     </div>
   </header>
 
-  <div class="hero" id="home">
-    <div class="wrap">
-      <div class="hero-text">
+  <div class="stage" id="home">
+    <div class="stage-pin">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="wrap stage-wrap">
+        <div class="hero-text">
         <div class="hi"><span data-t="hello">নমস্কার,</span> <span id="vName" class="notranslate"></span></div>
         <h2><span data-t="heroTitle">আমার বানানো লাইভ ওয়েবসাইট</span></h2>
         <p><span data-t="heroText">নিচের যেকোনো কাজে ট্যাপ করুন — পুরো ওয়েবসাইটটা খুলে যাবে। পছন্দ হলে এরকম একটা আপনার জন্যও বানিয়ে দেব।</span></p>
@@ -691,12 +711,17 @@ html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rg
           <a class="btn btn-light" href="Subhamoy_Roy_CV.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg><span data-t="cv">আমার CV</span></a>
         </div>
       </div>
-      <aside class="facts">
-        <div class="fact"><b id="pCount">–</b><span data-t="liveProj">লাইভ প্রজেক্ট</span></div>
-        <div class="fact"><b data-t="mobileT">সাপোর্ট</b><span data-t="mobileS">কাজের পরেও পাশে আছি</span></div>
-        <div class="fact"><b class="lang-now notranslate"></b><span data-t="langT">ভাষা</span></div>
-      </aside>
+        <div class="cap" data-from=".24" data-to=".44"><span class="cap-no">01 / 03</span><h3 data-t="s1t">ব্যবসার ওয়েবসাইট</h3><p data-t="s1d">দোকান, ক্লিনিক, জিম, জুয়েলারি — আপনার ব্যবসার নিজের সাইট।</p></div>
+        <div class="cap" data-from=".5" data-to=".7"><span class="cap-no">02 / 03</span><h3 data-t="s2t">বিলিং ও খাতা</h3><p data-t="s2d">বিল প্রিন্ট, বাকির হিসাব, দৈনিক বিক্রি আর লাভ এক জায়গায়।</p></div>
+        <div class="cap" data-from=".76" data-to="1.2"><span class="cap-no">03 / 03</span><h3 data-t="myWork">আমার কাজ</h3><p data-t="myWorkSub">ছবিতে ট্যাপ করে পুরো সাইট দেখুন</p></div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><i></i>scroll</div>
     </div>
+  </div>
+  <div class="wrap facts facts-row">
+    <div class="fact"><b id="pCount">–</b><span data-t="liveProj">লাইভ প্রজেক্ট</span></div>
+    <div class="fact"><b data-t="mobileT">সাপোর্ট</b><span data-t="mobileS">কাজের পরেও পাশে আছি</span></div>
+    <div class="fact"><b class="lang-now notranslate"></b><span data-t="langT">ভাষা</span></div>
   </div>
 
   <div class="band" aria-hidden="true"><div class="band-track" id="bandTrack"><span data-t="s1t">ব্যবসার ওয়েবসাইট</span><i></i><span data-t="s2t">বিলিং ও খাতা</span><i></i><span data-t="s3t">অ্যাডমিন প্যানেল</span><i></i><span data-t="s4t">ডোমেন ও হোস্টিং</span><i></i><span data-t="s1t">ব্যবসার ওয়েবসাইট</span><i></i><span data-t="s2t">বিলিং ও খাতা</span><i></i><span data-t="s3t">অ্যাডমিন প্যানেল</span><i></i><span data-t="s4t">ডোমেন ও হোস্টিং</span><i></i><span data-t="s1t">ব্যবসার ওয়েবসাইট</span><i></i><span data-t="s2t">বিলিং ও খাতা</span><i></i><span data-t="s3t">অ্যাডমিন প্যানেল</span><i></i><span data-t="s4t">ডোমেন ও হোস্টিং</span><i></i></div></div>
@@ -1921,6 +1946,252 @@ window.appReady = true;
   // cards, reviews etc. arrive later from the server: keep the values fresh when the page changes
   new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
   queue();
+})();
+</script>
+<script>
+/* ---------- hero: 3D particles that change shape while you scroll ----------
+   SR monogram → bursts into shards → long strands with gold tips → a round
+   sea-urchin shape with a glowing core → back into SR.
+   To use a photo instead of the monogram, set PORTRAIT to its path
+   (a face on a plain, light background works best). */
+(function () {
+  const PORTRAIT = '';
+  const cv = document.getElementById('gl');
+  const stage = document.getElementById('home');
+  if (!cv || !stage) return;
+  const gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false });
+  if (!gl) { cv.remove(); return; }
+
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone = innerWidth < 760;
+  const K = phone ? 130 : 200;             // number of strands
+  const PER = phone ? 120 : 165;            // particles along each strand
+  const N = K * PER;
+
+  /* small seeded random, so the shapes look the same on every visit */
+  let seed = 7;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+  const A = new Float32Array(N * 3), B = new Float32Array(N * 3), C = new Float32Array(N * 3);
+  const COL = new Float32Array(N * 4), GOLD = new Float32Array(N * 2), R = new Float32Array(N * 4);
+  for (let i = 0; i < N * 4; i++) R[i] = rnd();
+
+  /* shape B: a bundle of strands sweeping in from the top right and fanning out */
+  const bez = (a, b, c, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
+  const P0 = [2.9, 2.2, -1.1], P1 = [1.5, 1.25, 0], P2 = [0.35, 0.1, 0.45], P3 = [-0.75, -0.8, 0.65];
+  const dir = [P3[0] - P0[0], P3[1] - P0[1], P3[2] - P0[2]];
+  const dl = Math.hypot(...dir); dir.forEach((v, k) => { dir[k] = v / dl; });
+  const ux = [dir[1], -dir[0], 0]; const ul = Math.hypot(...ux); ux.forEach((v, k) => { ux[k] = v / ul; });
+  const vx = [dir[1] * ux[2] - dir[2] * ux[1], dir[2] * ux[0] - dir[0] * ux[2], dir[0] * ux[1] - dir[1] * ux[0]];
+
+  const sr = []; for (let s = 0; s < K; s++) sr.push([rnd(), rnd(), rnd(), rnd()]);
+  for (let i = 0; i < N; i++) {
+    const s = i % K, j = Math.floor(i / K), t = j / (PER - 1), q = sr[s];
+    // B
+    const spread = 0.05 + 0.62 * Math.pow(t, 1.7) * (0.35 + 0.65 * q[0]);
+    const ang = q[1] * Math.PI * 2 + t * 1.6 * (q[2] - 0.5);
+    const wig = Math.sin(t * 10 + s) * 0.018;
+    for (let k = 0; k < 3; k++) {
+      B[i * 3 + k] = bez(P0[k], P1[k], P2[k], P3[k], t) + (ux[k] * Math.cos(ang) + vx[k] * Math.sin(ang)) * spread + wig * vx[k];
+    }
+    GOLD[i * 2] = Math.max(0, (t - 0.86) / 0.14);
+    // C: strands point out from the centre of a sphere, curling a little
+    const y = 1 - 2 * (s + 0.5) / K, rr = Math.sqrt(1 - y * y), ph = s * 2.39996;
+    const d = [Math.cos(ph) * rr, y, Math.sin(ph) * rr];
+    const w = [d[2], 0, -d[0]]; const wl = Math.hypot(...w) || 1;
+    const rad = 0.1 + t * 1.08 * (0.78 + 0.4 * q[3]);
+    const curl = t * t * 0.32 * (q[2] - 0.5);
+    for (let k = 0; k < 3; k++) C[i * 3 + k] = d[k] * rad + (w[k] / wl) * curl;
+    GOLD[i * 2 + 1] = 1 - Math.min(1, Math.max(0, (t - 0.04) / 0.18));
+  }
+
+  /* shape A: points spread over the filled pixels of the SR monogram (or a photo) */
+  function shapeFromPixels(data, w, h, photo) {
+    const pts = [];
+    const bg = photo ? [data[0], data[1], data[2]] : null;
+    for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) {
+      const o = (y * w + x) * 4;
+      if (photo) {
+        const diff = Math.abs(data[o] - bg[0]) + Math.abs(data[o + 1] - bg[1]) + Math.abs(data[o + 2] - bg[2]);
+        if (diff > 60 && data[o + 3] > 200) pts.push(o);
+      } else if (data[o + 3] > 140) pts.push(o);
+    }
+    if (!pts.length) return;
+    for (let i = 0; i < N; i++) {
+      const o = pts[Math.floor(rnd() * pts.length)];
+      const px = (o / 4) % w, py = Math.floor(o / 4 / w);
+      A[i * 3] = (px + rnd() * 2 - w / 2) / h * 2.1;
+      A[i * 3 + 1] = -(py + rnd() * 2 - h / 2) / h * 2.1;
+      A[i * 3 + 2] = (rnd() - 0.5) * (photo ? 0.25 : 0.16);
+      if (photo) { COL[i * 4] = data[o] / 255; COL[i * 4 + 1] = data[o + 1] / 255; COL[i * 4 + 2] = data[o + 2] / 255; COL[i * 4 + 3] = 1; }
+      else { COL[i * 4] = rnd() < 0.05 ? 1 : 0; COL[i * 4 + 3] = 0; }
+    }
+  }
+  function monogram() {
+    const c = document.createElement('canvas'); c.width = 640; c.height = 420;
+    const x = c.getContext('2d');
+    x.font = '600 360px Fraunces, Georgia, serif';
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('SR', 320, 228);
+    shapeFromPixels(x.getImageData(0, 0, 640, 420).data, 640, 420, false);
+  }
+
+  /* WebGL program */
+  const VS = `
+  attribute vec3 aA, aB, aC; attribute vec4 aCol, aR; attribute vec2 aGold;
+  uniform float uT1, uT2, uT3, uTime, uIntro, uPR, uScale, uSpin;
+  uniform vec2 uRot; uniform vec3 uOff, uInk, uGoldC; uniform float uAspect, uFocal;
+  varying vec3 vCol; varying float vA;
+  float ease(float x) { return x * x * (3.0 - 2.0 * x); }
+  float step1(float u, float r) { return ease(clamp(u * 1.7 - r * 0.7, 0.0, 1.0)); }
+  mat3 rotY(float a) { float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1., 0., s, 0., c); }
+  mat3 rotX(float a) { float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }
+  void main() {
+    float a = step1(uT1, aR.x), b = step1(uT2, aR.y), c = step1(uT3, aR.z);
+    vec3 p = mix(mix(mix(aA, aB, a), aC, b), aA, c);
+    vec3 colA = aCol.w > 0.5 ? aCol.rgb : mix(uInk, uGoldC, aCol.r);
+    vec3 col = mix(mix(mix(colA, mix(uInk, uGoldC, aGold.x), a), mix(uInk, uGoldC, aGold.y), b), colA, c);
+    // the burst between shapes: shards fly out and flash gold
+    float burst = sin(a * 3.14159) + sin(b * 3.14159) + sin(c * 3.14159);
+    vec3 n = normalize(aR.xyz - 0.5 + 0.001);
+    p += n * burst * (0.22 + aR.w * 0.4);
+    col = mix(col, uGoldC, clamp(burst * step(0.72, aR.w), 0.0, 1.0));
+    // gather in on first load
+    p = mix(n * (2.5 + aR.w * 2.0), p, ease(clamp(uIntro * 1.4 - aR.w * 0.4, 0.0, 1.0)));
+    p += vec3(sin(uTime * 0.7 + aR.x * 40.), cos(uTime * 0.6 + aR.y * 40.), sin(uTime * 0.5 + aR.z * 40.)) * 0.01;
+    p = rotX(uRot.y) * rotY(uRot.x + uSpin * b * (1.0 - c)) * p;
+    vec3 q = p * uScale + uOff;
+    float z = 4.4 - q.z;
+    gl_Position = vec4(q.x * uFocal / uAspect, q.y * uFocal, 0.0, z);
+    float gold = max(max(aGold.x * a * (1.0 - b), aGold.y * b * (1.0 - c)), aCol.w > 0.5 ? 0.0 : aCol.r * (1.0 - a + c));
+    gl_PointSize = uPR * (2.3 + gold * 1.8 + burst * 0.6) * (4.4 / z) * (uScale * 0.6 + 0.4);
+    vCol = col;
+    vA = 0.86 + gold * 0.14;
+  }`;
+  const FS = `
+  precision mediump float;
+  varying vec3 vCol; varying float vA;
+  void main() {
+    float d = length(gl_PointCoord - 0.5);
+    if (d > 0.5) discard;
+    gl_FragColor = vec4(vCol, vA * smoothstep(0.5, 0.15, d));
+  }`;
+  function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  const prog = gl.createProgram();
+  try {
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  } catch (e) { cv.remove(); return; }
+  gl.useProgram(prog);
+  function attr(name, arr, size) {
+    const loc = gl.getAttribLocation(prog, name); if (loc < 0) return null;
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    return buf;
+  }
+  attr('aB', B, 3); attr('aC', C, 3); attr('aGold', GOLD, 2); attr('aR', R, 4);
+  let bufA = null, bufCol = null;
+  function uploadA() {
+    if (bufA) { gl.bindBuffer(gl.ARRAY_BUFFER, bufA); gl.bufferData(gl.ARRAY_BUFFER, A, gl.STATIC_DRAW); gl.bindBuffer(gl.ARRAY_BUFFER, bufCol); gl.bufferData(gl.ARRAY_BUFFER, COL, gl.STATIC_DRAW); }
+    else { bufA = attr('aA', A, 3); bufCol = attr('aCol', COL, 4); }
+  }
+  const U = {}; ['uT1', 'uT2', 'uT3', 'uTime', 'uIntro', 'uPR', 'uScale', 'uSpin', 'uRot', 'uOff', 'uInk', 'uGoldC', 'uAspect', 'uFocal'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST);
+
+  /* colours follow light / dark mode */
+  function hex(h) { h = h.trim().replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); const n = parseInt(h, 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
+  function colours() {
+    const dark = document.documentElement.getAttribute('data-mode') === 'dark';
+    gl.uniform3fv(U.uInk, hex(getComputedStyle(document.documentElement).getPropertyValue('--ink') || '#17191c'));
+    gl.uniform3fv(U.uGoldC, dark ? [1.0, 0.72, 0.32] : [0.86, 0.55, 0.16]);
+  }
+  colours();
+  new MutationObserver(colours).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
+
+  /* size and placement: next to the text on wide screens, above it on phones */
+  let W = 0, H = 0;
+  function fit() {
+    const pr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    if (!W || !H) return false;
+    cv.width = W * pr; cv.height = H * pr;
+    gl.viewport(0, 0, cv.width, cv.height);
+    const aspect = W / H, focal = 1 / Math.tan(17.5 * Math.PI / 180);
+    gl.uniform1f(U.uPR, pr); gl.uniform1f(U.uAspect, aspect); gl.uniform1f(U.uFocal, focal);
+    const halfW = 4.4 / focal * aspect;
+    if (W < 760) { gl.uniform3fv(U.uOff, [0, 0.62, 0]); gl.uniform1f(U.uScale, Math.min(0.62, halfW * 0.5)); }
+    else { gl.uniform3fv(U.uOff, [halfW * 0.5, 0.0, 0]); gl.uniform1f(U.uScale, Math.min(0.92, halfW * 0.3)); }
+    return true;
+  }
+
+  /* scroll → shape */
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const span = (v, a, b) => clamp01((v - a) / (b - a));
+  const caps = [...stage.querySelectorAll('.cap')];
+  const heroText = stage.querySelector('.hero-text');
+  const hint = stage.querySelector('.scroll-hint');
+  let progress = 0, shown = 0, mx = 0, my = 0, rx = 0, ry = 0, t0 = 0;
+  addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+  function readScroll() {
+    const r = stage.getBoundingClientRect();
+    progress = clamp01(-r.top / Math.max(1, r.height - innerHeight));
+    const p = progress;
+    const fadeText = span(p, 0.03, 0.12);
+    heroText.style.opacity = 1 - fadeText;
+    heroText.style.transform = `translateY(${-50 * fadeText}px)`;
+    heroText.style.visibility = fadeText >= 1 ? 'hidden' : '';
+    hint.style.opacity = 1 - span(p, 0, 0.04);
+    caps.forEach((c) => {
+      const a = +c.dataset.from, b = +c.dataset.to;
+      const v = Math.min(span(p, a, a + 0.06), 1 - span(p, b - 0.06, b));
+      c.style.opacity = v;
+      c.style.translate = `0 ${(1 - v) * 24}px`;
+    });
+  }
+
+  let sized = false, ready = false;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!stage.offsetParent || document.hidden) return;           // site not shown yet, or tab in background
+    if (!sized || cv.clientWidth !== W || cv.clientHeight !== H) sized = fit();
+    if (!sized || !ready) return;
+    const r = stage.getBoundingClientRect();
+    if (r.bottom < 0) return;                                     // scrolled past: nothing to draw
+    if (!t0) t0 = now;
+    readScroll();
+    const t = (now - t0) / 1000;
+    shown = still ? 1 : Math.min(1, shown + 0.012);
+    rx += ((still ? 0 : mx * 0.6 + Math.sin(t * 0.25) * 0.18) - rx) * 0.05;
+    ry += ((still ? 0 : my * 0.35) - ry) * 0.05;
+    const p = progress;
+    gl.uniform1f(U.uT1, span(p, 0.08, 0.3));
+    gl.uniform1f(U.uT2, span(p, 0.38, 0.6));
+    gl.uniform1f(U.uT3, span(p, 0.68, 0.9));
+    gl.uniform1f(U.uTime, still ? 0 : t);
+    gl.uniform1f(U.uIntro, shown);
+    gl.uniform1f(U.uSpin, still ? 0 : t * 0.25);
+    gl.uniform2f(U.uRot, rx, ry);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.POINTS, 0, N);
+  }
+
+  function build() {
+    if (PORTRAIT) {
+      const img = new Image();
+      img.onload = () => {
+        const h = 420, w = Math.round(img.width / img.height * h);
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+        shapeFromPixels(x.getImageData(0, 0, w, h).data, w, h, true); uploadA(); ready = true;
+      };
+      img.onerror = () => { monogram(); uploadA(); ready = true; };
+      img.src = PORTRAIT;
+    } else { monogram(); uploadA(); ready = true; }
+  }
+  const fontsReady = document.fonts && document.fonts.load ? document.fonts.load('600 100px Fraunces') : Promise.resolve();
+  Promise.race([fontsReady, new Promise((ok) => setTimeout(ok, 1500))]).then(build, build);
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
