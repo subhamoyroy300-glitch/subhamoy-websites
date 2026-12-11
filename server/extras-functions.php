@@ -62,6 +62,19 @@ function set_setting($k, $v) {
     q('INSERT INTO settings(k, v) VALUES(?, ?)', [$k, (string)$v]);
 }
 
+/* site on/off switches set from the admin panel; anything not saved yet counts as on */
+function site_flag_keys() {
+    return ['bg3d', 'hero3d', 'shards', 'loginCard', 'scrollFx', 'band', 'darkDefault',
+        'services', 'process', 'packages', 'quote', 'reviews', 'blog', 'booking', 'cta',
+        'waFloat', 'quoteFab', 'popup'];
+}
+function site_flags() {
+    $saved = json_decode((string)setting('site_flags', '{}'), true);
+    $out = [];
+    foreach (site_flag_keys() as $k) $out[$k] = is_array($saved) && array_key_exists($k, $saved) ? (bool)$saved[$k] : true;
+    return $out;
+}
+
 /* WhatsApp alert to the owner through CallMeBot (free; key is set in admin) */
 function wa_send($text) {
     $phone = preg_replace('/\D/', '', (string)setting('wa_phone', ''));

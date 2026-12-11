@@ -73,6 +73,18 @@ input[type=search]:focus { outline: 2px solid rgba(29, 107, 79, .2); border-colo
 input[type=search] { width: 220px; font-size: 14px; padding: 7px 10px; }
 .check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
 
+/* site on/off switches */
+.sw-group { margin: 18px 0 4px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.sw-group:first-of-type { margin-top: 6px; }
+.sw-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.sw-row b { display: block; font-weight: 600; }
+.sw-row small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.sw { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 44px; height: 24px; margin: 0; border-radius: 12px; background: #cfc8bc; cursor: pointer; transition: background .2s; }
+.sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .2s; }
+.sw:checked { background: var(--green); }
+.sw:checked::after { transform: translateX(20px); }
+.sw:focus-visible { outline: 2px solid rgba(29, 107, 79, .35); outline-offset: 2px; }
+
 /* login */
 .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
 .login-card {
@@ -362,6 +374,7 @@ th { position: sticky; top: 0; background: var(--white); color: var(--muted); fo
     <button data-tab="blog">Blog</button>
     <button data-tab="packages">Packages</button>
     <button data-tab="reports">Reports</button>
+    <button data-tab="site">সাইট on/off</button>
     <button data-tab="whatsapp">অ্যালার্ট</button>
     <button data-tab="account">Account</button>
   </nav>
@@ -509,6 +522,37 @@ th { position: sticky; top: 0; background: var(--white); color: var(--muted); fo
           <tbody id="mBody"></tbody>
         </table>
       </div>
+    </section>
+
+    <section data-sec="site" class="panel">
+      <h3>সাইট on/off <span class="note">কোন জিনিস সাইটে চলবে, সুইচ দিয়ে ঠিক করো। Save করলেই সাইটে বদলে যাবে।</span></h3>
+      <form id="siteForm">
+        <h4 class="sw-group">অ্যানিমেশন</h4>
+        <label class="sw-row"><span><b>রঙিন 3D ব্যাকগ্রাউন্ড</b><small>পেছনের রেশমের মতো রঙিন ঢেউ। বন্ধ করলে সাধারণ এক রঙ।</small></span><input type="checkbox" class="sw" data-flag="bg3d" checked></label>
+        <label class="sw-row"><span><b>3D ছবি / পার্টিকেল</b><small>উপরে তোমার ছবি ভেঙে সুতো, গোল আকার, আবার ছবি। বন্ধ করলে শুধু সাধারণ ছবি।</small></span><input type="checkbox" class="sw" data-flag="hero3d" checked></label>
+        <label class="sw-row"><span><b>কার্ড ভাঙা-জোড়া</b><small>কাজ, সার্ভিস, দাম, রিভিউ, ব্লগের কার্ড টুকরো থেকে জোড়া লাগে।</small></span><input type="checkbox" class="sw" data-flag="shards" checked></label>
+        <label class="sw-row"><span><b>লগইনের পর কার্ড অ্যানিমেশন</b><small>নাম দিয়ে ঢুকলে কার্ড উল্টে "নমস্কার" দেখায়।</small></span><input type="checkbox" class="sw" data-flag="loginCard" checked></label>
+        <label class="sw-row"><span><b>স্ক্রল অ্যানিমেশন</b><small>হেডিং, লাইন, ধাপ আর শেষের বক্স স্ক্রলের সাথে নড়ে। বন্ধ করলে কার্ড ভাঙাও বন্ধ।</small></span><input type="checkbox" class="sw" data-flag="scrollFx" checked></label>
+        <label class="sw-row"><span><b>চলন্ত সার্ভিস লেখা</b><small>হিরোর পরে বড় লেখা যেটা পাশাপাশি চলে।</small></span><input type="checkbox" class="sw" data-flag="band" checked></label>
+        <label class="sw-row"><span><b>গাঢ় নীল (রাতের) রঙে খুলবে</b><small>বন্ধ করলে সাইট হালকা রঙে খুলবে। ভিজিটর নিজে বদলালে সেটাই থাকবে।</small></span><input type="checkbox" class="sw" data-flag="darkDefault" checked></label>
+        <h4 class="sw-group">সেকশন</h4>
+        <label class="sw-row"><span><b>আমি যা বানাই</b></span><input type="checkbox" class="sw" data-flag="services" checked></label>
+        <label class="sw-row"><span><b>কীভাবে কাজ হয়</b></span><input type="checkbox" class="sw" data-flag="process" checked></label>
+        <label class="sw-row"><span><b>প্যাকেজ ও দাম</b><small>বন্ধ করলে কোটেশন ক্যালকুলেটরও লুকোবে।</small></span><input type="checkbox" class="sw" data-flag="packages" checked></label>
+        <label class="sw-row"><span><b>কোটেশন ক্যালকুলেটর</b></span><input type="checkbox" class="sw" data-flag="quote" checked></label>
+        <label class="sw-row"><span><b>রিভিউ</b></span><input type="checkbox" class="sw" data-flag="reviews" checked></label>
+        <label class="sw-row"><span><b>ব্লগ</b></span><input type="checkbox" class="sw" data-flag="blog" checked></label>
+        <label class="sw-row"><span><b>বুকিং ফর্ম</b></span><input type="checkbox" class="sw" data-flag="booking" checked></label>
+        <label class="sw-row"><span><b>শেষের "ওয়েবসাইট চান?" বক্স</b></span><input type="checkbox" class="sw" data-flag="cta" checked></label>
+        <h4 class="sw-group">ভাসমান বোতাম</h4>
+        <label class="sw-row"><span><b>WhatsApp বোতাম (ডান কোণে)</b></span><input type="checkbox" class="sw" data-flag="waFloat" checked></label>
+        <label class="sw-row"><span><b>ফ্রি কোটেশন বোতাম (বাম কোণে)</b></span><input type="checkbox" class="sw" data-flag="quoteFab" checked></label>
+        <label class="sw-row"><span><b>"ওয়েবসাইট চান?" পপআপ</b><small>কিছুক্ষণ পর একবার ভেসে ওঠে।</small></span><input type="checkbox" class="sw" data-flag="popup" checked></label>
+        <div class="row" style="margin-top:16px">
+          <button class="btn outline sm" type="button" id="siteAllOn">সব চালু করো</button>
+          <button class="btn" type="submit">Save</button>
+        </div>
+      </form>
     </section>
 
     <section data-sec="whatsapp" class="panel">
@@ -930,6 +974,7 @@ async function loadExtrasAdmin() {
   renderReport();
   fillWhatsApp();
   fillTelegram();
+  fillSite();
 }
 
 function setBadge(tab, n) {
@@ -1128,6 +1173,23 @@ function renderReport() {
       <td>${names(m.month)}</td><td>${m.logins}</td><td>${m.signups}</td><td>${m.views}</td><td>${m.clicks}</td><td><b>${m.bookings}</b></td><td>${m.reviews}</td>
     </tr>`).join('');
 }
+
+function fillSite() {
+  if (document.activeElement && document.activeElement.closest('#siteForm')) return;
+  const f = XD.site || {};
+  document.querySelectorAll('#siteForm .sw').forEach((c) => { c.checked = f[c.dataset.flag] !== false; });
+}
+$('#siteForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const site = {};
+  document.querySelectorAll('#siteForm .sw').forEach((c) => { site[c.dataset.flag] = c.checked; });
+  const r = await api('site_save', { site });
+  toast(r.ok ? 'Saved ✓ — সাইটে বদলে গেছে' : (r.error || 'সেভ হয়নি'));
+  if (r.ok) { if (XD) XD.site = r.site; try { localStorage.setItem('siteFlags', JSON.stringify(r.site)); } catch (err) {} }
+});
+$('#siteAllOn').addEventListener('click', () => {
+  document.querySelectorAll('#siteForm .sw').forEach((c) => { c.checked = true; });
+});
 
 function fillWhatsApp() {
   const s = XD.settings;

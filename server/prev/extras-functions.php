@@ -90,10 +90,15 @@ function wa_notify($event, $text, $buttons = null) {
 function tg_api($method, $params = []) {
     $token = trim((string)setting('tg_token', ''));
     if ($token === '' || !function_exists('curl_init')) return null;
-    $c = curl_init('https://api.telegram.org/bot' . $token . '/' . $method);
-    curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 4,
+    // some hosts block api.telegram.org; then calls go through the owner's Google Apps Script relay
+    $relay = trim((string)setting('tg_relay', ''));
+    $url = $relay !== '' ? $relay : 'https://api.telegram.org/bot' . $token . '/' . $method;
+    $body = $relay !== '' ? ['token' => $token, 'method' => $method, 'params' => (object)$params] : $params;
+    $c = curl_init($url);
+    curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_CONNECTTIMEOUT => 6,
+        CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3,
         CURLOPT_POST => true, CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-        CURLOPT_POSTFIELDS => json_encode($params, JSON_UNESCAPED_UNICODE)]);
+        CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_UNICODE)]);
     $res = curl_exec($c);
     curl_close($c);
     return $res === false ? null : json_decode($res, true);

@@ -33,9 +33,13 @@
 </script>
 <script>
 (function () {
+  // on/off switches from the admin panel (last known copy; refreshed from the server on every visit)
+  var f = {};
+  try { f = JSON.parse(localStorage.getItem('siteFlags') || '{}') || {}; } catch (e) {}
+  for (var k in f) if (f[k] === false) document.documentElement.classList.add('off-' + k);
   var m = null;
   try { m = localStorage.getItem('mode'); } catch (e) {}
-  if (!m) m = 'dark';
+  if (!m) m = f.darkDefault === false ? 'light' : 'dark';
   document.documentElement.setAttribute('data-mode', m);
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', m === 'dark' ? '#0b1221' : '#f4f2ed');
@@ -530,15 +534,44 @@ html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rg
 /* closing block widens out to full width */
 .cta { position: relative; clip-path: inset(0 calc((1 - var(--p, 1)) * 7%) round calc((1 - var(--p, 1)) * 28px)); }
 
-/* cards start thrown about and settle into place as you scroll */
+/* cards sit broken into pieces; scrolling flies the pieces together, scrolling back breaks them again */
 .section { overflow-x: clip; }
-.scatter {
-  translate: calc(var(--sx, 0px) * (1 - var(--p, 1))) calc(var(--sy, 0px) * (1 - var(--p, 1)));
-  rotate: calc(var(--sr, 0deg) * (1 - var(--p, 1)));
-  will-change: translate, rotate;
+.shatter { position: relative; }
+.shatter.broken { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+.shatter.broken > :not(.shards) { visibility: hidden; }
+.shards { position: absolute; inset: 0; z-index: 3; display: none; pointer-events: none; perspective: 900px; }
+.shatter.broken > .shards { display: block; }
+.shard {
+  position: absolute; inset: 0;
+  --q: clamp(0, calc((var(--p, 1) - var(--d, 0)) / (1 - var(--d, 0))), 1);
+  transform:
+    translate3d(calc(var(--dx) * (1 - var(--q))), calc(var(--dy) * (1 - var(--q))), calc(var(--dz) * (1 - var(--q))))
+    rotateX(calc(var(--rx) * (1 - var(--q)))) rotateY(calc(var(--ry) * (1 - var(--q)))) rotate(calc(var(--rz) * (1 - var(--q))));
+  opacity: calc(.2 + var(--q) * .8);
+  will-change: transform;
 }
-.scatter.lifted { box-shadow: 0 18px 40px rgba(0, 0, 0, calc((1 - var(--p, 1)) * .16)); }
-.pack.scatter { z-index: calc(1 + var(--z, 0)); }
+.shard > * { position: absolute !important; inset: 0; width: 100%; height: 100%; margin: 0 !important; translate: none; rotate: none; opacity: 1 !important; transform: none !important; visibility: visible !important; }
+
+/* parts switched off in the admin panel */
+html.off-bg3d #bg { display: none; }
+html.off-hero3d .stage { height: auto; }
+html.off-hero3d .stage-pin { position: relative; height: auto; min-height: 86vh; min-height: 86svh; }
+html.off-hero3d #gl, html.off-hero3d .cap, html.off-hero3d .scroll-hint { display: none; }
+html.off-hero3d .hero-text { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+.hero-photo { display: none; }
+html.off-hero3d .hero-photo { display: block; position: absolute; right: var(--pad); bottom: 0; width: min(42vw, 520px); pointer-events: none; }
+@media (max-width: 860px) { html.off-hero3d .hero-photo { position: relative; right: auto; width: min(80vw, 360px); margin: 90px auto 0; } html.off-hero3d .stage-pin { display: flex; flex-direction: column; } }
+html.off-scrollFx [data-scrub] { --p: 1 !important; }
+html.off-scrollFx .progress { display: none; }
+html.off-scrollFx .band-track { transform: none; }
+html.off-band .band { display: none; }
+html.off-services #services, html.off-process #process, html.off-packages #packages, html.off-quote #quote,
+html.off-reviews #reviews, html.off-blog #blog, html.off-booking #booking, html.off-cta .cta,
+html.off-waFloat .wa-float, html.off-quoteFab .quote-fab, html.off-popup #inquiry { display: none !important; }
+html.off-services .main-nav a[href="#services"], html.off-packages .main-nav a[href="#packages"],
+html.off-reviews .main-nav a[href="#reviews"], html.off-blog .main-nav a[href="#blog"],
+html.off-booking .main-nav a[href="#booking"], html.off-booking .cta a[href="#booking"],
+html.off-packages .quote-fab, html.off-booking #qBook { display: none !important; }
 
 /* welcome card shown right after login */
 .wcard { position: fixed; z-index: 200; display: grid; place-items: center; overflow: hidden; background: var(--ink); color: var(--ink-fg); border-radius: 4px; backface-visibility: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .22); }
@@ -928,6 +961,28 @@ html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rg
 
 <script>
 const API = 'api.php';
+/* site switches from the admin panel: SITE.on('hero3d') etc.; anything unknown counts as on */
+const SITE = {
+  flags: (() => { try { return JSON.parse(localStorage.getItem('siteFlags') || '{}') || {}; } catch (e) { return {}; } })(),
+  on(k) { return this.flags[k] !== false; },
+  set(f) {
+    if (!f || typeof f !== 'object') return;
+    this.flags = f;
+    try { localStorage.setItem('siteFlags', JSON.stringify(f)); } catch (e) {}
+    Object.keys(f).forEach((k) => document.documentElement.classList.toggle('off-' + k, f[k] === false));
+    let own = null;
+    try { own = localStorage.getItem('mode'); } catch (e) {}
+    if (!own) {
+      const m = f.darkDefault === false ? 'light' : 'dark';
+      document.documentElement.dataset.mode = m;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', m === 'dark' ? '#0b1221' : '#f4f2ed');
+    }
+    if (typeof paintModeLabel === 'function') paintModeLabel();
+    window.dispatchEvent(new Event('siteflags'));
+  }
+};
+window.SITE = SITE;
 const LOCALES = { bn: 'bn-IN', en: 'en-IN', hi: 'hi-IN' };
 const $ = (sel) => document.querySelector(sel);
 
@@ -1497,7 +1552,7 @@ $('#enterForm').addEventListener('submit', async (e) => {
 async function welcomeCard(name) {
   const card = $('.login-card');
   const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still || !card.animate) { await loadGallery(); return; }
+  if (still || !card.animate || !SITE.on('loginCard')) { await loadGallery(); return; }
 
   const r = card.getBoundingClientRect();
   const w = document.createElement('div');
@@ -1593,6 +1648,7 @@ async function loadExtras() {
   const res = await api('extras');
   if (!res.ok) return;
   EXTRA = res;
+  SITE.set(res.site);
   renderExtras();
 }
 
@@ -1793,7 +1849,7 @@ if (spy) ['home', 'work', 'services', 'packages', 'reviews', 'blog', 'booking'].
 let inqShown = false;
 try { inqShown = sessionStorage.getItem('inqShown') === '1'; } catch (e) {}
 function showInquiry() {
-  if (inqShown || $('#galleryView').classList.contains('hidden')) return;
+  if (inqShown || !SITE.on('popup') || $('#galleryView').classList.contains('hidden')) return;
   inqShown = true;
   try { sessionStorage.setItem('inqShown', '1'); } catch (e) {}
   $('#inquiry').classList.remove('hidden');
@@ -1809,6 +1865,8 @@ $('#inqQuote').addEventListener('click', () => $('#inquiry').classList.add('hidd
 $('#yr').textContent = new Date().getFullYear();
 
 window.appReady = true;
+
+api('extras').then((r) => { if (r && r.ok) SITE.set(r.site); }).catch(() => {});
 
 (async () => {
   const s = await api('session');
@@ -1894,6 +1952,7 @@ window.appReady = true;
       g.viewport(0, 0, cv.width, cv.height); g.uniform2f(u.uRes, cv.width, cv.height);
     }
     function draw(t) {
+      if (window.SITE && !SITE.on('bg3d')) return;
       mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
       const wantDark = root.getAttribute('data-mode') === 'dark' ? 1 : 0;
       dark += (wantDark - dark) * 0.08;
@@ -1983,25 +2042,62 @@ window.appReady = true;
   const hero = document.getElementById('home');
   const band = document.getElementById('bandTrack');
   const SCATTER = '.card, .service, .pack, .review, .post';
-  // give every card its own throw: direction away from the middle of its row, a drop, a twist
+  // break every card into glass-like pieces: copies of the card, each clipped to one triangle
   function throwCards() {
-    const k = innerWidth < 700 ? .45 : 1;
+    const k = innerWidth < 700 ? .5 : 1;
     document.querySelectorAll(SCATTER).forEach((el) => {
-      if (el.dataset.thrown == k) return;
+      if (el.closest('.shards') || el.dataset.thrown == k) return;
       const par = el.parentElement;
       const i = [...par.children].indexOf(el);
-      const rnd = (n) => { const x = Math.sin((i + 1) * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); };
-      // layout position (ignores the current throw), relative to the middle of the row
-      const side = (el.offsetLeft + el.offsetWidth / 2) - (par.offsetLeft + par.offsetWidth / 2);
-      const dir = Math.abs(side) < 20 ? (rnd(1) < .5 ? -1 : 1) : Math.sign(side);
-      el.style.setProperty('--sx', (dir * (50 + rnd(2) * 110) * k).toFixed(0) + 'px');
-      el.style.setProperty('--sy', ((90 + rnd(3) * 130) * k).toFixed(0) + 'px');
-      el.style.setProperty('--sr', (dir * (5 + rnd(4) * 9)).toFixed(1) + 'deg');
-      el.style.setProperty('--z', i % 3);
+      let n = 0;
+      const rnd = () => { n++; const x = Math.sin((i + 1) * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); };
+      const C = el.matches('.pack') ? 3 : (k < 1 ? 2 : 3), R = el.matches('.pack') ? 3 : 2;
+      // jittered grid: inner points move, edges stay straight
+      const pt = [];
+      for (let r = 0; r <= R; r++) {
+        pt.push([]);
+        for (let c = 0; c <= C; c++) {
+          const jx = c > 0 && c < C ? (rnd() - .5) * 60 / C : 0;
+          const jy = r > 0 && r < R ? (rnd() - .5) * 60 / R : 0;
+          pt[r].push([c / C * 100 + jx, r / R * 100 + jy]);
+        }
+      }
+      const tris = [];
+      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+        const a = pt[r][c], b = pt[r][c + 1], cc = pt[r + 1][c + 1], d = pt[r + 1][c];
+        if ((r + c) % 2) { tris.push([a, b, cc], [a, cc, d]); } else { tris.push([a, b, d], [b, cc, d]); }
+      }
+      const old = el.querySelector(':scope > .shards'); if (old) old.remove();
+      const copy = el.cloneNode(true);
+      copy.removeAttribute('style'); copy.removeAttribute('tabindex'); copy.removeAttribute('role');
+      Object.keys(copy.dataset).forEach((key) => delete copy.dataset[key]);
+      copy.classList.remove('reveal', 'in', 'from-top', 'shatter', 'broken');
+      copy.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
+      copy.querySelectorAll('iframe, .live-badge, .shards').forEach((x) => x.remove());
+      copy.setAttribute('aria-hidden', 'true');
+      const box = document.createElement('div');
+      box.className = 'shards';
+      box.setAttribute('aria-hidden', 'true');
+      tris.forEach((t) => {
+        const cx = (t[0][0] + t[1][0] + t[2][0]) / 3, cy = (t[0][1] + t[1][1] + t[2][1]) / 3;
+        const sh = document.createElement('div');
+        sh.className = 'shard';
+        sh.style.clipPath = 'polygon(' + t.map(([x, y]) => x.toFixed(2) + '% ' + y.toFixed(2) + '%').join(',') + ')';
+        const f = (2 + rnd() * 2.2) * k;
+        sh.style.setProperty('--dx', ((cx - 50) * f + (rnd() - .5) * 60 * k).toFixed(0) + 'px');
+        sh.style.setProperty('--dy', ((cy - 50) * f + (30 + rnd() * 70) * k).toFixed(0) + 'px');
+        sh.style.setProperty('--dz', ((rnd() * 260 - 60) * k).toFixed(0) + 'px');
+        sh.style.setProperty('--rx', ((rnd() - .5) * 110).toFixed(0) + 'deg');
+        sh.style.setProperty('--ry', ((rnd() - .5) * 110).toFixed(0) + 'deg');
+        sh.style.setProperty('--rz', ((rnd() - .5) * 90).toFixed(0) + 'deg');
+        sh.style.setProperty('--d', (rnd() * .35).toFixed(2));
+        sh.appendChild(copy.cloneNode(true));
+        box.appendChild(sh);
+      });
+      el.appendChild(box);
       el.dataset.scrub = el.matches('.pack') ? '0.95' : '0.85';
       el.dataset.thrown = k;
-      el.classList.add('scatter');
-      if (el.matches('.card, .post, .pack')) el.classList.add('lifted');
+      el.classList.add('shatter');
     });
   }
   let queued = false;
@@ -2009,8 +2105,9 @@ window.appReady = true;
     queued = false;
     const vh = innerHeight;
     const max = root.scrollHeight - vh;
-    if (!still) throwCards();
-    const items = [...document.querySelectorAll('[data-scrub]')].map((el) => [el, el.getBoundingClientRect().top - (el._ty || 0), +el.dataset.scrub || 0.55]);
+    const shardsOn = window.SITE ? SITE.on('shards') && SITE.on('scrollFx') : true;
+    if (!still && shardsOn) throwCards();
+    const items = [...document.querySelectorAll('[data-scrub]')].filter((el) => !el.closest('.shards')).map((el) => [el, el.getBoundingClientRect().top, +el.dataset.scrub || 0.55]);
     const heroBox = hero && hero.offsetParent ? hero.getBoundingClientRect() : null;
     const setW = band && band.offsetParent ? band.scrollWidth / 3 : 0;
     if (still) return;
@@ -2022,7 +2119,8 @@ window.appReady = true;
         const d = ([...el.parentElement.children].indexOf(el) % 3) * .14;
         p = Math.min(1, Math.max(0, (p - d) / (1 - d)));
         p = 1 - Math.pow(1 - p, 2);
-        el._ty = (parseFloat(el.style.getPropertyValue('--sy')) || 0) * (1 - p);
+        // whole card once every piece is home; pieces while any are still flying
+        el.classList.toggle('broken', shardsOn && p < 0.995);
       }
       el.style.setProperty('--p', p.toFixed(3));
     });
@@ -2304,6 +2402,7 @@ window.appReady = true;
   function frame(now) {
     requestAnimationFrame(frame);
     if (!stage.offsetParent || document.hidden) return;           // site not shown yet, or tab in background
+    if (window.SITE && !SITE.on('hero3d')) return;                // switched off in the admin panel
     if (!sized || cv.clientWidth !== W || cv.clientHeight !== H) sized = fit();
     if (!sized || !ready) return;
     const r = stage.getBoundingClientRect();
@@ -2349,6 +2448,12 @@ window.appReady = true;
   }
   const fontsReady = document.fonts && document.fonts.load ? document.fonts.load('600 100px Fraunces') : Promise.resolve();
   Promise.race([fontsReady, new Promise((ok) => setTimeout(ok, 1500))]).then(build, build);
+  // with the 3D hero switched off, the photo is shown as a plain picture
+  if (PORTRAIT) {
+    const ph = document.createElement('img');
+    ph.className = 'hero-photo'; ph.alt = ''; ph.src = PORTRAIT;
+    stage.querySelector('.stage-pin').appendChild(ph);
+  }
   requestAnimationFrame(frame);
 })();
 </script>
