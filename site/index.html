@@ -501,8 +501,7 @@ html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rg
 .sec-head .sec-no { opacity: var(--p, 1); }
 
 /* project pictures open upwards while scrolling */
-.card .thumb { clip-path: inset(calc((1 - var(--p, 1)) * 100%) 0 0 0); }
-.card .thumb img { transform: scale(calc(1 + (1 - var(--p, 1)) * .18)); transition: none; }
+.card .thumb img { transform: scale(calc(1 + (1 - var(--p, 1)) * .12)); transition: none; }
 .card:hover .thumb img { transform: scale(1.02); transition: transform .5s ease; }
 
 /* process: one line fills, steps light up one after another */
@@ -518,6 +517,16 @@ html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rg
 
 /* closing block widens out to full width */
 .cta { position: relative; clip-path: inset(0 calc((1 - var(--p, 1)) * 7%) round calc((1 - var(--p, 1)) * 28px)); }
+
+/* cards start thrown about and settle into place as you scroll */
+.section { overflow-x: clip; }
+.scatter {
+  translate: calc(var(--sx, 0px) * (1 - var(--p, 1))) calc(var(--sy, 0px) * (1 - var(--p, 1)));
+  rotate: calc(var(--sr, 0deg) * (1 - var(--p, 1)));
+  will-change: translate, rotate;
+}
+.scatter.lifted { box-shadow: 0 18px 40px rgba(0, 0, 0, calc((1 - var(--p, 1)) * .16)); }
+.pack.scatter { z-index: calc(1 + var(--z, 0)); }
 
 /* welcome card shown right after login */
 .wcard { position: fixed; z-index: 200; display: grid; place-items: center; overflow: hidden; background: var(--ink); color: var(--ink-fg); border-radius: 4px; backface-visibility: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .22); }
@@ -1859,18 +1868,48 @@ window.appReady = true;
   const bar = document.querySelector('.progress');
   const hero = document.getElementById('home');
   const band = document.getElementById('bandTrack');
+  const SCATTER = '.card, .service, .pack, .review, .post';
+  // give every card its own throw: direction away from the middle of its row, a drop, a twist
+  function throwCards() {
+    const k = innerWidth < 700 ? .45 : 1;
+    document.querySelectorAll(SCATTER).forEach((el) => {
+      if (el.dataset.thrown == k) return;
+      const par = el.parentElement;
+      const i = [...par.children].indexOf(el);
+      const rnd = (n) => { const x = Math.sin((i + 1) * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); };
+      // layout position (ignores the current throw), relative to the middle of the row
+      const side = (el.offsetLeft + el.offsetWidth / 2) - (par.offsetLeft + par.offsetWidth / 2);
+      const dir = Math.abs(side) < 20 ? (rnd(1) < .5 ? -1 : 1) : Math.sign(side);
+      el.style.setProperty('--sx', (dir * (50 + rnd(2) * 110) * k).toFixed(0) + 'px');
+      el.style.setProperty('--sy', ((90 + rnd(3) * 130) * k).toFixed(0) + 'px');
+      el.style.setProperty('--sr', (dir * (5 + rnd(4) * 9)).toFixed(1) + 'deg');
+      el.style.setProperty('--z', i % 3);
+      el.dataset.scrub = el.matches('.pack') ? '0.95' : '0.85';
+      el.dataset.thrown = k;
+      el.classList.add('scatter');
+      if (el.matches('.card, .post, .pack')) el.classList.add('lifted');
+    });
+  }
   let queued = false;
   function onScroll() {
     queued = false;
     const vh = innerHeight;
     const max = root.scrollHeight - vh;
-    const items = [...document.querySelectorAll('[data-scrub]')].map((el) => [el, el.getBoundingClientRect().top, +el.dataset.scrub || 0.55]);
+    if (!still) throwCards();
+    const items = [...document.querySelectorAll('[data-scrub]')].map((el) => [el, el.getBoundingClientRect().top - (el._ty || 0), +el.dataset.scrub || 0.55]);
     const heroBox = hero && hero.offsetParent ? hero.getBoundingClientRect() : null;
     const setW = band && band.offsetParent ? band.scrollWidth / 3 : 0;
     if (still) return;
     bar.style.setProperty('--sp', max > 0 ? (scrollY / max).toFixed(4) : 0);
     items.forEach(([el, top, f]) => {
-      const p = Math.min(1, Math.max(0, (vh - top) / (vh * f)));
+      let p = Math.min(1, Math.max(0, (vh - top) / (vh * f)));
+      if (el.dataset.thrown) {
+        // cards in the same row land one after another, not all at once
+        const d = ([...el.parentElement.children].indexOf(el) % 3) * .14;
+        p = Math.min(1, Math.max(0, (p - d) / (1 - d)));
+        p = 1 - Math.pow(1 - p, 2);
+        el._ty = (parseFloat(el.style.getPropertyValue('--sy')) || 0) * (1 - p);
+      }
       el.style.setProperty('--p', p.toFixed(3));
     });
     if (heroBox) hero.style.setProperty('--x', Math.min(1, Math.max(0, -heroBox.top / heroBox.height)).toFixed(3));
@@ -1878,7 +1917,7 @@ window.appReady = true;
   }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }
   addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue);
+  addEventListener('resize', () => { document.querySelectorAll('[data-thrown]').forEach((el) => delete el.dataset.thrown); queue(); });
   // cards, reviews etc. arrive later from the server: keep the values fresh when the page changes
   new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
   queue();
