@@ -15,7 +15,8 @@ case 'extras':
         'rating' => ['avg' => $avg['n'] ? round((float)$avg['a'], 1) : 0, 'count' => (int)$avg['n']],
         'packages' => $packs,
         'quoteItems' => json_decode((string)setting('quote_items', '[]'), true) ?: [],
-        'posts' => $posts]);
+        'posts' => $posts,
+        'site' => site_flags()]);
 
 case 'post':
     ensure_extra();
@@ -62,6 +63,16 @@ case 'booking_add':
     out(['ok' => true]);
 
 /* ================= EXTRAS (admin) ================= */
+case 'site_save':
+    ensure_extra();
+    need_admin();
+    $in = input()['site'] ?? [];
+    if (!is_array($in)) out(['ok' => false, 'error' => 'bad'], 400);
+    $flags = [];
+    foreach (site_flag_keys() as $k) $flags[$k] = array_key_exists($k, $in) ? (bool)$in[$k] : true;
+    set_setting('site_flags', json_encode($flags));
+    out(['ok' => true, 'site' => $flags]);
+
 case 'admin_extras':
     ensure_extra();
     need_admin();
@@ -72,6 +83,7 @@ case 'admin_extras':
         'posts' => q('SELECT id,title,image,excerpt,body,published,views,created FROM posts ORDER BY id DESC')->fetchAll(),
         'packages' => $packs,
         'quoteItems' => json_decode((string)setting('quote_items', '[]'), true) ?: [],
+        'site' => site_flags(),
         'settings' => [
             'wa_phone' => (string)setting('wa_phone', ''),
             'wa_key_set' => setting('wa_key', '') !== '',

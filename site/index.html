@@ -33,9 +33,13 @@
 </script>
 <script>
 (function () {
+  // on/off switches from the admin panel (last known copy; refreshed from the server on every visit)
+  var f = {};
+  try { f = JSON.parse(localStorage.getItem('siteFlags') || '{}') || {}; } catch (e) {}
+  for (var k in f) if (f[k] === false) document.documentElement.classList.add('off-' + k);
   var m = null;
   try { m = localStorage.getItem('mode'); } catch (e) {}
-  if (!m) m = 'dark';
+  if (!m) m = f.darkDefault === false ? 'light' : 'dark';
   document.documentElement.setAttribute('data-mode', m);
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', m === 'dark' ? '#0b1221' : '#f4f2ed');
@@ -548,6 +552,27 @@ html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rg
 }
 .shard > * { position: absolute !important; inset: 0; width: 100%; height: 100%; margin: 0 !important; translate: none; rotate: none; opacity: 1 !important; transform: none !important; visibility: visible !important; }
 
+/* parts switched off in the admin panel */
+html.off-bg3d #bg { display: none; }
+html.off-hero3d .stage { height: auto; }
+html.off-hero3d .stage-pin { position: relative; height: auto; min-height: 86vh; min-height: 86svh; }
+html.off-hero3d #gl, html.off-hero3d .cap, html.off-hero3d .scroll-hint { display: none; }
+html.off-hero3d .hero-text { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+.hero-photo { display: none; }
+html.off-hero3d .hero-photo { display: block; position: absolute; right: var(--pad); bottom: 0; width: min(42vw, 520px); pointer-events: none; }
+@media (max-width: 860px) { html.off-hero3d .hero-photo { position: relative; right: auto; width: min(80vw, 360px); margin: 90px auto 0; } html.off-hero3d .stage-pin { display: flex; flex-direction: column; } }
+html.off-scrollFx [data-scrub] { --p: 1 !important; }
+html.off-scrollFx .progress { display: none; }
+html.off-scrollFx .band-track { transform: none; }
+html.off-band .band { display: none; }
+html.off-services #services, html.off-process #process, html.off-packages #packages, html.off-quote #quote,
+html.off-reviews #reviews, html.off-blog #blog, html.off-booking #booking, html.off-cta .cta,
+html.off-waFloat .wa-float, html.off-quoteFab .quote-fab, html.off-popup #inquiry { display: none !important; }
+html.off-services .main-nav a[href="#services"], html.off-packages .main-nav a[href="#packages"],
+html.off-reviews .main-nav a[href="#reviews"], html.off-blog .main-nav a[href="#blog"],
+html.off-booking .main-nav a[href="#booking"], html.off-booking .cta a[href="#booking"],
+html.off-packages .quote-fab, html.off-booking #qBook { display: none !important; }
+
 /* welcome card shown right after login */
 .wcard { position: fixed; z-index: 200; display: grid; place-items: center; overflow: hidden; background: var(--ink); color: var(--ink-fg); border-radius: 4px; backface-visibility: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .22); }
 .wc-in { width: 100%; padding: 32px 28px; }
@@ -936,6 +961,28 @@ html[data-mode="dark"] { --bgline: rgba(233, 230, 222, .06); --bgline-accent: rg
 
 <script>
 const API = 'api.php';
+/* site switches from the admin panel: SITE.on('hero3d') etc.; anything unknown counts as on */
+const SITE = {
+  flags: (() => { try { return JSON.parse(localStorage.getItem('siteFlags') || '{}') || {}; } catch (e) { return {}; } })(),
+  on(k) { return this.flags[k] !== false; },
+  set(f) {
+    if (!f || typeof f !== 'object') return;
+    this.flags = f;
+    try { localStorage.setItem('siteFlags', JSON.stringify(f)); } catch (e) {}
+    Object.keys(f).forEach((k) => document.documentElement.classList.toggle('off-' + k, f[k] === false));
+    let own = null;
+    try { own = localStorage.getItem('mode'); } catch (e) {}
+    if (!own) {
+      const m = f.darkDefault === false ? 'light' : 'dark';
+      document.documentElement.dataset.mode = m;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', m === 'dark' ? '#0b1221' : '#f4f2ed');
+    }
+    if (typeof paintModeLabel === 'function') paintModeLabel();
+    window.dispatchEvent(new Event('siteflags'));
+  }
+};
+window.SITE = SITE;
 const LOCALES = { bn: 'bn-IN', en: 'en-IN', hi: 'hi-IN' };
 const $ = (sel) => document.querySelector(sel);
 
@@ -1505,7 +1552,7 @@ $('#enterForm').addEventListener('submit', async (e) => {
 async function welcomeCard(name) {
   const card = $('.login-card');
   const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still || !card.animate) { await loadGallery(); return; }
+  if (still || !card.animate || !SITE.on('loginCard')) { await loadGallery(); return; }
 
   const r = card.getBoundingClientRect();
   const w = document.createElement('div');
@@ -1601,6 +1648,7 @@ async function loadExtras() {
   const res = await api('extras');
   if (!res.ok) return;
   EXTRA = res;
+  SITE.set(res.site);
   renderExtras();
 }
 
@@ -1801,7 +1849,7 @@ if (spy) ['home', 'work', 'services', 'packages', 'reviews', 'blog', 'booking'].
 let inqShown = false;
 try { inqShown = sessionStorage.getItem('inqShown') === '1'; } catch (e) {}
 function showInquiry() {
-  if (inqShown || $('#galleryView').classList.contains('hidden')) return;
+  if (inqShown || !SITE.on('popup') || $('#galleryView').classList.contains('hidden')) return;
   inqShown = true;
   try { sessionStorage.setItem('inqShown', '1'); } catch (e) {}
   $('#inquiry').classList.remove('hidden');
@@ -1817,6 +1865,8 @@ $('#inqQuote').addEventListener('click', () => $('#inquiry').classList.add('hidd
 $('#yr').textContent = new Date().getFullYear();
 
 window.appReady = true;
+
+api('extras').then((r) => { if (r && r.ok) SITE.set(r.site); }).catch(() => {});
 
 (async () => {
   const s = await api('session');
@@ -1902,6 +1952,7 @@ window.appReady = true;
       g.viewport(0, 0, cv.width, cv.height); g.uniform2f(u.uRes, cv.width, cv.height);
     }
     function draw(t) {
+      if (window.SITE && !SITE.on('bg3d')) return;
       mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
       const wantDark = root.getAttribute('data-mode') === 'dark' ? 1 : 0;
       dark += (wantDark - dark) * 0.08;
@@ -2054,7 +2105,8 @@ window.appReady = true;
     queued = false;
     const vh = innerHeight;
     const max = root.scrollHeight - vh;
-    if (!still) throwCards();
+    const shardsOn = window.SITE ? SITE.on('shards') && SITE.on('scrollFx') : true;
+    if (!still && shardsOn) throwCards();
     const items = [...document.querySelectorAll('[data-scrub]')].filter((el) => !el.closest('.shards')).map((el) => [el, el.getBoundingClientRect().top, +el.dataset.scrub || 0.55]);
     const heroBox = hero && hero.offsetParent ? hero.getBoundingClientRect() : null;
     const setW = band && band.offsetParent ? band.scrollWidth / 3 : 0;
@@ -2068,7 +2120,7 @@ window.appReady = true;
         p = Math.min(1, Math.max(0, (p - d) / (1 - d)));
         p = 1 - Math.pow(1 - p, 2);
         // whole card once every piece is home; pieces while any are still flying
-        el.classList.toggle('broken', p < 0.995);
+        el.classList.toggle('broken', shardsOn && p < 0.995);
       }
       el.style.setProperty('--p', p.toFixed(3));
     });
@@ -2350,6 +2402,7 @@ window.appReady = true;
   function frame(now) {
     requestAnimationFrame(frame);
     if (!stage.offsetParent || document.hidden) return;           // site not shown yet, or tab in background
+    if (window.SITE && !SITE.on('hero3d')) return;                // switched off in the admin panel
     if (!sized || cv.clientWidth !== W || cv.clientHeight !== H) sized = fit();
     if (!sized || !ready) return;
     const r = stage.getBoundingClientRect();
@@ -2395,6 +2448,12 @@ window.appReady = true;
   }
   const fontsReady = document.fonts && document.fonts.load ? document.fonts.load('600 100px Fraunces') : Promise.resolve();
   Promise.race([fontsReady, new Promise((ok) => setTimeout(ok, 1500))]).then(build, build);
+  // with the 3D hero switched off, the photo is shown as a plain picture
+  if (PORTRAIT) {
+    const ph = document.createElement('img');
+    ph.className = 'hero-photo'; ph.alt = ''; ph.src = PORTRAIT;
+    stage.querySelector('.stage-pin').appendChild(ph);
+  }
   requestAnimationFrame(frame);
 })();
 </script>

@@ -8,11 +8,19 @@ $dir = __DIR__;
 $out = str_replace("\r\n", "\n", $src);
 foreach (['extras-functions.php', 'extras-cases.php'] as $f) {
     $new = trim(file_get_contents("$dir/$f"));
-    $old = trim(file_get_contents("$dir/prev/$f"));
     if (strpos($out, $new) !== false) { echo "patch-api: $f already current\n"; continue; }
-    $at = strpos($out, $old);
-    if ($at === false) { echo "patch-api: $f — old block not found, api.php left as is\n"; exit(0); }
-    $out = substr_replace($out, $new, $at, strlen($old));
+    // prev/ holds the last deployed copy, prev-1/ the one before (in case a deploy was skipped)
+    $done = false;
+    foreach (['prev', 'prev-1'] as $p) {
+        if (!is_file("$dir/$p/$f")) continue;
+        $old = trim(str_replace("\r\n", "\n", file_get_contents("$dir/$p/$f")));
+        $at = strpos($out, $old);
+        if ($at === false) continue;
+        $out = substr_replace($out, $new, $at, strlen($old));
+        $done = true;
+        break;
+    }
+    if (!$done) { echo "patch-api: $f — old block not found, api.php left as is\n"; exit(0); }
 }
 if ($out === str_replace("\r\n", "\n", $src)) exit(0);
 $tmp = $api . '.new';
